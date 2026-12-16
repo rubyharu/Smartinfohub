@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Employment Tax Calculator 2026 (US) | SmartInfoHub</title>
+<meta name="description" content="Estimate 2026 US self-employment tax (15.3% on 92.35% of net profit), the half-SE-tax deduction, federal income tax by filing status, and your four quarterly payments.">
+<link rel="canonical" href="https://smartinfohub.com/self-employment-tax-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartInfoHub">
+<meta property="og:title" content="US Self-Employment &amp; Quarterly Tax Calculator (2026)">
+<meta property="og:description" content="From net profit and filing status: SE tax, the 50% deduction, federal income tax and the quarterly estimated payment you owe.">
+<meta property="og:url" content="https://smartinfohub.com/self-employment-tax-calculator.html">
+<meta property="og:image" content="https://smartinfohub.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "US Self-Employment & Quarterly Estimated Tax Calculator (2026)",
+  "url": "https://smartinfohub.com/self-employment-tax-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "description": "Calculates 2026 US self-employment tax on 92.35% of net profit, the deduction for one-half of SE tax, federal income tax using 2026 brackets and standard deduction, and the resulting quarterly estimated payment.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "SmartInfoHub", "url": "https://smartinfohub.com/" },
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartinfohub.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Self-Employment Tax Calculator", "item": "https://smartinfohub.com/self-employment-tax-calculator.html" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is self-employment tax calculated on 92.35% of net profit?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Self-employment tax mirrors the payroll taxes on an employee: 12.4% for Social Security and 2.9% for Medicare. A wage earner pays only half of that 15.3%, because the employer pays the other half. Schedule SE multiplies net profit by 92.35% (100% minus the 7.65% employer-equivalent share) so that the self-employed pay roughly the same effective amount as an employee plus employer combined." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have to make quarterly estimated tax payments?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Generally yes, once you expect to owe more than $1,000 in tax for the year after subtracting withholding and credits. Payments are due April 15, June 15 and September 15 of the tax year, and January 15 of the following year. You avoid an underpayment penalty if you pay at least 90% of this year's tax or 100% of last year's tax (110% if your prior-year AGI was above $150,000, or $75,000 if married filing separately)." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator include the QBI deduction?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The qualified business income deduction under section 199A can remove up to 20% of qualified business income from taxable income, subject to income thresholds and limitations. For a sole proprietor with modest income it often reduces the income tax line by roughly 15% to 20%. Treat the income tax figure here as an upper estimate if you qualify for QBI." }
+    },
+    {
+      "@type": "Question",
+      "name": "What if I also have a regular W-2 job?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Add your W-2 wages in the optional field. The calculator then applies the Social Security wage base to wages plus self-employment earnings combined, checks the additional 0.9% Medicare threshold, and computes income tax on total income. Enter your expected federal withholding to see what is left to pay by quarter." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this the same as my state income tax?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. This calculator covers federal tax only. State income tax, local taxes, sales tax on your products and any franchise or gross receipts taxes are separate. If your state has an income tax, budget roughly 0% to 13% of profit on top of the federal figure, depending on where you live." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the total higher than the percentage I expected?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because three taxes stack: self-employment tax of 15.3% on 92.35% of profit, federal income tax at your marginal bracket, and possibly the additional 0.9% Medicare tax. On $80,000 of net profit for a single filer the combined effective rate is about 23.5%, even though the highest bracket reached is 22%. The marginal rate applies only to the last slice of income." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="SmartInfoHub home">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19v-5M9 19V9M14 19v-8M19 19V5"/></svg></span>
+      <span>Smart<em>Info</em>Hub</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">All tools</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero hero--compact">
+    <div class="container">
+      <p class="crumbs"><a href="index.html">Home</a><span>/</span>Self-employment tax calculator</p>
+      <h1>US Self-Employment &amp; Quarterly Estimated Tax Calculator</h1>
+      <p class="lede">2026 federal figures. Enter your net profit and filing status to see the self-employment tax, the deduction you get for half of it, the federal income tax it triggers, and the four payments to send the IRS.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section--tight">
+      <div class="calc">
+        <form class="panel panel--inputs" id="taxForm" novalidate>
+          <div class="panel__head">
+            <h2>Your tax details</h2>
+            <p>Tax year 2026 · IRS Rev. Proc. 2025-32 brackets and standard deduction.</p>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="netProfit">Annual net self-employment profit</label>
+              <div class="input-wrap"><span class="prefix">$</span><input id="netProfit" type="number" inputmode="decimal" min="0" step="1000" value="80000" class="has-prefix"></div>
+              <span class="field__hint">Schedule C line 31 — gross receipts minus business expenses</span>
+            </div>
+            <div class="field">
+              <label for="filingStatus">Filing status</label>
+              <select id="filingStatus">
+                <option value="single" selected>Single</option>
+                <option value="mfj">Married filing jointly</option>
+              </select>
+            </div>
+            <div class="field-grid field-grid--2">
+              <div class="field">
+                <label for="otherWages">W-2 wages <span class="field__hint">(optional)</span></label>
+                <div class="input-wrap"><span class="prefix">$</span><input id="otherWages" type="number" inputmode="decimal" min="0" step="1000" value="0" class="has-prefix"></div>
+                <span class="field__hint">Salary from a job, if you have one</span>
+              </div>
+              <div class="field">
+                <label for="withholding">Federal tax withheld <span class="field__hint">(optional)</span></label>
+                <div class="input-wrap"><span class="prefix">$</span><input id="withholding" type="number" inputmode="decimal" min="0" step="500" value="0" class="has-prefix"></div>
+                <span class="field__hint">From W-2 or prior estimates paid</span>
+              </div>
+            </div>
+          </div>
+          <p class="form-error" id="formError" role="alert">Please enter numbers only. Use digits without letters or symbols.</p>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="submit">Calculate my tax</button>
+            <button class="btn btn--ghost" type="reset" id="resetBtn">Reset to example</button>
+          </div>
+          <div class="callout callout--warn" style="margin:18px 0 0">
+            <p style="font-size:.875rem">Federal only, standard deduction only, no QBI deduction, no credits. Real returns differ — see the <a href="#method">method notes</a>.</p>
+          </div>
+        </form>
+
+        <div aria-live="polite">
+          <div class="output-hero">
+            <p class="output-hero__label">Estimated total federal tax</p>
+            <p class="output-hero__value" id="outTotal">$18,830</p>
+            <p class="output-hero__note" id="outNote">$11,304 self-employment tax + $7,527 federal income tax on $80,000 of net profit.</p>
+          </div>
+          <div class="output-grid">
+            <div class="out-card">
+              <p class="out-card__label">Self-employment tax (15.3%)</p>
+              <p class="out-card__value" id="outSeTax">$11,304</p>
+              <p class="out-card__sub" id="outSeSplit">SS $9,161 · Medicare $2,143</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Federal income tax</p>
+              <p class="out-card__value" id="outIncomeTax">$7,527</p>
+              <p class="out-card__sub" id="outBracket">Top bracket 22%</p>
+            </div>
+            <div class="out-card out-card--accent">
+              <p class="out-card__label">Quarterly payment</p>
+              <p class="out-card__value" id="outQuarterly">$4,708</p>
+              <p class="out-card__sub">Four payments of equal size</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Effective rate on profit</p>
+              <p class="out-card__value" id="outEffective">23.5%</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Monthly set-aside</p>
+              <p class="out-card__value" id="outMonthly">$1,569</p>
+              <p class="out-card__sub">Total tax ÷ 12</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Take-home after federal tax</p>
+              <p class="out-card__value" id="outKeep">$61,170</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight" id="method">
+      <h2>Line-by-line worksheet</h2>
+      <p class="prose" style="margin-bottom:0">The same order as Schedule SE and Form 1040, so you can follow the arithmetic and copy it into your own records.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Step</th><th scope="col">Amount</th></tr>
+          </thead>
+          <tbody id="worksheet">
+            <tr><td>Net self-employment profit</td><td>$80,000.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="field__hint">Amounts are rounded to the nearest dollar in the summary cards and to the cent here.</p>
+    </section>
+
+    <section class="section">
+      <article class="prose">
+        <h2>What this calculator does</h2>
+        <p>If you work for yourself in the United States, you are both the employee and the employer for tax purposes. That single fact drives everything on this page. Instead of an employer withholding 7.65% from your pay and matching it with another 7.65%, you pay the whole 15.3% yourself — and because nobody is withholding anything, you are expected to send the IRS money four times a year instead of once in April.</p>
+        <p>This tool takes one number that matters, your net self-employment profit from Schedule C, and reproduces the federal calculation for tax year 2026: the 92.35% adjustment, the 15.3% self-employment tax split between Social Security and Medicare, the deduction for one-half of that tax, the 2026 standard deduction, and federal income tax at the 2026 brackets for either single or married-filing-jointly status. The result is an estimate of the total federal bill and the quarterly payment that keeps you out of a penalty.</p>
+
+        <h2>How to use it</h2>
+        <ol>
+          <li><strong>Enter net profit, not revenue.</strong> Net profit is what is left after business expenses: software, contract labour, supplies, the business-use share of your home, mileage, insurance. If you have not finished your books, use a conservative estimate — over-paying a quarterly estimate is a refund, under-paying one is a penalty.</li>
+          <li><strong>Choose your filing status.</strong> Single and married filing jointly have different brackets and standard deductions, and different thresholds for the additional Medicare tax. If you are married, filing jointly usually lowers the bill, but it also means your spouse's income counts towards the thresholds.</li>
+          <li><strong>Add W-2 wages if you have a day job.</strong> Wages consume part of the $184,500 Social Security wage base and count towards the additional Medicare threshold. The income tax line then covers your whole return rather than the business alone.</li>
+          <li><strong>Enter federal withholding you already expect.</strong> If your W-2 job withholds tax, or you have already sent estimates this year, put the amount in and the quarterly figure drops accordingly.</li>
+          <li><strong>Read the quarterly number as a target, not a bill.</strong> Divide it by three if you are reading this mid-year and only have the remaining deadlines to cover.</li>
+        </ol>
+
+        <h2>The formulas</h2>
+        <div class="formula"><span class="cm">// 1. Self-employment tax (Schedule SE)</span>
+se_earnings = net_profit × 0.9235
+social_security = min(se_earnings, 184,500 − wages) × 0.124
+medicare        = se_earnings × 0.029
+additional      = max(0, wages + se_earnings − threshold) × 0.009
+se_tax          = social_security + medicare
+
+<span class="cm">// 2. Income tax (Form 1040)</span>
+half_deduction  = se_tax × 0.50
+agi             = net_profit − half_deduction + wages
+taxable_income  = max(0, agi − standard_deduction)
+income_tax      = bracketed(taxable_income, filing_status)
+
+<span class="cm">// 3. Cash planning</span>
+total_tax       = se_tax + additional + income_tax
+quarterly       = (total_tax − withholding) ÷ 4</div>
+        <p>The 2026 constants used here: Social Security wage base $184,500; additional Medicare threshold $200,000 for single and $250,000 for married filing jointly; standard deduction $16,100 single and $32,200 married filing jointly; brackets 10 / 12 / 22 / 24 / 32 / 35 / 37% with the thresholds published in IRS Revenue Procedure 2025-32.</p>
+
+        <h2>Worked example: $80,000 of profit, single</h2>
+        <ul>
+          <li>Self-employment earnings: $80,000 × 92.35% = <strong>$73,880</strong>.</li>
+          <li>Social Security: $73,880 × 12.4% = <strong>$9,161.12</strong>. Medicare: $73,880 × 2.9% = <strong>$2,142.52</strong>. Self-employment tax: <strong>$11,303.64</strong>.</li>
+          <li>Deduction for half of SE tax: $11,303.64 × 50% = <strong>$5,651.82</strong>.</li>
+          <li>Adjusted gross income: $80,000 − $5,651.82 = <strong>$74,348.18</strong>.</li>
+          <li>Taxable income after the $16,100 standard deduction: <strong>$58,248.18</strong>.</li>
+          <li>Income tax: 10% on the first $12,400 = $1,240; 12% on the next $38,000 = $4,560; 22% on the last $7,848.18 = $1,726.60. Total <strong>$7,526.60</strong>.</li>
+          <li>Total federal tax: $11,303.64 + $7,526.60 = <strong>$18,830.24</strong>, or about 23.5% of profit.</li>
+          <li>Each quarterly payment: <strong>$4,707.56</strong>.</li>
+        </ul>
+        <p>Two things stand out. First, the self-employment tax alone is larger than the income tax — a common surprise for solo operators in the $50,000 to $100,000 range. Second, the marginal rate the government quotes (22%) is not the rate you experience (23.5%), because self-employment tax is charged on top of income tax and is only partly offset by the half-tax deduction.</p>
+
+        <h2>Making the quarterly payments</h2>
+        <p>The four due dates are April 15, June 15 and September 15 of the tax year, and January 15 of the following year. You can pay online through IRS Direct Pay or your IRS online account, by card (for a fee), or by mailing a 1040-ES voucher. There is no penalty for paying early, and paying by card costs a percentage that is usually worse than the interest you would earn by holding the cash.</p>
+        <p>The safe-harbour rules are the practical part. You will not owe an underpayment penalty if you pay at least 90% of the tax you end up owing for the current year, or 100% of the tax you owed last year (110% if your prior-year AGI exceeded $150,000, or $75,000 if married filing separately). Nobody knows the current year number in April, but last year's number is on your return — so most freelancers set the four payments at last year's total divided by four, then true up in April. Uneven income is handled by the annualised income instalment method, which lets you weight each quarter to the profit you actually earned in that period.</p>
+
+        <h2>What this estimate leaves out</h2>
+        <p>This is a deliberate simplification, and the gaps run in one direction: the real bill is usually a little lower. The qualified business income deduction can remove up to 20% of business income from taxable income. Retirement contributions to a SEP-IRA or solo 401(k) reduce it further. Health insurance premiums for the self-employed are deductible above the line. Credits, estimated payments already made, and any state tax are excluded. If any of those apply to you, use this figure as a ceiling and let an accountant produce the return figure.</p>
+        <p>One more caveat worth stating plainly: an S-corporation election changes the arithmetic entirely, because only the reasonable salary is subject to payroll tax and the remaining distributions are not. If you are considering that election, model it with a professional — the savings are real but so are the compliance costs.</p>
+      </article>
+
+      <h2 style="margin-top:2.2em">Frequently asked questions</h2>
+      <details class="faq">
+        <summary>Why is self-employment tax calculated on 92.35% of net profit?</summary>
+        <p>Self-employment tax mirrors the payroll taxes on an employee: 12.4% for Social Security and 2.9% for Medicare. A wage earner pays only half of that 15.3%, because the employer pays the other half. Schedule SE multiplies net profit by 92.35% (100% minus the 7.65% employer-equivalent share) so that the self-employed pay roughly the same effective amount as an employee plus employer combined.</p>
+      </details>
+      <details class="faq">
+        <summary>Do I have to make quarterly estimated tax payments?</summary>
+        <p>Generally yes, once you expect to owe more than $1,000 in tax for the year after subtracting withholding and credits. Payments are due April 15, June 15 and September 15 of the tax year, and January 15 of the following year. You avoid an underpayment penalty if you pay at least 90% of this year's tax or 100% of last year's tax (110% if your prior-year AGI was above $150,000, or $75,000 if married filing separately).</p>
+      </details>
+      <details class="faq">
+        <summary>Does this calculator include the QBI deduction?</summary>
+        <p>No. The qualified business income deduction under section 199A can remove up to 20% of qualified business income from taxable income, subject to income thresholds and limitations. For a sole proprietor with modest income it often reduces the income tax line by roughly 15% to 20%. Treat the income tax figure here as an upper estimate if you qualify for QBI.</p>
+      </details>
+      <details class="faq">
+        <summary>What if I also have a regular W-2 job?</summary>
+        <p>Add your W-2 wages in the optional field. The calculator then applies the Social Security wage base to wages plus self-employment earnings combined, checks the additional 0.9% Medicare threshold, and computes income tax on total income. Enter your expected federal withholding to see what is left to pay by quarter.</p>
+      </details>
+      <details class="faq">
+        <summary>Is this the same as my state income tax?</summary>
+        <p>No. This calculator covers federal tax only. State income tax, local taxes, sales tax on your products and any franchise or gross receipts taxes are separate. If your state has an income tax, budget roughly 0% to 13% of profit on top of the federal figure, depending on where you live.</p>
+      </details>
+      <details class="faq">
+        <summary>Why is the total higher than the percentage I expected?</summary>
+        <p>Because three taxes stack: self-employment tax of 15.3% on 92.35% of profit, federal income tax at your marginal bracket, and possibly the additional 0.9% Medicare tax. On $80,000 of net profit for a single filer the combined effective rate is about 23.5%, even though the highest bracket reached is 22%. The marginal rate applies only to the last slice of income.</p>
+      </details>
+
+      <div class="disclaimer-note">
+        <p><strong>Not tax advice.</strong> Figures use 2026 federal parameters (Rev. Proc. 2025-32) for a sole proprietor taking the standard deduction, and ignore the QBI deduction, retirement contributions, credits, state and local taxes, and any S-corporation election. Verify with a licensed tax professional or IRS guidance before filing or paying.</p>
+      </div>
+
+      <h2 style="margin-top:2.2em">Related calculators</h2>
+      <div class="related">
+        <a href="freelance-rate-calculator.html">Freelance rate &amp; profit <span>→</span></a>
+        <a href="compound-interest-calculator.html">Compound interest &amp; inflation <span>→</span></a>
+        <a href="markup-margin-calculator.html">Markup, margin &amp; break-even <span>→</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19v-5M9 19V9M14 19v-8M19 19V5"/></svg></span>
+          <span>Smart<em>Info</em>Hub</span>
+        </a>
+        <p>Free browser-based calculators for freelancers, founders and small-business owners — with the formula and a worked example under every tool.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="freelance-rate-calculator.html">Freelance hourly rate</a>
+        <a href="self-employment-tax-calculator.html">Self-employment tax</a>
+        <a href="markup-margin-calculator.html">Markup &amp; margin</a>
+        <a href="compound-interest-calculator.html">Compound interest</a>
+        <a href="saas-mrr-ltv-calculator.html">SaaS MRR &amp; LTV</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span data-year>2026</span> SmartInfoHub. All rights reserved.</p>
+      <p>Estimates for planning only — not financial, tax or legal advice.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/calc.js"></script>
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('taxForm');
+
+  var SS_WAGE_BASE = 184500;
+  var SS_RATE = 0.124;
+  var MEDICARE_RATE = 0.029;
+  var ADDL_MEDICARE_RATE = 0.009;
+
+  var BRACKETS = {
+    single: [
+      [12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24],
+      [256225, 0.32], [640600, 0.35], [Infinity, 0.37]
+    ],
+    mfj: [
+      [24800, 0.10], [100800, 0.12], [211400, 0.22], [403550, 0.24],
+      [512450, 0.32], [768700, 0.35], [Infinity, 0.37]
+    ]
+  };
+  var STANDARD_DEDUCTION = { single: 16100, mfj: 32200 };
+  var ADDL_THRESHOLD = { single: 200000, mfj: 250000 };
+
+  function bracketTax(taxable, status) {
+    var table = BRACKETS[status];
+    var tax = 0;
+    var lower = 0;
+    var marginal = 0.10;
+    for (var i = 0; i < table.length; i++) {
+      var upper = table[i][0];
+      var rate = table[i][1];
+      if (taxable > lower) {
+        tax += (Math.min(taxable, upper) - lower) * rate;
+        marginal = rate;
+      }
+      lower = upper;
+      if (taxable <= upper) break;
+    }
+    return { tax: Math.max(0, tax), marginal: marginal };
+  }
+
+  function row(label, value, opts) {
+    opts = opts || {};
+    var cls = opts.strong ? ' style="font-weight:650;color:#0b1524"' : '';
+    var muted = opts.muted ? ' style="color:#7d8a9c"' : '';
+    return '<tr' + cls + '><td' + muted + '>' + label + '</td><td' + muted + '>' + value + '</td></tr>';
+  }
+
+  function recalc() {
+    var profit = Math.max(0, SIH.read(document.getElementById('netProfit'), 0));
+    var wages = Math.max(0, SIH.read(document.getElementById('otherWages'), 0));
+    var withheld = Math.max(0, SIH.read(document.getElementById('withholding'), 0));
+    var status = document.getElementById('filingStatus').value === 'mfj' ? 'mfj' : 'single';
+
+    var seEarnings = profit * 0.9235;
+    var seApplies = seEarnings >= 400;
+    var ssTaxable = seApplies ? Math.min(seEarnings, Math.max(0, SS_WAGE_BASE - wages)) : 0;
+    var ssTax = ssTaxable * SS_RATE;
+    var medicareTax = seApplies ? seEarnings * MEDICARE_RATE : 0;
+    var seTax = ssTax + medicareTax;
+
+    var addlBase = Math.max(0, wages + seEarnings - ADDL_THRESHOLD[status]);
+    var addlTax = seApplies ? addlBase * ADDL_MEDICARE_RATE : 0;
+
+    var halfDed = seTax * 0.5;
+    var agi = profit - halfDed + wages;
+    var standardDeduction = STANDARD_DEDUCTION[status];
+    var taxable = Math.max(0, agi - standardDeduction);
+    var income = bracketTax(taxable, status);
+    var incomeTax = income.tax;
+
+    var totalTax = seTax + addlTax + incomeTax;
+    var quarterly = Math.max(0, totalTax - withheld) / 4;
+    var effective = profit > 0 ? (totalTax / profit) * 100 : 0;
+
+    SIH.setText('outTotal', SIH.money(totalTax));
+    SIH.setText('outNote', SIH.money(seTax + addlTax) + ' self-employment tax + ' + SIH.money(incomeTax) +
+      ' federal income tax on ' + SIH.money(profit) + ' of net profit' + (withheld > 0 ? ', after ' + SIH.money(withheld) + ' withheld.' : '.'));
+    SIH.setText('outSeTax', SIH.money(seTax + addlTax));
+    SIH.setText('outSeSplit', 'SS ' + SIH.money(ssTax) + ' · Medicare ' + SIH.money(medicareTax + addlTax));
+    SIH.setText('outIncomeTax', SIH.money(incomeTax));
+    SIH.setText('outBracket', 'Top bracket ' + SIH.pct(income.marginal * 100, 0));
+    SIH.setText('outQuarterly', SIH.money(quarterly));
+    SIH.setText('outEffective', SIH.pct(effective, 1));
+    SIH.setText('outMonthly', SIH.money(totalTax / 12));
+    SIH.setText('outKeep', SIH.money(profit - totalTax));
+
+    var html = '';
+    html += row('Net self-employment profit', SIH.money(profit, 2));
+    html += row('× 92.35% → earnings subject to SE tax', SIH.money(seEarnings, 2));
+    html += row('Social Security 12.4% on ' + SIH.money(ssTaxable), SIH.money(ssTax, 2), { muted: true });
+    html += row('Medicare 2.9%', SIH.money(medicareTax, 2), { muted: true });
+    if (addlTax > 0) html += row('Additional Medicare 0.9% on ' + SIH.money(addlBase), SIH.money(addlTax, 2), { muted: true });
+    html += row('Self-employment tax', SIH.money(seTax + addlTax, 2), { strong: true });
+    html += row('Deduction: one-half of SE tax', '−' + SIH.money(halfDed, 2));
+    if (wages > 0) html += row('W-2 wages', SIH.money(wages, 2));
+    html += row('Adjusted gross income', SIH.money(agi, 2), { strong: true });
+    html += row('Standard deduction (' + (status === 'mfj' ? 'married filing jointly' : 'single') + ')', '−' + SIH.money(standardDeduction, 2));
+    html += row('Taxable income', SIH.money(taxable, 2), { strong: true });
+    html += row('Federal income tax (2026 brackets)', SIH.money(incomeTax, 2));
+    html += row('Total federal tax', SIH.money(totalTax, 2), { strong: true });
+    if (withheld > 0) {
+      html += row('Less: federal tax already withheld', '−' + SIH.money(withheld, 2));
+      html += row('Still owed for the year', SIH.money(Math.max(0, totalTax - withheld), 2));
+    }
+    html += row('Each quarterly payment', SIH.money(quarterly, 2), { strong: true });
+    document.getElementById('worksheet').innerHTML = html;
+  }
+
+  form.addEventListener('reset', function () { setTimeout(recalc, 0); });
+  SIH.bind(form, recalc, document.getElementById('formError'));
+})();
+</script>
+</body>
+</html>

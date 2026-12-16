@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Interest Calculator with Inflation | SmartInfoHub</title>
+<meta name="description" content="See nominal and inflation-adjusted growth side by side: initial investment, monthly contributions, return rate, compounding frequency and a year-by-year chart and table.">
+<link rel="canonical" href="https://smartinfohub.com/compound-interest-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartInfoHub">
+<meta property="og:title" content="Compound Interest &amp; Inflation-Adjusted Growth Calculator">
+<meta property="og:description" content="What your savings really grow to after inflation, with a year-by-year table and chart of contributions versus compounding.">
+<meta property="og:url" content="https://smartinfohub.com/compound-interest-calculator.html">
+<meta property="og:image" content="https://smartinfohub.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Compound Interest & Inflation-Adjusted Growth Calculator",
+  "url": "https://smartinfohub.com/compound-interest-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "description": "Projects an investment with monthly contributions and compounding at a chosen frequency, and shows both the nominal final balance and its inflation-adjusted value in today's money, with a year-by-year chart and table.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "SmartInfoHub", "url": "https://smartinfohub.com/" },
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartinfohub.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Compound Interest Calculator", "item": "https://smartinfohub.com/compound-interest-calculator.html" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between nominal and real growth?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Nominal growth is the number on the statement. Real growth discounts that number by inflation to show what it would buy in today's prices. If a portfolio turns $106,000 of contributions into $248,758 over 20 years while prices rise 2.5% a year, the real value is about $151,810 — still a strong result, but a third smaller than the headline." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does a higher compounding frequency help much?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Less than most people expect. At a 7% nominal rate, annual compounding grows a balance by 7.00%, quarterly by 7.19% and monthly by 7.23% a year. The gap between monthly and daily compounding is smaller still. Contribution size, time and the return rate matter far more than the frequency." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I use the rule of 72?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Divide 72 by the annual return to estimate the years needed to double your money: at 7% that is about 10.3 years, at 10% about 7.2 years. It ignores contributions and inflation, so use it as a quick mental check rather than a projection." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should monthly contributions go in before or after the return is applied?",
+      "acceptedAnswer": { "@type": "Answer", "text": "This calculator adds each monthly contribution at the end of the month, after that month's growth — the conservative convention. Depositing at the start of the month instead would produce a slightly higher balance because every contribution would earn one extra month of return." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my real balance fall in some years?",
+      "acceptedAnswer": { "@type": "Answer", "text": "If the inflation rate you enter is higher than the return, the inflation-adjusted line declines even while the nominal balance rises. That can happen with cash savings in a high-inflation year, and it is exactly the situation the real-value line is designed to reveal." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this account for investment fees, taxes or dividends?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Enter a net-of-fees return instead: if a fund charges 0.5% a year and you expect 7.5% gross, put in 7.0%. Taxes on withdrawals and on dividends are also excluded, so treat the result as the pre-tax value of the account." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="SmartInfoHub home">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19v-5M9 19V9M14 19v-8M19 19V5"/></svg></span>
+      <span>Smart<em>Info</em>Hub</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">All tools</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero hero--compact">
+    <div class="container">
+      <p class="crumbs"><a href="index.html">Home</a><span>/</span>Compound interest calculator</p>
+      <h1>Compound Interest &amp; Inflation-Adjusted Growth Calculator</h1>
+      <p class="lede">Project an investment with regular contributions, then see what it is actually worth after inflation — with a year-by-year table and a chart of contributions against compounding.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section--tight">
+      <div class="calc">
+        <form class="panel panel--inputs" id="growthForm" novalidate>
+          <div class="panel__head">
+            <h2>Investment inputs</h2>
+            <p>All amounts are treated as nominal dollars until the real-value line.</p>
+          </div>
+          <div class="field-grid">
+            <div class="field-grid field-grid--2">
+              <div class="field">
+                <label for="principal">Initial investment</label>
+                <div class="input-wrap"><span class="prefix">$</span><input id="principal" type="number" inputmode="decimal" min="0" step="500" value="10000" class="has-prefix"></div>
+              </div>
+              <div class="field">
+                <label for="monthly">Monthly contribution</label>
+                <div class="input-wrap"><span class="prefix">$</span><input id="monthly" type="number" inputmode="decimal" min="0" step="50" value="400" class="has-prefix"></div>
+              </div>
+            </div>
+            <div class="field-grid field-grid--2">
+              <div class="field">
+                <label for="rate">Annual return</label>
+                <div class="input-wrap"><input id="rate" type="number" inputmode="decimal" min="-20" max="40" step="0.1" value="7" class="has-suffix"><span class="suffix">%</span></div>
+                <span class="field__hint">Net of fees</span>
+              </div>
+              <div class="field">
+                <label for="years">Years invested</label>
+                <div class="input-wrap"><input id="years" type="number" inputmode="decimal" min="1" max="60" step="1" value="20" class="has-suffix"><span class="suffix">yr</span></div>
+              </div>
+            </div>
+            <div class="field-grid field-grid--2">
+              <div class="field">
+                <label for="frequency">Compounding</label>
+                <select id="frequency">
+                  <option value="12" selected>Monthly</option>
+                  <option value="4">Quarterly</option>
+                  <option value="1">Annually</option>
+                  <option value="365">Daily</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="inflation">Inflation rate</label>
+                <div class="input-wrap"><input id="inflation" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="2.5" class="has-suffix"><span class="suffix">%</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="form-error" id="formError" role="alert">Please enter numbers only. Use digits without letters or symbols.</p>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="submit">Calculate growth</button>
+            <button class="btn btn--ghost" type="reset" id="resetBtn">Reset to example</button>
+          </div>
+        </form>
+
+        <div aria-live="polite">
+          <div class="output-hero">
+            <p class="output-hero__label">Future balance (nominal)</p>
+            <p class="output-hero__value" id="outFinal">$248,758</p>
+            <p class="output-hero__note" id="outNote">That is about $151,810 in today's money after 2.5% inflation.</p>
+          </div>
+          <div class="output-grid">
+            <div class="out-card">
+              <p class="out-card__label">Total contributed</p>
+              <p class="out-card__value" id="outContributed">$106,000</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Growth earned</p>
+              <p class="out-card__value" id="outGrowth">$142,758</p>
+              <p class="out-card__sub" id="outGrowthShare">57% of the balance</p>
+            </div>
+            <div class="out-card out-card--accent">
+              <p class="out-card__label">Value in today's money</p>
+              <p class="out-card__value" id="outReal">$151,810</p>
+              <p class="out-card__sub" id="outRealSub">Inflation at 2.5% a year</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Purchasing power lost</p>
+              <p class="out-card__value" id="outErosion">$96,948</p>
+              <p class="out-card__sub">Gap between nominal and real</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Effective annual growth</p>
+              <p class="out-card__value" id="outEffective">7.23%</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">4% annual withdrawal</p>
+              <p class="out-card__value" id="outWithdrawal">$9,950</p>
+              <p class="out-card__sub">Common retirement drawdown guide</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <div class="chart-card">
+        <div class="chart-card__head">
+          <h3>Balance over time</h3>
+          <div class="legend">
+            <span><i style="background:#2563eb"></i>Nominal balance</span>
+            <span><i style="background:#0d9488"></i>In today's money</span>
+            <span><i style="background:#c7d7f7"></i>Contributions</span>
+          </div>
+        </div>
+        <svg id="growthChart" class="chart-svg" viewBox="0 0 720 320" role="img" aria-label="Chart of investment balance over time"></svg>
+      </div>
+
+      <h2>Year by year</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Year</th><th scope="col">Balance</th><th scope="col">Contributed</th><th scope="col">Growth</th><th scope="col">In today's money</th></tr>
+          </thead>
+          <tbody id="yearRows">
+            <tr><td>20</td><td>$248,758</td><td>$106,000</td><td>$142,758</td><td>$151,810</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="field__hint">Contributions are added at the end of each month, after that month's growth.</p>
+    </section>
+
+    <section class="section">
+      <article class="prose">
+        <h2>What this calculator does</h2>
+        <p>Compounding is the only force in personal finance that works while you sleep, and it is also the easiest one to overestimate. This tool projects a portfolio from five inputs — starting balance, monthly contribution, annual return, time horizon and compounding frequency — and then does the thing most calculators skip: it subtracts inflation, so you can see what the final number is worth in the prices you pay today.</p>
+        <p>The chart shows three things at once. The pale band at the bottom is your own money paid in. The gap above it is the return that money earned, and later the return that the return earned. The dashed teal line is the same balance deflated to today's purchasing power. Where the teal line crosses the pale band is the point at which compounding has begun to beat contributions — usually the moment the plan starts to feel real.</p>
+
+        <h2>How to use it</h2>
+        <ol>
+          <li><strong>Put in what you have now.</strong> Include only money that is actually invested at the return you enter — not an emergency fund held in cash.</li>
+          <li><strong>Add the monthly amount you will really contribute.</strong> The average automated transfer beats the ambitious one you skip. If your contribution rises with your salary, model the higher figure separately and compare.</li>
+          <li><strong>Use a net return.</strong> Take the long-run gross return of your allocation — a global equity index has historically returned roughly 7% to 10% a year in nominal terms before fees — and subtract the fund's expense ratio. Entering 7% when the fund charges 0.6% overstates the outcome.</li>
+          <li><strong>Pick a compounding frequency that matches the product.</strong> Most savings accounts compound monthly or daily; most funds report annual returns. At a 7% nominal rate the difference between them is a few tenths of a percentage point a year.</li>
+          <li><strong>Set inflation honestly.</strong> 2% to 3% is a reasonable long-run assumption for developed economies; use the figure your own spending has actually grown at if you can estimate it. Then read the real value, not the headline.</li>
+        </ol>
+
+        <h2>The formulas</h2>
+        <p>A contribution-every-month projection is easiest to express as a loop, which is exactly what this page runs:</p>
+        <div class="formula"><span class="cm">// monthly rate that matches the chosen compounding frequency</span>
+i_month = (1 + annual_rate ÷ n)^(n ÷ 12) − 1
+
+<span class="cm">// repeat for each month m = 1 … years × 12</span>
+balance[m] = balance[m−1] × (1 + i_month) + contribution
+contributed[m] = contributed[m−1] + contribution
+
+<span class="cm">// deflate to today's purchasing power</span>
+real[m] = balance[m] ÷ (1 + inflation)^(m ÷ 12)
+
+<span class="cm">// without monthly contributions the closed form is</span>
+future_value = principal × (1 + annual_rate ÷ n)^(n × years)</div>
+        <p>Two conventions matter for reproducing the numbers. The monthly contribution is added <em>after</em> the month's growth, which is conservative; adding it at the start of the month would give a slightly larger result. And the real value uses continuous fractional years, so a balance halfway through year 12 is deflated by 1.025<sup>11.5</sup>, not by the year-end figure.</p>
+
+        <h2>Worked example: $10,000 plus $400 a month for 20 years</h2>
+        <p>Start with $10,000, add $400 a month, earn 7% a year compounded monthly, and assume 2.5% inflation.</p>
+        <ul>
+          <li>Monthly rate: 0.07 ÷ 12 = 0.5833%, with an effective annual growth of <strong>7.23%</strong>.</li>
+          <li>Total contributed over 240 months: $10,000 + $400 × 240 = <strong>$106,000</strong>.</li>
+          <li>Nominal balance after 20 years: <strong>$248,758</strong>. Growth earned: <strong>$142,758</strong> — 57% of the final balance came from compounding, not from saving.</li>
+          <li>Deflated at 2.5% a year: <strong>$151,810</strong> in today's money, roughly $96,948 less than the headline.</li>
+          <li>At the ten-year mark the balance is only $89,331 on $58,000 of contributions; the second decade adds nearly $160,000 more. Most of the compounding happens late.</li>
+          <li>At a 4% drawdown the final balance would support about $9,950 a year.</li>
+        </ul>
+        <p>The lesson in the shape, not the total: after five years the balance is $42,813 and growth has contributed $8,813. After twenty it is $248,758 and growth has contributed $142,758. Time does more of the work than any input you can control — which is the argument for starting small now rather than waiting for a bigger amount later.</p>
+
+        <h2>What the projection cannot tell you</h2>
+        <h3>Returns are not smooth</h3>
+        <p>A 7% average that arrives as +18%, −12%, +9% is not the same as 7% every year, because a fall while you are contributing is not the same as a fall after you stop. Sequence risk matters most near the end of a plan, when the balance is large. Treat a single smooth line as a planning convenience, not a forecast.</p>
+        <h3>Inflation is personal</h3>
+        <p>Headline CPI includes things you may not buy. If your spending is concentrated in rent, childcare and healthcare, your personal inflation may run above the official rate — and the real line on the chart will be too generous.</p>
+        <h3>Fees and taxes are silent</h3>
+        <p>A 1% fee compounds against you exactly the way returns compound for you; over 20 years it can consume a fifth of the final balance. Tax on dividends and on withdrawal is excluded here, so a taxable account will end up below the projection while a tax-advantaged one may match it.</p>
+
+        <h2>Comparing scenarios</h2>
+        <p>The most useful habit is to hold four inputs constant and change one. Add five years and watch the end value; raise the monthly contribution by $100 and do the same; drop the return by two points to see how fragile the plan is. Run the pessimistic case first. If the plan still works at a 5% return and 3% inflation, the 7% version is a bonus rather than the basis for a decision.</p>
+      </article>
+
+      <h2 style="margin-top:2.2em">Frequently asked questions</h2>
+      <details class="faq">
+        <summary>What is the difference between nominal and real growth?</summary>
+        <p>Nominal growth is the number on the statement. Real growth discounts that number by inflation to show what it would buy in today's prices. If a portfolio turns $106,000 of contributions into $248,758 over 20 years while prices rise 2.5% a year, the real value is about $151,810 — still a strong result, but a third smaller than the headline.</p>
+      </details>
+      <details class="faq">
+        <summary>Does a higher compounding frequency help much?</summary>
+        <p>Less than most people expect. At a 7% nominal rate, annual compounding grows a balance by 7.00%, quarterly by 7.19% and monthly by 7.23% a year. The gap between monthly and daily compounding is smaller still. Contribution size, time and the return rate matter far more than the frequency.</p>
+      </details>
+      <details class="faq">
+        <summary>How do I use the rule of 72?</summary>
+        <p>Divide 72 by the annual return to estimate the years needed to double your money: at 7% that is about 10.3 years, at 10% about 7.2 years. It ignores contributions and inflation, so use it as a quick mental check rather than a projection.</p>
+      </details>
+      <details class="faq">
+        <summary>Should monthly contributions go in before or after the return is applied?</summary>
+        <p>This calculator adds each monthly contribution at the end of the month, after that month's growth — the conservative convention. Depositing at the start of the month instead would produce a slightly higher balance because every contribution would earn one extra month of return.</p>
+      </details>
+      <details class="faq">
+        <summary>Why does my real balance fall in some years?</summary>
+        <p>If the inflation rate you enter is higher than the return, the inflation-adjusted line declines even while the nominal balance rises. That can happen with cash savings in a high-inflation year, and it is exactly the situation the real-value line is designed to reveal.</p>
+      </details>
+      <details class="faq">
+        <summary>Does this account for investment fees, taxes or dividends?</summary>
+        <p>No. Enter a net-of-fees return instead: if a fund charges 0.5% a year and you expect 7.5% gross, put in 7.0%. Taxes on withdrawals and on dividends are also excluded, so treat the result as the pre-tax value of the account.</p>
+      </details>
+
+      <div class="disclaimer-note">
+        <p><strong>Projection, not a promise.</strong> Investment returns vary and past performance does not predict future results. This model assumes a constant return, constant inflation and contributions made at month end, and ignores fees, taxes and volatility. Nothing you type leaves your browser.</p>
+      </div>
+
+      <h2 style="margin-top:2.2em">Related calculators</h2>
+      <div class="related">
+        <a href="saas-mrr-ltv-calculator.html">SaaS MRR, churn &amp; LTV <span>→</span></a>
+        <a href="self-employment-tax-calculator.html">Self-employment tax <span>→</span></a>
+        <a href="freelance-rate-calculator.html">Freelance rate &amp; profit <span>→</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19v-5M9 19V9M14 19v-8M19 19V5"/></svg></span>
+          <span>Smart<em>Info</em>Hub</span>
+        </a>
+        <p>Free browser-based calculators for freelancers, founders and small-business owners — with the formula and a worked example under every tool.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="freelance-rate-calculator.html">Freelance hourly rate</a>
+        <a href="self-employment-tax-calculator.html">Self-employment tax</a>
+        <a href="markup-margin-calculator.html">Markup &amp; margin</a>
+        <a href="compound-interest-calculator.html">Compound interest</a>
+        <a href="saas-mrr-ltv-calculator.html">SaaS MRR &amp; LTV</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span data-year>2026</span> SmartInfoHub. All rights reserved.</p>
+      <p>Estimates for planning only — not financial, tax or legal advice.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/calc.js"></script>
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('growthForm');
+  var svg = document.getElementById('growthChart');
+
+  function compact(v) {
+    var abs = Math.abs(v);
+    if (abs >= 1e9) return '$' + (v / 1e9).toFixed(1).replace(/\.0$/, '') + 'B';
+    if (abs >= 1e6) return '$' + (v / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M';
+    if (abs >= 1e3) return '$' + (v / 1e3).toFixed(0) + 'k';
+    return '$' + Math.round(v);
+  }
+
+  /* Pick an axis step that yields four to six labelled grid lines. */
+  function axisStep(peak) {
+    var target = peak > 0 ? peak / 5 : 1;
+    var exp = Math.pow(10, Math.floor(Math.log10(target)));
+    var candidates = [1, 2, 2.5, 5, 10];
+    var step = exp;
+    for (var i = 0; i < candidates.length; i++) {
+      step = candidates[i] * exp;
+      if (peak / step <= 5.5) return step;
+    }
+    return step;
+  }
+
+  function drawChart(points, finalNominal) {
+    var W = 720, H = 320, left = 64, right = 34, top = 18, bottom = 36;
+    var plotW = W - left - right, plotH = H - top - bottom;
+    var maxYear = points.length ? points[points.length - 1].year : 1;
+    var peak = Math.max(finalNominal, 1);
+    var step = axisStep(peak);
+    var yMax = Math.ceil(peak / step) * step;
+    var tickCount = Math.round(yMax / step);
+    var xs = function (year) { return left + (maxYear === 0 ? 0 : (year / maxYear) * plotW); };
+    var ys = function (v) { return top + plotH - (Math.max(0, v) / yMax) * plotH; };
+
+    var parts = [];
+    parts.push('<defs><linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#2563eb" stop-opacity="0.26"/>' +
+      '<stop offset="100%" stop-color="#2563eb" stop-opacity="0.02"/></linearGradient></defs>');
+
+    /* horizontal grid + y labels */
+    for (var t = 0; t <= tickCount; t++) {
+      var val = step * t;
+      var y = ys(val);
+      parts.push('<line class="grid-line" x1="' + left + '" y1="' + y.toFixed(1) + '" x2="' + (W - right) + '" y2="' + y.toFixed(1) + '"/>');
+      parts.push('<text x="' + (left - 10) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end">' + compact(val) + '</text>');
+    }
+
+    /* x labels */
+    var step = Math.max(1, Math.ceil(maxYear / 6));
+    for (var yr = 0; yr <= maxYear; yr += step) {
+      parts.push('<text x="' + xs(yr).toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle">' + yr + 'y</text>');
+    }
+
+    var nominalPath = '', contribPath = '', realPath = '';
+    points.forEach(function (p, i) {
+      var cmd = i === 0 ? 'M' : 'L';
+      nominalPath += cmd + xs(p.year).toFixed(1) + ' ' + ys(p.nominal).toFixed(1) + ' ';
+      contribPath += cmd + xs(p.year).toFixed(1) + ' ' + ys(p.contributed).toFixed(1) + ' ';
+      realPath += cmd + xs(p.year).toFixed(1) + ' ' + ys(p.real).toFixed(1) + ' ';
+    });
+
+    var last = points[points.length - 1];
+    var areaPath = nominalPath + 'L' + xs(last.year).toFixed(1) + ' ' + ys(0).toFixed(1) + ' L' + xs(0).toFixed(1) + ' ' + ys(0).toFixed(1) + ' Z';
+
+    parts.push('<path d="' + areaPath + '" fill="url(#areaFill)"/>');
+    parts.push('<path d="' + nominalPath + '" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round"/>');
+    parts.push('<path d="' + contribPath + '" fill="none" stroke="#c7d7f7" stroke-width="1.8" stroke-dasharray="1 0"/>');
+    parts.push('<path d="' + realPath + '" fill="none" stroke="#0d9488" stroke-width="2.2" stroke-dasharray="6 4" stroke-linejoin="round"/>');
+    parts.push('<circle cx="' + xs(last.year).toFixed(1) + '" cy="' + ys(last.nominal).toFixed(1) + '" r="4" fill="#2563eb"/>');
+    parts.push('<circle cx="' + xs(last.year).toFixed(1) + '" cy="' + ys(last.real).toFixed(1) + '" r="4" fill="#0d9488"/>');
+    parts.push('<line x1="' + left + '" y1="' + ys(0).toFixed(1) + '" x2="' + (W - right) + '" y2="' + ys(0).toFixed(1) + '" stroke="#cfd8e4"/>');
+
+    svg.innerHTML = parts.join('');
+    svg.setAttribute('aria-label', 'Balance over ' + last.year + ' years: ' + SIH.money(last.nominal) +
+      ' nominal, ' + SIH.money(last.real) + ' in today\'s money.');
+  }
+
+  function recalc() {
+    var principal = Math.max(0, SIH.read(document.getElementById('principal'), 0));
+    var monthly = Math.max(0, SIH.read(document.getElementById('monthly'), 0));
+    var ratePct = SIH.clamp(SIH.read(document.getElementById('rate'), 0), -20, 40);
+    var years = SIH.clamp(Math.round(SIH.read(document.getElementById('years'), 1)), 1, 60);
+    var inflationPct = SIH.clamp(SIH.read(document.getElementById('inflation'), 0), 0, 20);
+    var n = Number(document.getElementById('frequency').value) || 12;
+
+    var r = ratePct / 100;
+    var infl = inflationPct / 100;
+    var iMonth = Math.pow(1 + r / n, n / 12) - 1;
+
+    var balance = principal;
+    var contributed = principal;
+    var points = [{ year: 0, nominal: principal, contributed: principal, real: principal }];
+    var rows = '';
+
+    for (var m = 1; m <= years * 12; m++) {
+      balance = balance * (1 + iMonth) + monthly;
+      contributed += monthly;
+      var real = balance / Math.pow(1 + infl, m / 12);
+      if (m % 12 === 0) {
+        var year = m / 12;
+        points.push({ year: year, nominal: balance, contributed: contributed, real: real });
+        rows += '<tr' + (year === years ? ' class="is-current"' : '') + '>' +
+          '<td>' + year + '</td>' +
+          '<td>' + SIH.money(balance) + '</td>' +
+          '<td>' + SIH.money(contributed) + '</td>' +
+          '<td>' + SIH.money(balance - contributed) + '</td>' +
+          '<td>' + SIH.money(real) + '</td></tr>';
+      }
+    }
+
+    var growth = balance - contributed;
+    var realFinal = balance / Math.pow(1 + infl, years);
+    var effAnnual = (Math.pow(1 + iMonth, 12) - 1) * 100;
+
+    SIH.setText('outFinal', SIH.money(balance));
+    SIH.setText('outNote', 'That is about ' + SIH.money(realFinal) + ' in today\'s money after ' + SIH.pct(inflationPct, 1) + ' inflation.');
+    SIH.setText('outContributed', SIH.money(contributed));
+    SIH.setText('outGrowth', SIH.money(growth));
+    SIH.setText('outGrowthShare', balance > 0 ? Math.round((growth / balance) * 100) + '% of the balance' : '—');
+    SIH.setText('outReal', SIH.money(realFinal));
+    SIH.setText('outRealSub', 'Inflation at ' + SIH.pct(inflationPct, 1) + ' a year');
+    SIH.setText('outErosion', SIH.money(balance - realFinal));
+    SIH.setText('outEffective', SIH.pct(effAnnual, 2));
+    SIH.setText('outWithdrawal', SIH.money(balance * 0.04));
+
+    document.getElementById('yearRows').innerHTML = rows;
+    drawChart(points, balance);
+  }
+
+  form.addEventListener('reset', function () { setTimeout(recalc, 0); });
+  SIH.bind(form, recalc, document.getElementById('formError'));
+})();
+</script>
+</body>
+</html>

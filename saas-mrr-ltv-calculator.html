@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS MRR, Churn &amp; Customer LTV Calculator | SmartInfoHub</title>
+<meta name="description" content="Turn customer count, ARPU, churn and gross margin into MRR, ARR, average customer lifetime, LTV, LTV:CAC ratio, payback period and the maximum CAC you can afford.">
+<link rel="canonical" href="https://smartinfohub.com/saas-mrr-ltv-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartInfoHub">
+<meta property="og:title" content="SaaS MRR, Churn &amp; Customer LTV Calculator">
+<meta property="og:description" content="MRR, ARR, lifetime, gross-margin LTV, payback period and the CAC ceiling that keeps growth profitable.">
+<meta property="og:url" content="https://smartinfohub.com/saas-mrr-ltv-calculator.html">
+<meta property="og:image" content="https://smartinfohub.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SaaS MRR, Churn & Customer LTV Calculator",
+  "url": "https://smartinfohub.com/saas-mrr-ltv-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "description": "Calculates monthly and annual recurring revenue, average customer lifetime from churn, gross-margin adjusted customer lifetime value, LTV to CAC ratio, CAC payback period and a recommended maximum CAC.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "SmartInfoHub", "url": "https://smartinfohub.com/" },
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartinfohub.com/" },
+    { "@type": "ListItem", "position": 2, "name": "SaaS MRR & LTV Calculator", "item": "https://smartinfohub.com/saas-mrr-ltv-calculator.html" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What counts as MRR?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Recurring subscription revenue normalised to one month. An annual plan at $588 a year contributes $49 of MRR; a monthly plan at $49 contributes $49. One-off setup fees, professional services, hardware, marketplace pass-throughs and taxes collected belong outside MRR, which is why a business can have healthy revenue and a much smaller MRR." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I use customer churn or revenue churn?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Both, for different questions. Customer (logo) churn tells you how many accounts leave; revenue churn tells you how much MRR leaves and is the number that drives LTV. If your larger accounts stay longer, revenue churn will be lower than logo churn and LTV based on logo churn will understate the business." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which LTV formula should I use?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Use ARPU multiplied by gross margin divided by monthly churn. Gross margin matters because hosting, support and payment fees are spent before that money can be reinvested in acquisition. A version that multiplies ARPU without gross margin overstates LTV — often by 20% or more for infrastructure-heavy products." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a healthy LTV to CAC ratio?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Around 3 to 1 is the conventional target for a self-serve or mid-market SaaS: each dollar of acquisition cost returns three dollars of gross-margin lifetime value. Below 1 to 1 you lose money on every customer; above 5 to 1 you are usually under-investing in growth. Payback period matters just as much: aim to recover CAC within 12 months, and within 18 months for annual contracts." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a 1% churn rate produce such a large LTV?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because the formula assumes a constant hazard rate, and 1 divided by 0.01 is 100 months. Real cohorts rarely behave that way: churn is heaviest in the first 90 days and in the first renewal, then flattens. For young companies the early cohort data almost always produces a more pessimistic LTV than the steady-state formula, so use it as a ceiling." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do annual contracts affect the calculation?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Convert everything to a monthly basis: divide the annual price by 12 for ARPU and measure churn as the share of annual customers who do not renew, divided by 12 so it is comparable with monthly plans. Remember that annual prepayment improves cash flow without changing MRR, and that churn is only visible at renewal dates." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="SmartInfoHub home">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19v-5M9 19V9M14 19v-8M19 19V5"/></svg></span>
+      <span>Smart<em>Info</em>Hub</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">All tools</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero hero--compact">
+    <div class="container">
+      <p class="crumbs"><a href="index.html">Home</a><span>/</span>SaaS MRR &amp; LTV calculator</p>
+      <h1>SaaS MRR, Churn &amp; Customer LTV Calculator</h1>
+      <p class="lede">Five inputs — customers, ARPU, churn, gross margin and CAC — produce MRR, ARR, average lifetime, gross-margin LTV, payback period and the CAC ceiling above which growth destroys cash.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section--tight">
+      <div class="calc">
+        <form class="panel panel--inputs" id="saasForm" novalidate>
+          <div class="panel__head">
+            <h2>Your subscription numbers</h2>
+            <p>Use a single recent month for churn and ARPU, not a yearly average.</p>
+          </div>
+          <div class="field-grid">
+            <div class="field-grid field-grid--2">
+              <div class="field">
+                <label for="customers">Paying customers</label>
+                <div class="input-wrap"><input id="customers" type="number" inputmode="decimal" min="0" step="10" value="250"></div>
+              </div>
+              <div class="field">
+                <label for="arpu">ARPU (monthly)</label>
+                <div class="input-wrap"><span class="prefix">$</span><input id="arpu" type="number" inputmode="decimal" min="0" step="1" value="49" class="has-prefix"></div>
+                <span class="field__hint">Revenue per account per month</span>
+              </div>
+            </div>
+            <div class="field-grid field-grid--2">
+              <div class="field">
+                <label for="churn">Monthly churn</label>
+                <div class="input-wrap"><input id="churn" type="number" inputmode="decimal" min="0.1" max="40" step="0.1" value="3" class="has-suffix"><span class="suffix">%</span></div>
+                <span class="field__hint">Share of customers lost each month</span>
+              </div>
+              <div class="field">
+                <label for="margin">Gross margin</label>
+                <div class="input-wrap"><input id="margin" type="number" inputmode="decimal" min="0" max="100" step="1" value="82" class="has-suffix"><span class="suffix">%</span></div>
+                <span class="field__hint">After hosting, support, payment fees</span>
+              </div>
+            </div>
+            <div class="field-grid field-grid--2">
+              <div class="field">
+                <label for="cac">CAC per customer</label>
+                <div class="input-wrap"><span class="prefix">$</span><input id="cac" type="number" inputmode="decimal" min="0" step="10" value="180" class="has-prefix"></div>
+                <span class="field__hint">Sales + marketing ÷ new customers</span>
+              </div>
+              <div class="field">
+                <label for="expansion">Monthly expansion <span class="field__hint">(optional)</span></label>
+                <div class="input-wrap"><input id="expansion" type="number" inputmode="decimal" min="0" max="40" step="0.1" value="0" class="has-suffix"><span class="suffix">%</span></div>
+                <span class="field__hint">Upsell/seat growth per month</span>
+              </div>
+            </div>
+          </div>
+          <p class="form-error" id="formError" role="alert">Please enter numbers only. Use digits without letters or symbols.</p>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="submit">Calculate metrics</button>
+            <button class="btn btn--ghost" type="reset" id="resetBtn">Reset to example</button>
+          </div>
+        </form>
+
+        <div aria-live="polite">
+          <div class="output-hero">
+            <p class="output-hero__label">Monthly recurring revenue</p>
+            <p class="output-hero__value" id="outMrr">$12,250</p>
+            <p class="output-hero__note" id="outNote">250 customers × $49.00 ARPU · $147,000 ARR · $3,675 of MRR churns each month.</p>
+          </div>
+          <div class="output-grid">
+            <div class="out-card">
+              <p class="out-card__label">ARR</p>
+              <p class="out-card__value" id="outArr">$147,000</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Average customer lifetime</p>
+              <p class="out-card__value" id="outLifetime">33.3 mo</p>
+              <p class="out-card__sub" id="outLifetimeYears">2.8 years</p>
+            </div>
+            <div class="out-card out-card--accent">
+              <p class="out-card__label">LTV (gross margin)</p>
+              <p class="out-card__value" id="outLtv">$1,340</p>
+              <p class="out-card__sub" id="outLtvSub">$40.18 gross profit per month</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">LTV : CAC</p>
+              <p class="out-card__value" id="outRatio">7.4×</p>
+              <p class="out-card__sub" id="outRatioNote">Healthy is around 3×</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Max CAC at 3× LTV</p>
+              <p class="out-card__value" id="outMaxCac">$447</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">CAC payback</p>
+              <p class="out-card__value" id="outPayback">4.5 mo</p>
+              <p class="out-card__sub">Months to recover acquisition cost</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <h2>Churn sensitivity</h2>
+      <p class="prose" style="margin-bottom:0">Churn is the input small SaaS teams control last and underrate most. Every row keeps your ARPU, gross margin and customer count; only retention changes.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Monthly churn</th><th scope="col">Avg lifetime</th><th scope="col">LTV</th><th scope="col">Max CAC (3×)</th><th scope="col">Customers lost / mo</th></tr>
+          </thead>
+          <tbody id="churnRows">
+            <tr><td>3%</td><td>33.3 mo</td><td>$1,340</td><td>$447</td><td>7.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="field__hint">Highlighted row = your current churn. Lower churn raises LTV, which raises what you can afford to pay for a customer.</p>
+    </section>
+
+    <section class="section">
+      <article class="prose">
+        <h2>What this calculator does</h2>
+        <p>SaaS businesses live or die on four numbers, and three of them are easy to get wrong. This tool converts a single month of operational data into the metrics investors, acquirers and your own budget decisions depend on: monthly recurring revenue, annual recurring revenue, average customer lifetime, lifetime value adjusted for gross margin, the payback period on acquisition cost, and the maximum CAC a healthy business can justify.</p>
+        <p>It also exposes the relationship people miss. LTV is not a fact about your product; it is a claim about how long customers stay, multiplied by how much gross profit they generate while they are there. Raise churn from 3% to 5% and your lifetime falls from 33 months to 20, your LTV falls by 40%, and the amount you can spend to acquire a customer falls with it — even though nothing about your product changed.</p>
+
+        <h2>How to use it</h2>
+        <ol>
+          <li><strong>Count paying customers, not sign-ups.</strong> Trials, freemium users and churned accounts are not customers. Use the count at the end of the month if your churn is measured on the start-of-month base; the difference is small at low churn and large at high churn.</li>
+          <li><strong>Calculate ARPU from recurring revenue only.</strong> Divide MRR by customer count. Include add-ons and seat upgrades, exclude setup fees and services. If you have several tiers, the blended ARPU is usually what you want for a company-level view.</li>
+          <li><strong>Measure churn monthly and consistently.</strong> Customers lost during the month divided by customers at the start of it. Pick logo or revenue churn and stay with it; the guide below explains the difference.</li>
+          <li><strong>Use gross margin, not revenue.</strong> Subtract hosting, database, third-party APIs, support costs and payment processing. A 49-dollar subscription that costs 9 dollars to serve has a gross margin of 82%, and that is the money available to buy the next customer.</li>
+          <li><strong>Put in CAC if you know it.</strong> Total sales and marketing spend for the period divided by new customers acquired in it. If you are pre-revenue or do not advertise, leave it and read the LTV and lifetime figures only.</li>
+        </ol>
+
+        <h2>The formulas</h2>
+        <div class="formula"><span class="cm">// revenue</span>
+MRR  = customers × ARPU
+ARR  = MRR × 12
+
+<span class="cm">// retention (constant-hazard approximation)</span>
+net_churn        = churn_rate − expansion_rate
+avg_lifetime_mo  = 1 ÷ net_churn
+avg_lifetime_yr  = avg_lifetime_mo ÷ 12
+
+<span class="cm">// value of a customer</span>
+gross_profit_per_mo = ARPU × gross_margin
+LTV                 = gross_profit_per_mo × avg_lifetime_mo
+                    = ARPU × gross_margin ÷ net_churn
+
+<span class="cm">// acquisition limits</span>
+LTV_to_CAC  = LTV ÷ CAC
+max_CAC     = LTV ÷ 3
+payback_mo  = CAC ÷ gross_profit_per_mo</div>
+        <p>Note the asymmetry in the last two lines. LTV:CAC tells you whether a customer is eventually profitable; payback tells you how long your cash is at risk before that happens. A business with a 6:1 ratio and a 30-month payback can still run out of money growing fast, because it pays sales costs today and collects the return over years.</p>
+
+        <h2>Worked example: 250 customers at $49</h2>
+        <ul>
+          <li>MRR: 250 × $49 = <strong>$12,250</strong>. ARR: <strong>$147,000</strong>.</li>
+          <li>Monthly churn 3% means roughly 7.5 customers leave and <strong>$3,675</strong> of MRR churns away every month — more than a quarter of a typical new-customer cohort.</li>
+          <li>Average lifetime: 1 ÷ 0.03 = <strong>33.3 months</strong>, about 2.8 years.</li>
+          <li>Gross profit per customer per month: $49 × 82% = <strong>$40.18</strong>.</li>
+          <li>LTV: $40.18 × 33.3 = <strong>$1,340</strong>.</li>
+          <li>With a CAC of $180, LTV:CAC is <strong>7.4×</strong> — above the 3× benchmark, which usually means there is room to spend more on acquisition.</li>
+          <li>Maximum CAC at 3× LTV: <strong>$447</strong>. Payback: $180 ÷ $40.18 = <strong>4.5 months</strong>, comfortably inside the 12-month guide.</li>
+        </ul>
+        <p>Now hold everything and raise churn to 5%: lifetime drops to 20 months, LTV falls to $804, the ratio falls to 4.5×, and the affordable CAC drops from $447 to $268. The product is identical; the business is worth 40% less per customer. This is why retention work compounds and acquisition spend does not.</p>
+
+        <h2>Three traps in these numbers</h2>
+        <h3>The constant-churn assumption</h3>
+        <p>Dividing one by churn assumes that every month carries the same risk of losing a customer. Real cohorts churn hardest in the first 30 to 90 days and at the first renewal, then settle. Early in a company's life the formula will look better than reality, so use a cohort-based estimate — measure what share of each monthly signup group is still paying after 6, 12 and 24 months and average across cohorts.</p>
+        <h3>Logo churn versus revenue churn</h3>
+        <p>If small accounts leave and large ones expand, logo churn of 4% can coexist with revenue churn of 1.5%. LTV should be built on the revenue-weighted figure, because that is where the money actually walks out. Report both, and watch net revenue retention — expansion minus churn and contraction — as the single best health metric once you have a year of data.</p>
+        <h3>LTV is not cash</h3>
+        <p>LTV is a lifetime total discounted by nothing. Receiving $1,340 across 33 months is worth much less than receiving it today, and the gap matters when you are deciding whether to pay $600 now to acquire a customer. That is what payback period is for: keep it under 12 months and the LTV debate becomes much less urgent.</p>
+
+        <h2>What to do with the outputs</h2>
+        <p>If LTV:CAC is below 1, fix economics before growth: raise price, cut cost to serve, or stop the channel that is losing money. Between 1 and 3, tune the funnel and retention before scaling spend. Above 5, the constraint is usually acquisition capacity rather than economics — hire, add a channel, or test a higher CAC ceiling and watch payback. And if ARR is under about $1 million, put more of your attention on churn than on top-line growth: at 5% monthly churn a business loses 46% of its customers a year, which means the marketing team is refilling a bucket with a hole in it.</p>
+      </article>
+
+      <h2 style="margin-top:2.2em">Frequently asked questions</h2>
+      <details class="faq">
+        <summary>What counts as MRR?</summary>
+        <p>Recurring subscription revenue normalised to one month. An annual plan at $588 a year contributes $49 of MRR; a monthly plan at $49 contributes $49. One-off setup fees, professional services, hardware, marketplace pass-throughs and taxes collected belong outside MRR, which is why a business can have healthy revenue and a much smaller MRR.</p>
+      </details>
+      <details class="faq">
+        <summary>Should I use customer churn or revenue churn?</summary>
+        <p>Both, for different questions. Customer (logo) churn tells you how many accounts leave; revenue churn tells you how much MRR leaves and is the number that drives LTV. If your larger accounts stay longer, revenue churn will be lower than logo churn and LTV based on logo churn will understate the business.</p>
+      </details>
+      <details class="faq">
+        <summary>Which LTV formula should I use?</summary>
+        <p>Use ARPU multiplied by gross margin divided by monthly churn. Gross margin matters because hosting, support and payment fees are spent before that money can be reinvested in acquisition. A version that multiplies ARPU without gross margin overstates LTV — often by 20% or more for infrastructure-heavy products.</p>
+      </details>
+      <details class="faq">
+        <summary>What is a healthy LTV to CAC ratio?</summary>
+        <p>Around 3 to 1 is the conventional target for a self-serve or mid-market SaaS: each dollar of acquisition cost returns three dollars of gross-margin lifetime value. Below 1 to 1 you lose money on every customer; above 5 to 1 you are usually under-investing in growth. Payback period matters just as much: aim to recover CAC within 12 months, and within 18 months for annual contracts.</p>
+      </details>
+      <details class="faq">
+        <summary>Why does a 1% churn rate produce such a large LTV?</summary>
+        <p>Because the formula assumes a constant hazard rate, and 1 divided by 0.01 is 100 months. Real cohorts rarely behave that way: churn is heaviest in the first 90 days and in the first renewal, then flattens. For young companies the early cohort data almost always produces a more pessimistic LTV than the steady-state formula, so use it as a ceiling.</p>
+      </details>
+      <details class="faq">
+        <summary>How do annual contracts affect the calculation?</summary>
+        <p>Convert everything to a monthly basis: divide the annual price by 12 for ARPU and measure churn as the share of annual customers who do not renew, divided by 12 so it is comparable with monthly plans. Remember that annual prepayment improves cash flow without changing MRR, and that churn is only visible at renewal dates.</p>
+      </details>
+
+      <div class="disclaimer-note">
+        <p><strong>Model, not a valuation.</strong> Results depend on the inputs you provide and on the constant-churn, constant-ARPU assumption built into the formulas. They ignore seasonality, cohort effects, discounting and taxes. Nothing you type leaves your browser.</p>
+      </div>
+
+      <h2 style="margin-top:2.2em">Related calculators</h2>
+      <div class="related">
+        <a href="markup-margin-calculator.html">Markup, margin &amp; break-even <span>→</span></a>
+        <a href="compound-interest-calculator.html">Compound interest &amp; inflation <span>→</span></a>
+        <a href="freelance-rate-calculator.html">Freelance rate &amp; profit <span>→</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19v-5M9 19V9M14 19v-8M19 19V5"/></svg></span>
+          <span>Smart<em>Info</em>Hub</span>
+        </a>
+        <p>Free browser-based calculators for freelancers, founders and small-business owners — with the formula and a worked example under every tool.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="freelance-rate-calculator.html">Freelance hourly rate</a>
+        <a href="self-employment-tax-calculator.html">Self-employment tax</a>
+        <a href="markup-margin-calculator.html">Markup &amp; margin</a>
+        <a href="compound-interest-calculator.html">Compound interest</a>
+        <a href="saas-mrr-ltv-calculator.html">SaaS MRR &amp; LTV</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span data-year>2026</span> SmartInfoHub. All rights reserved.</p>
+      <p>Estimates for planning only — not financial, tax or legal advice.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/calc.js"></script>
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('saasForm');
+  var CHURNS = [1, 2, 3, 5, 7, 10];
+
+  function recalc() {
+    var customers = Math.max(0, SIH.read(document.getElementById('customers'), 0));
+    var arpu = Math.max(0, SIH.read(document.getElementById('arpu'), 0));
+    var churnPct = SIH.clamp(SIH.read(document.getElementById('churn'), 0), 0, 40);
+    var marginPct = SIH.clamp(SIH.read(document.getElementById('margin'), 0), 0, 100);
+    var cac = Math.max(0, SIH.read(document.getElementById('cac'), 0));
+    var expansionPct = SIH.clamp(SIH.read(document.getElementById('expansion'), 0), 0, 40);
+
+    var mrr = customers * arpu;
+    var arr = mrr * 12;
+    var churn = churnPct / 100;
+    var netChurn = churn - expansionPct / 100;
+    var grossProfit = arpu * (marginPct / 100);
+
+    var lifetime = netChurn > 0 ? 1 / netChurn : Infinity;
+    var ltv = grossProfit * lifetime;
+
+    SIH.setText('outMrr', SIH.money(mrr));
+    SIH.setText('outNote', SIH.num(customers) + ' customers × ' + SIH.money(arpu, 2) + ' ARPU · ' +
+      SIH.money(arr) + ' ARR · ' + SIH.money(mrr * churn) + ' of MRR churns each month.');
+    SIH.setText('outArr', SIH.money(arr));
+    SIH.setText('outLifetime', isFinite(lifetime) ? SIH.num(lifetime, 1) + ' mo' : '∞');
+    SIH.setText('outLifetimeYears', isFinite(lifetime) ? SIH.num(lifetime / 12, 1) + ' years' : 'No net churn');
+    SIH.setText('outLtv', isFinite(ltv) ? SIH.money(ltv) : '∞');
+    SIH.setText('outLtvSub', SIH.money(grossProfit, 2) + ' gross profit per month');
+
+    if (cac > 0 && isFinite(ltv)) {
+      var ratio = ltv / cac;
+      SIH.setText('outRatio', SIH.num(ratio, 1) + '×');
+      SIH.setText('outRatioNote', ratio < 1 ? 'Below 1× — you lose money per customer'
+        : ratio < 3 ? 'Under the 3× benchmark'
+        : ratio > 5 ? 'Above 5× — room to spend more'
+        : 'Healthy is around 3×');
+      SIH.setText('outMaxCac', SIH.money(ltv / 3));
+      SIH.setText('outPayback', grossProfit > 0 ? SIH.num(cac / grossProfit, 1) + ' mo' : '—');
+    } else {
+      SIH.setText('outRatio', '—');
+      SIH.setText('outRatioNote', 'Add a CAC to compare');
+      SIH.setText('outMaxCac', isFinite(ltv) ? SIH.money(ltv / 3) : '—');
+      SIH.setText('outPayback', '—');
+    }
+
+    var rows = '';
+    CHURNS.forEach(function (c) {
+      var nc = c / 100 - expansionPct / 100;
+      var life = nc > 0 ? 1 / nc : Infinity;
+      var value = grossProfit * life;
+      var isCurrent = Math.abs(c - churnPct) < 0.05;
+      rows += '<tr' + (isCurrent ? ' class="is-current"' : '') + '>' +
+        '<td>' + c + '%' + (isCurrent ? ' ← you' : '') + '</td>' +
+        '<td>' + (isFinite(life) ? SIH.num(life, 1) + ' mo' : '∞') + '</td>' +
+        '<td>' + (isFinite(value) ? SIH.money(value) : '∞') + '</td>' +
+        '<td>' + (isFinite(value) ? SIH.money(value / 3) : '∞') + '</td>' +
+        '<td>' + SIH.num(customers * c / 100, 1) + '</td></tr>';
+    });
+    document.getElementById('churnRows').innerHTML = rows;
+  }
+
+  form.addEventListener('reset', function () { setTimeout(recalc, 0); });
+  SIH.bind(form, recalc, document.getElementById('formError'));
+})();
+</script>
+</body>
+</html>

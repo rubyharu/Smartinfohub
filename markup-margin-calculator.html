@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markup &amp; Margin Calculator with Break-Even | SmartInfoHub</title>
+<meta name="description" content="Convert cost into selling price, margin and markup, subtract marketplace fees, and find the break-even price and monthly units your product needs to be profitable.">
+<link rel="canonical" href="https://smartinfohub.com/markup-margin-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartInfoHub">
+<meta property="og:title" content="Markup, Gross Margin &amp; Break-Even Price Calculator">
+<meta property="og:description" content="Margin vs markup, profit per unit after fees, break-even price and break-even volume — in one calculator.">
+<meta property="og:url" content="https://smartinfohub.com/markup-margin-calculator.html">
+<meta property="og:image" content="https://smartinfohub.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Markup, Gross Margin & Break-Even Price Calculator",
+  "url": "https://smartinfohub.com/markup-margin-calculator.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "description": "Converts unit cost and selling price into gross margin, markup, profit per unit after marketplace fees, fee-aware break-even price and break-even monthly volume.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "SmartInfoHub", "url": "https://smartinfohub.com/" },
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartinfohub.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Markup & Margin Calculator", "item": "https://smartinfohub.com/markup-margin-calculator.html" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between markup and margin?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Markup is profit divided by cost; margin is profit divided by selling price. A product that costs $40 and sells for $60 has a 50% markup but a 33.3% margin. Markup is useful when you are setting a price from a cost, margin is what you actually report and what investors compare." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is a 50% markup only a 33% margin?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because the two figures use different denominators. Markup measures profit against what you paid ($20 profit on a $40 cost is 50%), while margin measures the same $20 against what the customer paid ($20 on a $60 price is 33.3%). The gap widens as the markup grows, which is why quoting a markup can make a business look more profitable than it is." }
+    },
+    {
+      "@type": "Question",
+      "name": "What gross margin should a small product business aim for?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It depends on the category, but as a working guide: handmade and physical retail goods typically need 50% to 65% gross margin to cover returns, ads and platform fees; digital products and software should exceed 75%; wholesale and grocery run on 20% to 35%. If your margin is below your category norm, you need higher volume or a different cost base, not more effort." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do marketplace fees change the right price?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Percentage fees are charged on the selling price, not on your cost, so they must be modelled as a share of revenue. On a $60 item with an 8% fee plus $0.30 per order you keep $5.10 less, which cuts a 60% margin to 51.5%. To hold a target margin after fees, divide cost plus the fixed fee by one minus the percentage fee minus the target margin." }
+    },
+    {
+      "@type": "Question",
+      "name": "What costs belong in the unit cost?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Everything that scales with each unit sold: materials, manufacturing, packaging, inbound freight, duties, a realistic allowance for returns and breakage, and any per-order handling cost. One-off costs such as a product photo shoot or a mould belong in monthly fixed costs, not in the unit cost, or your margin will look worse on low volume than it really is." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my break-even price different from my cost price?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because selling at cost still loses money once fees are deducted. The break-even price is the point where the selling price minus percentage fees minus the fixed per-order fee equals your unit cost, so any price below it produces a loss on every sale. On a $24 cost with an 8% fee and $0.30 per order, that floor is $26.41." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="SmartInfoHub home">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19v-5M9 19V9M14 19v-8M19 19V5"/></svg></span>
+      <span>Smart<em>Info</em>Hub</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">All tools</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero hero--compact">
+    <div class="container">
+      <p class="crumbs"><a href="index.html">Home</a><span>/</span>Markup &amp; margin calculator</p>
+      <h1>Markup, Gross Margin &amp; Break-Even Price Calculator</h1>
+      <p class="lede">Put in a cost and a selling price. Get margin, markup, the profit that survives platform fees, the break-even price, and how many units a month you need to cover fixed costs.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section--tight">
+      <div class="calc">
+        <form class="panel panel--inputs" id="marginForm" novalidate>
+          <div class="panel__head">
+            <h2>Price and cost</h2>
+            <p>Fees are charged on the selling price, so they are handled separately from cost.</p>
+          </div>
+          <div class="field-grid">
+            <div class="field-grid field-grid--2">
+              <div class="field">
+                <label for="cost">Unit cost</label>
+                <div class="input-wrap"><span class="prefix">$</span><input id="cost" type="number" inputmode="decimal" min="0" step="0.5" value="24" class="has-prefix"></div>
+                <span class="field__hint">Landed cost per unit</span>
+              </div>
+              <div class="field">
+                <label for="price">Selling price</label>
+                <div class="input-wrap"><span class="prefix">$</span><input id="price" type="number" inputmode="decimal" min="0" step="1" value="60" class="has-prefix"></div>
+                <span class="field__hint">What the customer pays</span>
+              </div>
+            </div>
+            <div class="field-grid field-grid--2">
+              <div class="field">
+                <label for="targetMargin">Target gross margin</label>
+                <div class="input-wrap"><input id="targetMargin" type="number" inputmode="decimal" min="0" max="99" step="1" value="40" class="has-suffix"><span class="suffix">%</span></div>
+                <span class="field__hint">Used for the suggested price below</span>
+              </div>
+              <div class="field">
+                <label for="feePct">Sales fee</label>
+                <div class="input-wrap"><input id="feePct" type="number" inputmode="decimal" min="0" max="50" step="0.1" value="8" class="has-suffix"><span class="suffix">%</span></div>
+                <span class="field__hint">Marketplace or payment fee</span>
+              </div>
+            </div>
+            <div class="field-grid field-grid--2">
+              <div class="field">
+                <label for="feeFixed">Fixed fee per order</label>
+                <div class="input-wrap"><span class="prefix">$</span><input id="feeFixed" type="number" inputmode="decimal" min="0" step="0.05" value="0.30" class="has-prefix"></div>
+              </div>
+              <div class="field">
+                <label for="units">Units sold per month</label>
+                <div class="input-wrap"><input id="units" type="number" inputmode="decimal" min="0" step="5" value="120"></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fixedCosts">Monthly fixed costs</label>
+              <div class="input-wrap"><span class="prefix">$</span><input id="fixedCosts" type="number" inputmode="decimal" min="0" step="50" value="800" class="has-prefix"></div>
+              <span class="field__hint">Shop subscription, software, storage, ads budget</span>
+            </div>
+          </div>
+          <p class="form-error" id="formError" role="alert">Please enter numbers only. Use digits without letters or symbols.</p>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="submit">Calculate margin</button>
+            <button class="btn btn--ghost" type="reset" id="resetBtn">Reset to example</button>
+          </div>
+        </form>
+
+        <div aria-live="polite">
+          <div class="output-hero">
+            <p class="output-hero__label" id="heroLabel">Gross margin on your price</p>
+            <p class="output-hero__value" id="outMargin">60.0%</p>
+            <p class="output-hero__note" id="outNote">$36.00 profit per unit on a $60.00 price, before platform fees.</p>
+          </div>
+          <div class="output-grid">
+            <div class="out-card">
+              <p class="out-card__label">Markup on cost</p>
+              <p class="out-card__value" id="outMarkup">150%</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Profit per unit</p>
+              <p class="out-card__value" id="outProfit">$36.00</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Fees per sale</p>
+              <p class="out-card__value" id="outFees">$5.10</p>
+            </div>
+            <div class="out-card out-card--accent">
+              <p class="out-card__label">Net profit after fees</p>
+              <p class="out-card__value" id="outNet">$30.90</p>
+              <p class="out-card__sub" id="outNetMargin">51.5% net margin</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Break-even price (fees covered)</p>
+              <p class="out-card__value" id="outBreakEvenPrice">$26.41</p>
+              <p class="out-card__sub">Sell below this and every unit loses money</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label" id="targetPriceLabel">Price for 40% margin</p>
+              <p class="out-card__value" id="outTargetPrice">$46.73</p>
+              <p class="out-card__sub">After fees, before discounts</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Break-even units per month</p>
+              <p class="out-card__value" id="outBEUnits">26</p>
+              <p class="out-card__sub" id="outBENote">To cover $800 of fixed costs</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Monthly net profit</p>
+              <p class="out-card__value" id="outMonthlyProfit">$2,908</p>
+              <p class="out-card__sub" id="outMonthlyNote">At 120 units a month</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <h2>Price ladder</h2>
+      <p class="prose" style="margin-bottom:0">The same product priced 20% lower and higher. Margin moves much faster than price, which is why a small discount can erase a month's profit.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Selling price</th><th scope="col">Fees</th><th scope="col">Net profit / unit</th><th scope="col">Gross margin</th><th scope="col">Net margin</th></tr>
+          </thead>
+          <tbody id="ladderRows">
+            <tr><td>$60.00</td><td>$5.10</td><td>$30.90</td><td>60.0%</td><td>51.5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <article class="prose">
+        <h2>What this calculator does</h2>
+        <p>Pricing a product is two questions wearing one coat. The first is <strong>what the customer pays</strong>, which the market decides. The second is <strong>what you keep</strong>, which the arithmetic decides. This calculator answers both and shows the bridge between them: gross profit, gross margin, markup on cost, the platform fee that comes off the top, the net profit that finally lands, and the volume needed to cover the fixed cost of running the shop.</p>
+        <p>It also works backwards. If you know the margin you need rather than the price you want, it returns the price that produces it — after fees, not before. That last detail is the one that catches sellers out: a price set for a 40% margin without accounting for an 8% marketplace fee actually delivers around 35%.</p>
+
+        <h2>Margin and markup are not the same number</h2>
+        <p>Almost every pricing mistake starts here. Both measure the same profit; they divide it by different things.</p>
+        <ul>
+          <li><strong>Markup</strong> = profit ÷ cost. It tells you how much you added on top of what you paid.</li>
+          <li><strong>Margin</strong> = profit ÷ selling price. It tells you what share of revenue is profit, which is what your accounts and your bank balance care about.</li>
+        </ul>
+        <p>A $40 cost sold at $60 is a 50% markup and a 33.3% margin. Say “fifty percent” to yourself and you will price as though half of every sale is profit; say “thirty-three percent” and you will budget correctly. The higher the markup, the wider the gap — at a 100% markup the margin is 50%, and at a 400% markup it is 80%.</p>
+
+        <h2>How to use it</h2>
+        <ol>
+          <li><strong>Build an honest unit cost.</strong> Materials or purchase price, packaging, inbound freight, customs and duty, plus an allowance for returns and breakage. If a supplier's price is quoted per case, divide it down. Everything that scales with each unit sold belongs here.</li>
+          <li><strong>Enter the price the customer actually pays.</strong> If you list at $60 but run a permanent 10% promotion, use $54 — the calculator should see the money that arrives, not the sticker.</li>
+          <li><strong>Add your fees.</strong> Marketplace fees, payment processing, currency conversion and affiliate commissions all belong in the percentage field. Fixed per-order charges, such as a payment gateway's flat fee or a listing fee, go in the fixed field.</li>
+          <li><strong>Set a target margin</strong> you would be happy with, and read the suggested price. If that price is above what the market will bear, the answer is not a thinner margin — it is a lower cost, a higher-value product, or a different channel.</li>
+          <li><strong>Enter fixed costs and monthly volume</strong> to see whether the business as a whole is profitable, not just each unit. A product with a healthy margin on zero sales still loses the subscription.</li>
+        </ol>
+
+        <h2>The formulas</h2>
+        <div class="formula"><span class="cm">// from cost and price</span>
+profit          = price − cost
+gross_margin    = profit ÷ price × 100
+markup          = profit ÷ cost × 100
+
+<span class="cm">// after fees (percentage fee on price + fixed fee per order)</span>
+fees            = price × fee_rate + fixed_fee
+net_profit      = price − cost − fees
+net_margin      = net_profit ÷ price × 100
+
+<span class="cm">// working backwards</span>
+price_from_margin      = cost ÷ (1 − margin)
+breakeven_price        = (cost + fixed_fee) ÷ (1 − fee_rate)
+price_for_target_after_fees = (cost + fixed_fee) ÷ (1 − fee_rate − margin)
+
+<span class="cm">// volume</span>
+breakeven_units = fixed_costs ÷ net_profit_per_unit</div>
+        <p>There is a hard limit buried in the last formula: if the fee rate plus the target margin reaches 100%, no price exists. At an 8% fee you cannot ask for a 92% margin after fees — the equation has no solution, because the fee is charged on a price that is trying to be almost entirely profit.</p>
+
+        <h2>Worked example: a $24 product sold at $60</h2>
+        <ul>
+          <li>Gross profit: $60 − $24 = <strong>$36</strong> per unit.</li>
+          <li>Gross margin: $36 ÷ $60 = <strong>60%</strong>. Markup: $36 ÷ $24 = <strong>150%</strong>.</li>
+          <li>Fees at 8% plus $0.30: $4.80 + $0.30 = <strong>$5.10</strong>.</li>
+          <li>Net profit after fees: $36 − $5.10 = <strong>$30.90</strong>, a net margin of <strong>51.5%</strong>.</li>
+          <li>Break-even price: ($24 + $0.30) ÷ 0.92 = <strong>$26.41</strong>. Below that, every sale loses money.</li>
+          <li>Price for a 40% margin after fees: ($24 + $0.30) ÷ (1 − 0.08 − 0.40) = <strong>$46.73</strong>.</li>
+          <li>With $800 of monthly fixed costs, break-even volume is $800 ÷ $30.90 = <strong>25.9 → 26 units</strong>. At 120 units a month the shop nets 120 × $30.90 − $800 = <strong>$2,908</strong>.</li>
+        </ul>
+        <p>Now run the same product at a 20% discount, $48. Fees fall to $4.14, net profit falls to $19.86, and the monthly profit at 120 units drops from $2,908 to $1,583 — a 20% price cut costs 46% of the profit. That asymmetry is the whole reason to know your margin before you agree to a promotion.</p>
+
+        <h2>Where sellers get the number wrong</h2>
+        <h3>Forgetting that fees are charged on the price</h3>
+        <p>A 15% referral fee on a $60 sale is $9, not 15% of your $24 cost. Because the fee scales with price, raising the price raises the fee too — which is why the fee-aware formula divides by (1 − fee − margin) rather than subtracting a fixed amount.</p>
+        <h3>Treating shipping as free</h3>
+        <p>“Free shipping” is a marketing decision with a cost. If you absorb $6 of postage on a $60 order, your net profit is $24.90, not $30.90, and your break-even volume rises from 26 units to 33. Either charge for shipping or fold it into the price and say so.</p>
+        <h3>Pricing to a margin you never measure</h3>
+        <p>Most sellers set a price once and never check it against actuals. Recalculate each quarter with the real fee rate, the real return rate and the real landed cost — currency moves, supplier prices move, and platforms change their fee schedules more often than anyone expects.</p>
+
+        <h2>Using the break-even number</h2>
+        <p>The break-even price is the floor, and the break-even volume is the target. Between them they define the space in which the product is a business rather than a hobby: price above $26.41 and sell more than 26 units a month. If a realistic price cannot clear the floor, the product needs a lower cost base; if a realistic volume cannot clear the target, it needs a bigger market or a higher price. Both are honest answers, and both are cheaper to discover before you buy inventory than after.</p>
+      </article>
+
+      <h2 style="margin-top:2.2em">Frequently asked questions</h2>
+      <details class="faq">
+        <summary>What is the difference between markup and margin?</summary>
+        <p>Markup is profit divided by cost; margin is profit divided by selling price. A product that costs $40 and sells for $60 has a 50% markup but a 33.3% margin. Markup is useful when you are setting a price from a cost, margin is what you actually report and what investors compare.</p>
+      </details>
+      <details class="faq">
+        <summary>Why is a 50% markup only a 33% margin?</summary>
+        <p>Because the two figures use different denominators. Markup measures profit against what you paid ($20 profit on a $40 cost is 50%), while margin measures the same $20 against what the customer paid ($20 on a $60 price is 33.3%). The gap widens as the markup grows, which is why quoting a markup can make a business look more profitable than it is.</p>
+      </details>
+      <details class="faq">
+        <summary>What gross margin should a small product business aim for?</summary>
+        <p>It depends on the category, but as a working guide: handmade and physical retail goods typically need 50% to 65% gross margin to cover returns, ads and platform fees; digital products and software should exceed 75%; wholesale and grocery run on 20% to 35%. If your margin is below your category norm, you need higher volume or a different cost base, not more effort.</p>
+      </details>
+      <details class="faq">
+        <summary>How do marketplace fees change the right price?</summary>
+        <p>Percentage fees are charged on the selling price, not on your cost, so they must be modelled as a share of revenue. On a $60 item with an 8% fee plus $0.30 per order you keep $5.10 less, which cuts a 60% margin to 51.5%. To hold a target margin after fees, divide cost plus the fixed fee by one minus the percentage fee minus the target margin.</p>
+      </details>
+      <details class="faq">
+        <summary>What costs belong in the unit cost?</summary>
+        <p>Everything that scales with each unit sold: materials, manufacturing, packaging, inbound freight, duties, a realistic allowance for returns and breakage, and any per-order handling cost. One-off costs such as a product photo shoot or a mould belong in monthly fixed costs, not in the unit cost, or your margin will look worse on low volume than it really is.</p>
+      </details>
+      <details class="faq">
+        <summary>Why is my break-even price different from my cost price?</summary>
+        <p>Because selling at cost still loses money once fees are deducted. The break-even price is the point where the selling price minus percentage fees minus the fixed per-order fee equals your unit cost, so any price below it produces a loss on every sale. On a $24 cost with an 8% fee and $0.30 per order, that floor is $26.41.</p>
+      </details>
+
+      <div class="disclaimer-note">
+        <p><strong>Estimates only.</strong> Fee rates, return rates and landed costs vary by channel and change over time — check your platform's current schedule and your actual invoices. This calculator ignores income tax, VAT or sales tax collected on behalf of a tax authority, and volume discounts. Nothing you type leaves your browser.</p>
+      </div>
+
+      <h2 style="margin-top:2.2em">Related calculators</h2>
+      <div class="related">
+        <a href="saas-mrr-ltv-calculator.html">SaaS MRR, churn &amp; LTV <span>→</span></a>
+        <a href="freelance-rate-calculator.html">Freelance rate &amp; profit <span>→</span></a>
+        <a href="compound-interest-calculator.html">Compound interest &amp; inflation <span>→</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19v-5M9 19V9M14 19v-8M19 19V5"/></svg></span>
+          <span>Smart<em>Info</em>Hub</span>
+        </a>
+        <p>Free browser-based calculators for freelancers, founders and small-business owners — with the formula and a worked example under every tool.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="freelance-rate-calculator.html">Freelance hourly rate</a>
+        <a href="self-employment-tax-calculator.html">Self-employment tax</a>
+        <a href="markup-margin-calculator.html">Markup &amp; margin</a>
+        <a href="compound-interest-calculator.html">Compound interest</a>
+        <a href="saas-mrr-ltv-calculator.html">SaaS MRR &amp; LTV</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span data-year>2026</span> SmartInfoHub. All rights reserved.</p>
+      <p>Estimates for planning only — not financial, tax or legal advice.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/calc.js"></script>
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('marginForm');
+
+  function recalc() {
+    var cost = Math.max(0, SIH.read(document.getElementById('cost'), 0));
+    var price = Math.max(0, SIH.read(document.getElementById('price'), 0));
+    var target = SIH.clamp(SIH.read(document.getElementById('targetMargin'), 0), 0, 95);
+    var feePct = SIH.clamp(SIH.read(document.getElementById('feePct'), 0), 0, 50);
+    var feeFixed = Math.max(0, SIH.read(document.getElementById('feeFixed'), 0));
+    var units = Math.max(0, SIH.read(document.getElementById('units'), 0));
+    var fixedCosts = Math.max(0, SIH.read(document.getElementById('fixedCosts'), 0));
+
+    var feeRate = feePct / 100;
+    var profit = price - cost;
+    var margin = price > 0 ? (profit / price) * 100 : 0;
+    var markup = cost > 0 ? (profit / cost) * 100 : 0;
+    var fees = price * feeRate + feeFixed;
+    var netProfit = price - cost - fees;
+    var netMargin = price > 0 ? (netProfit / price) * 100 : 0;
+
+    var bePrice = feeRate < 1 ? (cost + feeFixed) / (1 - feeRate) : 0;
+    var targetDenominator = 1 - feeRate - target / 100;
+    var targetPrice = targetDenominator > 0.0001 ? (cost + feeFixed) / targetDenominator : null;
+
+    SIH.setText('outMargin', SIH.pct(margin, 1));
+    SIH.setText('outNote', SIH.money(profit, 2) + ' profit per unit on a ' + SIH.money(price, 2) +
+      ' price, before platform fees.');
+    SIH.setText('outMarkup', cost > 0 ? SIH.pct(markup, 0) : '—');
+    SIH.setText('outProfit', SIH.money(profit, 2));
+    SIH.setText('outFees', SIH.money(fees, 2));
+    SIH.setText('outNet', SIH.money(netProfit, 2));
+    SIH.setText('outNetMargin', SIH.pct(netMargin, 1) + ' net margin');
+    SIH.setText('outBreakEvenPrice', SIH.money(bePrice, 2));
+    SIH.setText('targetPriceLabel', 'Price for ' + SIH.pct(target, 0) + ' margin');
+    SIH.setText('outTargetPrice', targetPrice === null ? '—' : SIH.money(targetPrice, 2));
+
+    var beUnits = netProfit > 0 ? fixedCosts / netProfit : Infinity;
+    SIH.setText('outBEUnits', isFinite(beUnits) ? SIH.num(Math.ceil(beUnits)) : '—');
+    SIH.setText('outBENote', netProfit > 0
+      ? 'To cover ' + SIH.money(fixedCosts) + ' of fixed costs'
+      : 'No sale covers fixed costs at this price');
+    SIH.setText('outMonthlyProfit', SIH.money(units * netProfit - fixedCosts));
+    SIH.setText('outMonthlyNote', 'At ' + SIH.num(units) + ' units a month');
+
+    /* Price ladder */
+    var mults = [0.8, 0.9, 1, 1.1, 1.2];
+    var rows = '';
+    mults.forEach(function (m) {
+      var p = price * m;
+      var f = p * feeRate + feeFixed;
+      var np = p - cost - f;
+      var gm = p > 0 ? ((p - cost) / p) * 100 : 0;
+      var nm = p > 0 ? (np / p) * 100 : 0;
+      var isCurrent = m === 1;
+      rows += '<tr' + (isCurrent ? ' class="is-current"' : '') + '>' +
+        '<td>' + SIH.money(p, 2) + (isCurrent ? ' ← your price' : '') + '</td>' +
+        '<td>' + SIH.money(f, 2) + '</td>' +
+        '<td>' + SIH.money(np, 2) + '</td>' +
+        '<td>' + SIH.pct(gm, 1) + '</td>' +
+        '<td>' + SIH.pct(nm, 1) + '</td></tr>';
+    });
+    document.getElementById('ladderRows').innerHTML = rows;
+  }
+
+  form.addEventListener('reset', function () { setTimeout(recalc, 0); });
+  SIH.bind(form, recalc, document.getElementById('formError'));
+})();
+</script>
+</body>
+</html>

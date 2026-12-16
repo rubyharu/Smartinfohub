@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Hourly Rate &amp; Day Rate Calculator | SmartInfoHub</title>
+<meta name="description" content="Work backwards from the take-home income you want to the hourly rate, day rate and monthly revenue you need, including overheads, taxes and unpaid time off.">
+<link rel="canonical" href="https://smartinfohub.com/freelance-rate-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartInfoHub">
+<meta property="og:title" content="Freelance Hourly Rate &amp; Profit Calculator">
+<meta property="og:description" content="Enter your target income, overheads, tax rate and billable hours to get the minimum hourly rate, day rate and monthly revenue that actually pays you.">
+<meta property="og:url" content="https://smartinfohub.com/freelance-rate-calculator.html">
+<meta property="og:image" content="https://smartinfohub.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Freelance Hourly Rate & Profit Calculator",
+  "url": "https://smartinfohub.com/freelance-rate-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "description": "Calculates the hourly rate, day rate and monthly revenue a freelancer needs from target take-home income, monthly business costs, an expected tax rate and billable hours per week.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "SmartInfoHub", "url": "https://smartinfohub.com/" },
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartinfohub.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Freelance Hourly Rate Calculator", "item": "https://smartinfohub.com/freelance-rate-calculator.html" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many billable hours per week should I enter?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Enter the hours you can genuinely invoice, not the hours you work. A solo freelancer usually bills 20 to 30 hours out of a 40-hour week; the rest goes to sales, admin, email, invoicing and learning. If you are new to freelancing, start at 20 and treat anything above it as upside." }
+    },
+    {
+      "@type": "Question",
+      "name": "What tax rate should I use in the calculator?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Use your combined marginal rate on business profit, not just income tax. In the US that is self-employment tax (15.3% on 92.35% of net profit) plus federal income tax plus state tax, which for most solo freelancers lands between 25% and 35%. In the UK it is income tax plus Class 4 National Insurance. If you are unsure, use a conservative 30% and adjust after your first full tax year." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculated rate include health insurance, pensions or retirement saving?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Only if you put them in. Health premiums, pension contributions, software subscriptions, insurance, accounting fees, a home-office share and equipment replacement all belong in monthly business costs or other annual costs. A useful rule is to add 15% to 25% on top of your personal income target for benefits an employer would normally pay." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my required rate higher than what agencies charge clients?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Because an agency bills a team of people for most of the year and spreads its overheads across many projects, while you bill a smaller number of hours and must cover 100% of your own non-billable time. Comparing an employee salary with a freelance rate without adding overheads, unpaid leave and tax is the most common pricing mistake freelancers make." }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I quote an hourly rate or a day rate?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Quote a day rate when the work is hard to slice into hours, and keep the hourly rate as the number you use internally to price small jobs. The calculator shows a day rate based on eight billable hours; if your day includes meetings and setup, use six. Never publish both without a stated minimum engagement, or clients will book single hours indefinitely." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator work outside the United States?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The maths is currency-neutral: enter amounts in your own currency and read the results in the same currency. Tax rates differ by country, so replace the default with your own combined marginal rate, and remember that VAT, GST and sales tax are charged on top of your rate and are not part of your income." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="SmartInfoHub home">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19v-5M9 19V9M14 19v-8M19 19V5"/></svg></span>
+      <span>Smart<em>Info</em>Hub</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools">All tools</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero hero--compact">
+    <div class="container">
+      <p class="crumbs"><a href="index.html">Home</a><span>/</span>Freelance rate calculator</p>
+      <h1>Freelance Hourly Rate &amp; Profit Calculator</h1>
+      <p class="lede">Set the income you want to take home, then find the lowest hourly rate that covers your overheads, your taxes and your time off. Everything is calculated in your browser.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section--tight">
+      <div class="calc">
+        <form class="panel panel--inputs" id="rateForm" novalidate>
+          <div class="panel__head">
+            <h2>Your numbers</h2>
+            <p>Change any field and the results update immediately.</p>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="takeHome">Target annual take-home pay <span class="field__hint">— what you keep after tax</span></label>
+              <div class="input-wrap"><span class="prefix">$</span><input id="takeHome" type="number" inputmode="decimal" min="0" step="1000" value="85000" class="has-prefix"></div>
+            </div>
+            <div class="field-grid field-grid--2">
+              <div class="field">
+                <label for="monthlyCosts">Monthly business costs</label>
+                <div class="input-wrap"><span class="prefix">$</span><input id="monthlyCosts" type="number" inputmode="decimal" min="0" step="50" value="1200" class="has-prefix"></div>
+                <span class="field__hint">Software, insurance, coworking, phone</span>
+              </div>
+              <div class="field">
+                <label for="annualCosts">Other annual costs</label>
+                <div class="input-wrap"><span class="prefix">$</span><input id="annualCosts" type="number" inputmode="decimal" min="0" step="500" value="3000" class="has-prefix"></div>
+                <span class="field__hint">Equipment, accounting, training</span>
+              </div>
+            </div>
+            <div class="field-grid field-grid--2">
+              <div class="field">
+                <label for="taxRate">Expected tax rate on profit</label>
+                <div class="input-wrap"><input id="taxRate" type="number" inputmode="decimal" min="0" max="60" step="1" value="30" class="has-suffix"><span class="suffix">%</span></div>
+                <span class="field__hint">Income tax + self-employment tax</span>
+              </div>
+              <div class="field">
+                <label for="weeksOff">Weeks off per year</label>
+                <div class="input-wrap"><input id="weeksOff" type="number" inputmode="decimal" min="0" max="51" step="1" value="5" class="has-suffix"><span class="suffix">wk</span></div>
+                <span class="field__hint">Holidays, sick days, slow weeks</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="billable">Billable hours per week</label>
+              <div class="input-wrap"><input id="billable" type="number" inputmode="decimal" min="1" max="80" step="1" value="25" class="has-suffix"><span class="suffix">hr</span></div>
+              <span class="field__hint">Only hours you can put on an invoice — not total working hours</span>
+            </div>
+          </div>
+          <p class="form-error" id="formError" role="alert">Please enter numbers only. Use digits without letters or symbols.</p>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="submit">Calculate my rate</button>
+            <button class="btn btn--ghost" type="reset" id="resetBtn">Reset to example</button>
+          </div>
+        </form>
+
+        <div aria-live="polite">
+          <div class="output-hero">
+            <p class="output-hero__label">Minimum hourly rate</p>
+            <p class="output-hero__value" id="outHourly">$118.15</p>
+            <p class="output-hero__note" id="outNote">Covers $17,400 of expenses and 30% tax on $121,429 of profit, across 1,175 billable hours.</p>
+          </div>
+          <div class="output-grid">
+            <div class="out-card">
+              <p class="out-card__label">Day rate (8 billable hours)</p>
+              <p class="out-card__value" id="outDay">$945</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Monthly revenue target</p>
+              <p class="out-card__value" id="outMonthly">$11,569</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Annual revenue to invoice</p>
+              <p class="out-card__value" id="outAnnual">$138,829</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Billable hours per year</p>
+              <p class="out-card__value" id="outHours">1,175</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Take-home per billed hour</p>
+              <p class="out-card__value" id="outNetHourly">$72.34</p>
+              <p class="out-card__sub">What actually reaches you</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Tax to set aside each year</p>
+              <p class="out-card__value" id="outTax">$36,429</p>
+              <p class="out-card__sub" id="outTaxMonthly">≈ $3,036 a month</p>
+            </div>
+            <div class="out-card out-card--wide">
+              <p class="out-card__label">Split of every billed hour</p>
+              <p class="out-card__value" id="outSplit">$72.34 you · $34.67 tax · $14.81 overhead</p>
+              <div class="bar" aria-hidden="true">
+                <span class="bar__seg bar__seg--contrib" id="barYou" style="width:61.2%"></span>
+                <span class="bar__seg" id="barTax" style="width:29.3%;background:#c7d7f7"></span>
+                <span class="bar__seg" id="barCost" style="width:9.5%;background:#e2e8f0"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <h2>What changes if you bill fewer hours</h2>
+      <p class="prose" style="margin-bottom:0">Your revenue target stays the same, so every hour you cannot bill has to be paid for by the hours you can. This table shows the rate you would need at different weekly workloads.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Billable hrs / week</th><th scope="col">Billable hrs / year</th><th scope="col">Hourly rate needed</th><th scope="col">Day rate (8 h)</th><th scope="col">Take-home per hour</th></tr>
+          </thead>
+          <tbody id="loadRows">
+            <tr><td>10</td><td>470</td><td>$295</td><td>$2,363</td><td>$181</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="field__hint">Highlighted row = your current input. Same income target, same expenses, same tax rate.</p>
+    </section>
+
+    <section class="section">
+      <article class="prose">
+        <h2>What this freelance rate calculator does</h2>
+        <p>Most rate calculators start with a number you made up, like “$50 an hour feels reasonable”, and then tell you what you would earn. This one runs the calculation the other way round. You state the outcome you want — the money that actually lands in your bank account after expenses and tax — and it derives the minimum rate that produces it. The difference matters: a rate that feels fine and a rate that funds your life are rarely the same number.</p>
+        <p>The tool combines five inputs into one figure. Your target take-home pay sets the goal. Monthly and annual business costs cover everything you spend to be able to work. The tax rate grosses your target back up to pre-tax profit. Weeks off protects the holiday and sick days that employees get paid for and freelancers do not. Billable hours per week converts an annual revenue target into an hourly price. The output is a floor, not a ceiling: the rate below which the year does not work.</p>
+
+        <h2>How to use it, step by step</h2>
+        <ol>
+          <li><strong>Start with take-home pay, not revenue.</strong> Put in the amount you want to keep after tax — the number that pays rent, food, savings and fun. If you are leaving a salary, use your net pay rather than your gross salary, then add anything the salary quietly covered, such as a pension match or health premium.</li>
+          <li><strong>Add up what the business costs you.</strong> Monthly costs are the recurring ones: software, hosting, phone, insurance, coworking or a home-office share, accounting. Other annual costs are the lumpy ones: a new laptop every three years, conference tickets, training, professional fees, equipment repairs.</li>
+          <li><strong>Pick an honest tax rate.</strong> This is the combined rate on <em>profit</em>, not on revenue. In the US, self-employed people pay 15.3% self-employment tax on 92.35% of net profit, plus federal income tax, plus state tax where it applies — a 25% to 35% band for most solo operators. In the UK, income tax plus Class 4 National Insurance. Add a point or two of margin so a good year does not turn into a surprise bill.</li>
+          <li><strong>Take your time off seriously.</strong> Five weeks is not generous; it is roughly what an employee gets in public holidays plus annual leave, before sick days. If you enter zero, the calculator will hand you a rate that assumes you never stop, and burnout is not a business model.</li>
+          <li><strong>Enter billable hours only.</strong> This is the input people get wrong most often. Admin, proposals, invoicing, marketing, learning and the gaps between projects are real work that no client pays for. A 40-hour week that produces 25 billable hours is normal and healthy for a solo freelancer.</li>
+        </ol>
+
+        <h2>The formula behind the numbers</h2>
+        <p>The whole model is four lines of arithmetic, and you can reproduce it in any spreadsheet to check the result:</p>
+        <div class="formula"><span class="cm">// annual figures</span>
+annual_expenses   = monthly_costs × 12 + other_annual_costs
+profit_before_tax = take_home ÷ (1 − tax_rate)
+revenue_needed    = profit_before_tax + annual_expenses
+
+<span class="cm">// hours and rate</span>
+weeks_worked      = 52 − weeks_off
+billable_hours    = billable_hours_per_week × weeks_worked
+hourly_rate       = revenue_needed ÷ billable_hours
+day_rate          = hourly_rate × 8</div>
+        <p>Two details are worth noticing. First, tax is applied to profit rather than to revenue, which is why expenses are added after the gross-up and not before — expenses are deductible, so you do not pay tax on the money you spend on the business. Second, the day rate is a straight multiple of eight billable hours. If your working day includes calls, travel or admin, an eight-hour day rarely yields eight billable hours, so price the day at six or seven hours of the hourly rate.</p>
+
+        <h2>Worked example: $85,000 take-home</h2>
+        <p>Take the calculator's default inputs: a target of $85,000 in take-home pay, $1,200 of monthly business costs plus $3,000 of other annual costs, a 30% combined tax rate, five weeks off, and 25 billable hours a week.</p>
+        <ul>
+          <li>Annual expenses: $1,200 × 12 + $3,000 = <strong>$17,400</strong>.</li>
+          <li>Profit needed before tax: $85,000 ÷ 0.70 = <strong>$121,429</strong>.</li>
+          <li>Revenue to invoice: $121,429 + $17,400 = <strong>$138,829</strong> a year, or about <strong>$11,569</strong> a month.</li>
+          <li>Working weeks: 52 − 5 = 47, so billable hours are 25 × 47 = <strong>1,175</strong>.</li>
+          <li>Hourly rate: $138,829 ÷ 1,175 = <strong>$118.15</strong>. Round up to $120.</li>
+          <li>Of every billed hour, about $72.34 reaches you, $34.67 goes to tax and $14.81 covers overhead.</li>
+        </ul>
+        <p>Notice what the model does to the “I'll just charge $60 an hour” instinct. At $60 and 25 billable hours a week, the same freelancer invoices $70,500 a year, spends $17,400 on the business, and pays roughly $15,930 in tax — leaving about $37,170, less than half the target. That is the gap this calculator exists to expose.</p>
+
+        <h2>Three inputs people get wrong</h2>
+        <h3>1. Billable hours are not working hours</h3>
+        <p>A useful reality check: divide your billable hours by your total working hours. If the ratio is above 70%, you are either extremely efficient or — more likely — you are forgetting sales and admin time. Keep a time log for two weeks and use the real number. It is the single fastest way to find out why the month felt busy but the invoice was small.</p>
+        <h3>2. Tax is not a flat 20%</h3>
+        <p>Freelancers pay both halves of social insurance and their own income tax, and there is usually a state or local layer. Use your marginal rate on the last dollar of profit, not your average rate, and add a buffer if your income is uneven. Setting aside tax monthly, as a percentage of every payment received, turns a January crisis into a boring transfer.</p>
+        <h3>3. Overhead grows quietly</h3>
+        <p>Subscriptions renew, insurance creeps up, and a home office share is easy to forget. Add 10% to 15% to your expense estimate if you have not tracked a full year. Understating overhead pushes the rate down, and a rate that is too low does not announce itself — it just shows up as a year with no savings.</p>
+
+        <h2>How to use the number in a real quote</h2>
+        <p>Treat the calculated rate as the floor for a full-time solo practice and price projects from there. Estimate the billable hours a project will take, multiply by the hourly floor, then add a risk allowance of 10% to 20% for scope you cannot see yet, and round the total to a clean figure. If a client's budget sits below the floor, the answer is not a discount on the rate — it is fewer hours or a narrower scope. That is the same money conversation, held before the work instead of after it.</p>
+      </article>
+
+      <h2 style="margin-top:2.2em">Frequently asked questions</h2>
+      <details class="faq">
+        <summary>How many billable hours per week should I enter?</summary>
+        <p>Enter the hours you can genuinely invoice, not the hours you work. A solo freelancer usually bills 20 to 30 hours out of a 40-hour week; the rest goes to sales, admin, email, invoicing and learning. If you are new to freelancing, start at 20 and treat anything above it as upside.</p>
+      </details>
+      <details class="faq">
+        <summary>What tax rate should I use in the calculator?</summary>
+        <p>Use your combined marginal rate on business profit, not just income tax. In the US that is self-employment tax (15.3% on 92.35% of net profit) plus federal income tax plus state tax, which for most solo freelancers lands between 25% and 35%. In the UK it is income tax plus Class 4 National Insurance. If you are unsure, use a conservative 30% and adjust after your first full tax year.</p>
+      </details>
+      <details class="faq">
+        <summary>Does the calculated rate include health insurance, pensions or retirement saving?</summary>
+        <p>Only if you put them in. Health premiums, pension contributions, software subscriptions, insurance, accounting fees, a home-office share and equipment replacement all belong in monthly business costs or other annual costs. A useful rule is to add 15% to 25% on top of your personal income target for benefits an employer would normally pay.</p>
+      </details>
+      <details class="faq">
+        <summary>Why is my required rate higher than what agencies charge clients?</summary>
+        <p>Because an agency bills a team of people for most of the year and spreads its overheads across many projects, while you bill a smaller number of hours and must cover 100% of your own non-billable time. Comparing an employee salary with a freelance rate without adding overheads, unpaid leave and tax is the most common pricing mistake freelancers make.</p>
+      </details>
+      <details class="faq">
+        <summary>Should I quote an hourly rate or a day rate?</summary>
+        <p>Quote a day rate when the work is hard to slice into hours, and keep the hourly rate as the number you use internally to price small jobs. The calculator shows a day rate based on eight billable hours; if your day includes meetings and setup, use six. Never publish both without a stated minimum engagement, or clients will book single hours indefinitely.</p>
+      </details>
+      <details class="faq">
+        <summary>Does this calculator work outside the United States?</summary>
+        <p>Yes. The maths is currency-neutral: enter amounts in your own currency and read the results in the same currency. Tax rates differ by country, so replace the default with your own combined marginal rate, and remember that VAT, GST and sales tax are charged on top of your rate and are not part of your income.</p>
+      </details>
+
+      <div class="disclaimer-note">
+        <p><strong>Planning tool, not advice.</strong> Results depend entirely on the inputs you provide and ignore deductions, credits, VAT and local rules. Figures are estimates for budgeting; confirm tax treatment with a qualified accountant in your jurisdiction. Nothing you type leaves your browser.</p>
+      </div>
+
+      <h2 style="margin-top:2.2em">Related calculators</h2>
+      <div class="related">
+        <a href="self-employment-tax-calculator.html">Self-employment &amp; quarterly tax <span>→</span></a>
+        <a href="markup-margin-calculator.html">Markup, margin &amp; break-even <span>→</span></a>
+        <a href="saas-mrr-ltv-calculator.html">SaaS MRR, churn &amp; LTV <span>→</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19v-5M9 19V9M14 19v-8M19 19V5"/></svg></span>
+          <span>Smart<em>Info</em>Hub</span>
+        </a>
+        <p>Free browser-based calculators for freelancers, founders and small-business owners — with the formula and a worked example under every tool.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="freelance-rate-calculator.html">Freelance hourly rate</a>
+        <a href="self-employment-tax-calculator.html">Self-employment tax</a>
+        <a href="markup-margin-calculator.html">Markup &amp; margin</a>
+        <a href="compound-interest-calculator.html">Compound interest</a>
+        <a href="saas-mrr-ltv-calculator.html">SaaS MRR &amp; LTV</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span data-year>2026</span> SmartInfoHub. All rights reserved.</p>
+      <p>Estimates for planning only — not financial, tax or legal advice.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/calc.js"></script>
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('rateForm');
+  var LOADS = [10, 15, 20, 25, 30, 35, 40];
+
+  function recalc() {
+    var takeHome = Math.max(0, SIH.read(document.getElementById('takeHome'), 0));
+    var monthly = SIH.read(document.getElementById('monthlyCosts'), 0);
+    var annual = SIH.read(document.getElementById('annualCosts'), 0);
+    var taxPct = SIH.clamp(SIH.read(document.getElementById('taxRate'), 0), 0, 60);
+    var weeksOff = SIH.clamp(SIH.read(document.getElementById('weeksOff'), 0), 0, 51);
+    var perWeek = SIH.clamp(SIH.read(document.getElementById('billable'), 0), 0, 80);
+
+    var expenses = monthly * 12 + annual;
+    var tax = taxPct / 100;
+    var weeksWorked = 52 - weeksOff;
+    var hours = perWeek * weeksWorked;
+
+    if (!isFinite(hours) || hours <= 0) {
+      SIH.setText('outHourly', '—');
+      SIH.setText('outNote', 'Enter at least one billable hour per week to see a rate.');
+      return;
+    }
+
+    var profitNeeded = takeHome / (1 - tax);
+    var revenue = profitNeeded + expenses;
+    var hourly = revenue / hours;
+    var day = hourly * 8;
+    var monthlyRevenue = revenue / 12;
+    var netHourly = takeHome / hours;
+    var taxPot = profitNeeded - takeHome;
+    var costPerHour = expenses / hours;
+    var taxPerHour = taxPot / hours;
+
+    SIH.setText('outHourly', SIH.money(hourly, 2));
+    SIH.setText('outNote', 'Covers ' + SIH.money(expenses) + ' of expenses and ' + SIH.pct(taxPct, 0) +
+      ' tax on ' + SIH.money(profitNeeded) + ' of profit, across ' + SIH.num(hours) + ' billable hours.');
+    SIH.setText('outDay', SIH.money(day));
+    SIH.setText('outMonthly', SIH.money(monthlyRevenue));
+    SIH.setText('outAnnual', SIH.money(revenue));
+    SIH.setText('outHours', SIH.num(hours));
+    SIH.setText('outNetHourly', SIH.money(netHourly, 2));
+    SIH.setText('outTax', SIH.money(taxPot));
+    SIH.setText('outTaxMonthly', '≈ ' + SIH.money(taxPot / 12) + ' a month');
+    SIH.setText('outSplit', SIH.money(netHourly, 2) + ' you · ' + SIH.money(taxPerHour, 2) + ' tax · ' + SIH.money(costPerHour, 2) + ' overhead');
+
+    var youPct = (netHourly / hourly) * 100;
+    var taxPctShare = (taxPerHour / hourly) * 100;
+    var costPct = Math.max(0, 100 - youPct - taxPctShare);
+    document.getElementById('barYou').style.width = youPct.toFixed(2) + '%';
+    document.getElementById('barTax').style.width = taxPctShare.toFixed(2) + '%';
+    document.getElementById('barCost').style.width = costPct.toFixed(2) + '%';
+
+    /* Sensitivity table */
+    var body = document.getElementById('loadRows');
+    var html = '';
+    LOADS.forEach(function (load) {
+      var h = load * weeksWorked;
+      var rate = revenue / h;
+      var isCurrent = Math.abs(load - perWeek) < 0.01;
+      html += '<tr' + (isCurrent ? ' class="is-current"' : '') + '>' +
+        '<td>' + load + (isCurrent ? ' ← you' : '') + '</td>' +
+        '<td>' + SIH.num(h) + '</td>' +
+        '<td>' + SIH.money(rate, 2) + '</td>' +
+        '<td>' + SIH.money(rate * 8, 0) + '</td>' +
+        '<td>' + SIH.money(takeHome / h, 2) + '</td>' +
+        '</tr>';
+    });
+    body.innerHTML = html;
+  }
+
+  form.addEventListener('reset', function () {
+    setTimeout(recalc, 0);
+  });
+
+  SIH.bind(form, recalc, document.getElementById('formError'));
+})();
+</script>
+</body>
+</html>
