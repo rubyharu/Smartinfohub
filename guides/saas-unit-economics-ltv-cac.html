@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Unit Economics: LTV to CAC Guide (with Examples) | SmartInfoHub</title>
+<meta name="description" content="A practical guide to SaaS unit economics: MRR, ARPU, churn, gross-margin LTV, CAC, the 3:1 LTV:CAC ratio, payback period, net revenue retention and a churn sensitivity table.">
+<link rel="canonical" href="https://smartinfohub.com/guides/saas-unit-economics-ltv-cac.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SmartInfoHub">
+<meta property="og:title" content="SaaS Unit Economics: LTV, CAC, Payback and the 3:1 Rule">
+<meta property="og:description" content="How to calculate gross-margin LTV, fully loaded CAC, LTV:CAC, payback period and net revenue retention — with a worked 250-customer example and a churn sensitivity table.">
+<meta property="og:url" content="https://smartinfohub.com/guides/saas-unit-economics-ltv-cac.html">
+<meta property="og:image" content="https://smartinfohub.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "SaaS Unit Economics: LTV, CAC, Payback and the 3:1 Rule",
+  "description": "A practical guide to SaaS unit economics: MRR, ARPU, churn, gross-margin LTV, CAC, the 3:1 LTV:CAC ratio, payback period, net revenue retention and a churn sensitivity table.",
+  "url": "https://smartinfohub.com/guides/saas-unit-economics-ltv-cac.html",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://smartinfohub.com/guides/saas-unit-economics-ltv-cac.html"
+  },
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "SmartInfoHub Editorial",
+    "url": "https://smartinfohub.com/editorial-policy.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SmartInfoHub",
+    "url": "https://smartinfohub.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://smartinfohub.com/assets/og-image.png"
+    }
+  },
+  "image": "https://smartinfohub.com/assets/og-image.png",
+  "articleSection": "Growth & Cash Flow"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://smartinfohub.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://smartinfohub.com/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "SaaS Unit Economics: LTV, CAC, Payback and the 3:1 Rule",
+      "item": "https://smartinfohub.com/guides/saas-unit-economics-ltv-cac.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="SmartInfoHub home">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19v-5M9 19V9M14 19v-8M19 19V5"/></svg></span>
+      <span>Smart<em>Info</em>Hub</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="../index.html#tools">All tools</a>
+      <a href="index.html" aria-current="page">Guides</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero hero--compact">
+    <div class="container">
+      <p class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Guides</a><span>/</span>SaaS Unit Economics: LTV, CAC, Payback and the 3:1 Rule</p>
+      <h1>SaaS Unit Economics: LTV, CAC, Payback and the 3:1 Rule</h1>
+      <p class="lede">How to calculate gross-margin LTV, fully loaded CAC, LTV:CAC, payback period and net revenue retention — with a worked 250-customer example and a churn sensitivity table.</p>
+      <p class="article-meta"><span><strong>By</strong> SmartInfoHub Editorial</span><span><strong>Last reviewed</strong> December 2026</span><span><strong>Read time</strong> about 9 minutes</span></p>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section--tight">
+      <div class="guide-layout">
+        <article class="prose" id="article">
+<h2 id="why-unit-economics">Why unit economics decide whether growth works</h2>
+<p>A SaaS business can grow revenue every month and still be worth less with every customer it adds. Whether that happens depends on two numbers: how much gross profit a customer brings in over their lifetime (LTV) and how much it cost to acquire them (CAC). If LTV is comfortably higher than CAC and the money comes back quickly, growth creates value. If not, growth is a machine that converts cash into losses a little faster each month.</p>
+<p>Unit economics looks at one customer rather than the whole company. That focus is the point: company-wide averages hide the difference between a channel that pays back in three months and one that never pays back. Once you know the lifetime value of a customer and the true cost of acquiring one, pricing, marketing spend, hiring and even fundraising become much easier decisions.</p>
+
+<h2 id="mrr-arr-arpu">MRR, ARR and ARPU without the accounting games</h2>
+<p><strong>MRR</strong> (monthly recurring revenue) is subscription revenue normalised to one month. A $49 monthly plan contributes $49; an annual plan at $588 a year contributes $49 a month as well. <strong>ARR</strong> is MRR × 12. <strong>ARPU</strong> is average revenue per user — MRR divided by customers.</p>
+<p>Three things do not belong in MRR: one-off setup fees, professional services and training, hardware, and taxes collected on behalf of a government. Those are revenue, but they are not recurring, and mixing them into MRR makes a business look more predictable than it is. Likewise, annual prepayment improves cash flow — you get the year's cash up front — but it does not change MRR; only the monthly value of the contract does.</p>
+<div class="formula">MRR   = customers × ARPU   <span class="cm">// annual plan ÷ 12</span>
+ARR   = MRR × 12
+ARPU  = MRR ÷ customers</div>
+
+<h2 id="churn-lifetime">Churn and average customer lifetime</h2>
+<p>Churn is the share of customers who leave in a period. <strong>Logo churn</strong> counts accounts; <strong>revenue churn</strong> counts the MRR that leaves with them. They are not the same number: if small accounts leave and large ones stay, logo churn can be 4% while revenue churn is 1.5%. LTV should be built on the revenue-weighted figure, because that is the money that actually walks out of the bank account.</p>
+<p>If churn is constant from month to month, the average customer lifetime is <code>1 ÷ monthly_churn</code>. A 3% monthly churn rate means an average lifetime of 33.3 months, about 2.8 years. A 5% rate means 20 months. This is the single most sensitive assumption in the LTV formula, and the one most often taken from too little data.</p>
+<p>Real cohorts rarely churn uniformly. Most SaaS products lose the largest share of customers in the first 30 to 90 days and at the first renewal, then settle into a lower, steadier rate. For a young company, the steady-state formula therefore tends to produce a flattering LTV. Measure what share of each monthly signup cohort is still paying at 6, 12 and 24 months, average across cohorts, and use the cohort figure as a sanity check on the formula.</p>
+
+<h2 id="ltv">LTV on gross margin, not revenue</h2>
+<p>The useful definition of customer lifetime value is <strong>gross-margin LTV</strong>: the gross profit a customer generates over their life. Hosting, support, payment processing and third-party API costs are spent before that money can be reinvested in acquisition, so they belong in the calculation:</p>
+<div class="formula">gross_profit_per_customer_per_month = ARPU × gross_margin
+average_lifetime_months              = 1 ÷ monthly_churn
+LTV                                  = gross_profit_per_month × average_lifetime
+
+<span class="cm">// if expansion offsets churn, use net churn</span>
+net_churn = monthly_churn − monthly_expansion_rate</div>
+<p>A version that multiplies ARPU without gross margin overstates LTV — often by 20% or more for infrastructure-heavy products. If two products both charge $49 but one has 60% gross margin and the other 85%, their LTVs differ by about $410 a customer at 3% churn. Price is not value; the margin left after serving the customer is.</p>
+
+<h2 id="cac">What a customer really costs (CAC)</h2>
+<p>CAC is the fully loaded cost of acquiring one new customer: ad spend, agency fees, marketing salaries and tools, sales commissions, referral bonuses and the free trials that never convert. Divide the total by the number of new customers acquired in the same period. Two adjustments matter:</p>
+<ul>
+  <li><strong>Blended CAC</strong> divides all acquisition spend by all new customers, including organic ones. It is the right number for judging the business as a whole, but it can flatter a paid channel that is losing money.</li>
+  <li><strong>Paid CAC</strong> looks only at customers from paid acquisition. Use it to decide whether to scale a specific channel; use blended CAC to judge the company's overall efficiency.</li>
+</ul>
+<p>And a subtle one: if a customer pays back over 20 months, the “cost” of acquiring them is not just the cash spent — it is the cash tied up while you wait. That is what payback period measures, and why a business with a great LTV:CAC ratio can still run out of money while growing fast.</p>
+
+<h2 id="ratio-payback">LTV:CAC, payback and the cash trap</h2>
+<div class="formula">LTV_to_CAC  = LTV ÷ CAC
+max_CAC     = LTV ÷ 3
+payback_mo  = CAC ÷ gross_profit_per_customer_per_month</div>
+<p>The conventional targets are a <strong>3:1 LTV to CAC ratio</strong> and a <strong>payback period under 12 months</strong> (up to 18 months for annual contracts). Below 1:1, every customer loses money. Above 5:1, the usual problem is under-investment in growth rather than a luxury. Payback is the cash constraint: a business with a 6:1 ratio and a 30-month payback can still fail while growing, because it pays sales costs today and collects the return over years.</p>
+<p>Notice the asymmetry: LTV:CAC tells you whether a customer is eventually profitable; payback tells you how long your cash is at risk before that happens. A business can pass the first test and fail the second.</p>
+
+<h2 id="worked-example">Worked example: 250 customers at $49</h2>
+<p>Take the default inputs of our <a href="../saas-mrr-ltv-calculator.html">SaaS MRR, churn and LTV calculator</a>: 250 customers, $49 ARPU, 3% monthly churn, 82% gross margin and a CAC of $180.</p>
+<ul>
+  <li>MRR: 250 × $49 = <strong>$12,250</strong>; ARR: <strong>$147,000</strong>.</li>
+  <li>Customers lost each month at 3% churn: 7.5, taking <strong>$3,675</strong> of MRR with them.</li>
+  <li>Average lifetime: 1 ÷ 0.03 = <strong>33.3 months</strong> (about 2.8 years).</li>
+  <li>Gross profit per customer per month: $49 × 82% = <strong>$40.18</strong>.</li>
+  <li>LTV: $40.18 × 33.3 = <strong>$1,340</strong>.</li>
+  <li>LTV:CAC: $1,340 ÷ $180 = <strong>7.4×</strong> — well above the 3× benchmark, suggesting room to spend more on acquisition.</li>
+  <li>Maximum CAC at 3× LTV: <strong>$446</strong>.</li>
+  <li>Payback: $180 ÷ $40.18 = <strong>4.5 months</strong>, comfortably inside the 12-month guide.</li>
+</ul>
+<p>Now hold everything and raise churn to 5%. Lifetime falls to 20 months, LTV falls to $804, the LTV:CAC ratio drops to 4.5×, and the affordable CAC falls from $446 to $268. The product is identical; the business is worth 40% less per customer. That is why retention work compounds and acquisition spend does not.</p>
+
+<h2 id="churn-sensitivity">Churn sensitivity: the same product at 1% to 10%</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th scope="col">Monthly churn</th><th scope="col">Avg lifetime</th><th scope="col">LTV</th><th scope="col">LTV:CAC at $180</th><th scope="col">Max CAC (3× LTV)</th><th scope="col">Customers lost / month</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1%</td><td>100.0 mo</td><td>$4,018</td><td>22.3×</td><td>$1,339</td><td>2.5</td></tr>
+      <tr><td>2%</td><td>50.0 mo</td><td>$2,009</td><td>11.2×</td><td>$670</td><td>5.0</td></tr>
+      <tr class="is-current"><td>3%</td><td>33.3 mo</td><td>$1,340</td><td>7.4×</td><td>$446</td><td>7.5</td></tr>
+      <tr><td>5%</td><td>20.0 mo</td><td>$804</td><td>4.5×</td><td>$268</td><td>12.5</td></tr>
+      <tr><td>7%</td><td>14.3 mo</td><td>$574</td><td>3.2×</td><td>$191</td><td>17.5</td></tr>
+      <tr><td>10%</td><td>10.0 mo</td><td>$402</td><td>2.2×</td><td>$134</td><td>25.0</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="field__hint">ARPU $49, gross margin 82% and CAC $180 held constant. At 10% monthly churn the business loses 25 of its 250 customers every month — roughly 70% of its customer base a year — and the affordable CAC falls below the current one.</p>
+<p>If your ARR is under about $1 million, put more attention on churn than on top-line growth. At 5% monthly churn a business loses 46% of its customers a year, which means the marketing team is refilling a bucket with a hole in it. Fixing retention by two percentage points can be worth more than doubling the ad budget.</p>
+
+<h2 id="nrr">Net revenue retention and expansion</h2>
+<p>Once you have a year of data, the single best health metric is <strong>net revenue retention (NRR)</strong>: revenue from an existing cohort this year divided by their revenue last year, including expansion, contraction and churn. If existing customers spend 110% of what they spent a year ago, NRR is 110% — the business can grow even without new customers. If NRR is below 90%, growth relies entirely on acquisition and the leak is structural.</p>
+<p>In the calculator, expansion revenue reduces net churn: if 3% of MRR churns and existing customers expand by 1% a month, net churn is 2% and average lifetime rises from 33 to 50 months. That is the honest way to credit expansion — only if it is actually happening, not as a hope for future price rises.</p>
+
+<h2 id="trees">Four traps in these numbers</h2>
+<h3>The constant-churn assumption</h3>
+<p>Dividing 1 by churn assumes every month carries the same risk of losing a customer. Young companies see much higher churn early in a customer's life, so the formula overstates LTV for them. Use cohort data where you have it.</p>
+<h3>Logo churn versus revenue churn</h3>
+<p>Report both. If larger accounts stay longer, revenue churn will be lower than logo churn, and LTV based on logo churn will understate the business. Subtract expansion, too, if you want to know whether the cohort is growing.</p>
+<h3>LTV is not cash</h3>
+<p>LTV is a lifetime total with no discounting. Receiving $1,340 across 33 months is worth much less than receiving it today — which is why payback period matters as much as the ratio when you decide how much to spend.</p>
+<h3>Using revenue instead of gross profit</h3>
+<p>Multiplying ARPU by lifetime gives a number that looks impressive and cannot be spent. Gross margin is the portion of each dollar available to reinvest in acquisition and overheads.</p>
+
+<h2 id="checklist">Unit economics checklist</h2>
+<ul class="checklist">
+  <li>MRR excludes one-off fees, services and tax; annual plans are divided by 12.</li>
+  <li>Revenue churn measured on MRR, with logo churn reported alongside it.</li>
+  <li>Lifetime checked against cohort retention at 6, 12 and 24 months.</li>
+  <li>LTV calculated on gross margin, with hosting and support in cost of revenue.</li>
+  <li>CAC fully loaded: media, agency, sales salaries, commissions and tools.</li>
+  <li>LTV:CAC above 3×, payback under 12 months, and both trending monthly.</li>
+  <li>Net revenue retention tracked once there is a year of cohort data.</li>
+  <li>Churn treated as the first lever when ARR is under $1 million.</li>
+</ul>
+<p>Put your own numbers into the <a href="../saas-mrr-ltv-calculator.html">SaaS MRR, churn and LTV calculator</a> to see LTV, the ratio, the affordable CAC and payback. If you want to see how acquisition spend and churn interact with cash, run the same assumptions through the <a href="../burn-rate-runway-calculator.html">burn rate and runway calculator</a> and read <a href="startup-burn-rate-management.html">managing burn rate and runway</a> next.</p>
+        </article>
+        <aside class="guide-aside">
+          <nav class="toc" aria-label="On this page">
+            <h2>On this page</h2>
+            <ol>
+            <li><a href="#why-unit-economics">Why unit economics decide whether growth works</a></li>
+            <li><a href="#mrr-arr-arpu">MRR, ARR and ARPU without the accounting games</a></li>
+            <li><a href="#churn-lifetime">Churn and average customer lifetime</a></li>
+            <li><a href="#ltv">LTV on gross margin, not revenue</a></li>
+            <li><a href="#cac">What a customer really costs (CAC)</a></li>
+            <li><a href="#ratio-payback">LTV:CAC, payback and the cash trap</a></li>
+            <li><a href="#worked-example">Worked example: 250 customers at $49</a></li>
+            <li><a href="#churn-sensitivity">Churn sensitivity: the same product at 1% to 10%</a></li>
+            <li><a href="#nrr">Net revenue retention and expansion</a></li>
+            <li><a href="#trees">Four traps in these numbers</a></li>
+            <li><a href="#checklist">Unit economics checklist</a></li>
+            </ol>
+            <a class="toc__back" href="index.html">← All guides</a>
+          </nav>
+        </aside>
+      </div>
+
+      <div class="guide-cta">
+        <h2>Run your own SaaS numbers</h2>
+        <p>Enter customers, ARPU, churn, gross margin and CAC to see MRR, ARR, lifetime, LTV, LTV:CAC, maximum CAC and payback period. Every calculator on SmartInfoHub is free, private and runs entirely in your browser.</p>
+        <a class="btn btn--primary" href="../saas-mrr-ltv-calculator.html">Open the calculator →</a>
+      </div>
+
+      <div class="disclaimer-note">
+        <p><strong>Educational information, not advice.</strong> Formulas assume constant churn and constant ARPU and ignore discounting, seasonality, taxes and cohort differences. Benchmarks such as 3:1 LTV:CAC and 12-month payback are industry conventions, not rules.</p>
+      </div>
+
+      <h2 style="margin-top:2.2em">Related guides and calculators</h2>
+      <div class="related">
+        <a href="../saas-mrr-ltv-calculator.html">SaaS MRR, churn & LTV calculator <span>→</span></a>
+        <a href="startup-burn-rate-management.html">Managing burn rate and runway <span>→</span></a>
+        <a href="../burn-rate-runway-calculator.html">Burn rate & runway calculator <span>→</span></a>
+        <a href="marketing-roas-vs-roi-guide.html">Marketing ROAS vs ROI <span>→</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19v-5M9 19V9M14 19v-8M19 19V5"/></svg></span>
+          <span>Smart<em>Info</em>Hub</span>
+        </a>
+        <p>Free browser-based calculators for freelancers, founders and small-business owners — with the formula and a worked example under every tool.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="../freelance-rate-calculator.html">Freelance hourly rate</a>
+        <a href="../self-employment-tax-calculator.html">Self-employment tax</a>
+        <a href="../salary-to-hourly-calculator.html">Salary to hourly</a>
+        <a href="../markup-margin-calculator.html">Markup &amp; margin</a>
+        <a href="../roi-roas-calculator.html">ROI, ROAS &amp; CPA</a>
+        <a href="../compound-interest-calculator.html">Compound interest</a>
+        <a href="../loan-amortization-calculator.html">Loan amortization</a>
+        <a href="../saas-mrr-ltv-calculator.html">SaaS MRR &amp; LTV</a>
+        <a href="../burn-rate-runway-calculator.html">Burn rate &amp; runway</a>
+        <a href="../emergency-fund-calculator.html">Emergency fund</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="../guides/index.html">Guides hub</a>
+        <a href="../glossary.html">Finance glossary</a>
+        <a href="../about.html">About</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../editorial-policy.html">Editorial Policy</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Use</a>
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span data-year>2026</span> SmartInfoHub. All rights reserved.</p>
+      <p>Estimates for planning only — not financial, tax or legal advice.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+
+</body>
+</html>

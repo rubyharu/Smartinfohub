@@ -9,21 +9,49 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SmartInfoHub">
 <meta property="og:title" content="About SmartInfoHub">
-<meta property="og:description" content="Free browser-based calculators for freelancers, founders and small businesses — with the formula and a worked example under every tool.">
+<meta property="og:description" content="Free browser-based calculators and in-depth guides for freelancers, founders and small businesses — with the formula and a worked example under every tool.">
 <meta property="og:url" content="https://smartinfohub.com/about.html">
 <meta property="og:image" content="https://smartinfohub.com/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "AboutPage",
   "name": "About SmartInfoHub",
   "url": "https://smartinfohub.com/about.html",
-  "description": "Who builds SmartInfoHub, how the calculators are tested, and the editorial standards behind every guide.",
-  "publisher": { "@type": "Organization", "name": "SmartInfoHub", "url": "https://smartinfohub.com/", "email": "reviewming9@gmail.com" }
+  "description": "Who builds SmartInfoHub, how the calculators are checked against primary sources and independent implementations, and the editorial standards behind every guide.",
+  "dateModified": "2026-12-23",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "SmartInfoHub",
+    "url": "https://smartinfohub.com/",
+    "email": "reviewming9@gmail.com"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://smartinfohub.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "About",
+      "item": "https://smartinfohub.com/about.html"
+    }
+  ]
 }
 </script>
 </head>
@@ -42,6 +70,7 @@
     <nav class="nav" id="primary-nav" aria-label="Primary">
       <a href="index.html">Home</a>
       <a href="index.html#tools">All tools</a>
+      <a href="guides/index.html">Guides</a>
       <a href="about.html" aria-current="page">About</a>
       <a href="contact.html">Contact</a>
     </nav>
@@ -53,7 +82,8 @@
     <div class="container">
       <p class="crumbs"><a href="index.html">Home</a><span>/</span>About</p>
       <h1>About SmartInfoHub</h1>
-      <p class="lede">A small, independent site building calculators for the decisions that show up in a bank account: what to charge, what to pay in tax, what a product really earns, what savings become, and whether a subscription business is healthy.</p>
+      <p class="lede">A small, independent site building calculators and guides for the decisions that show up in a bank account: what to charge, what to pay in tax, what a product really earns, whether ads make money, how long the cash lasts, and what savings become.</p>
+      <p class="article-meta"><span><strong>By</strong> SmartInfoHub Editorial</span><span><strong>Last reviewed</strong> December 2026</span></p>
     </div>
   </section>
 
@@ -61,33 +91,52 @@
     <section class="section">
       <article class="prose">
         <h2>What this site is</h2>
-        <p>SmartInfoHub is a collection of free, single-purpose financial calculators for people who work for themselves or run a small business. Each tool does one job, does it in the browser, and comes with a written guide that explains the arithmetic behind the result. There is no account, no dashboard, no import of your bank data, and no upsell at the end of the calculation.</p>
-        <p>The site started from a simple frustration: most free calculators on the web either hide their formula, so you cannot check the answer, or they explain the concept without giving you a working number. Ours are the other way round — the number first, then the formula, then a worked example you can reproduce on paper.</p>
+        <p>SmartInfoHub is a collection of free, single-purpose financial calculators and longer guides for people who work for themselves or run a small business. The site now has ten calculators and ten in-depth guides, plus a glossary and clear policy pages. Each tool does one job, does it in the browser, and comes with a written guide that explains the arithmetic behind the result. There is no account, no dashboard, no import of your bank data, and no upsell at the end of the calculation.</p>
+        <p>The site started from a simple frustration: most free calculators on the web either hide their formula, so you cannot check the answer, or they explain the concept without giving you a working number. Ours are the other way round — the number first, then the formula, then a worked example you can reproduce on paper. The guides go a step further and connect the formula to the decision: how to price a quote, how much to set aside for quarterly taxes, why a 4× ROAS can still lose money, when to cut burn, and whether to pay extra on a loan.</p>
 
         <h2>Who makes it</h2>
-        <p>SmartInfoHub is built and maintained by a small independent team with a background in accounting, product analytics and web engineering. We are not a bank, a brokerage, a licensed tax preparer or a law firm. We write the tools, we test them against hand calculations, and we keep the tax parameters current when a new year's figures are published.</p>
-        <p>Because we are independent, we do not sell financial products, and we do not accept payment for a favourable comparison. If a page mentions a benchmark such as the 3:1 LTV to CAC ratio, it is there because it is the industry convention, not because anyone sponsored it.</p>
+        <p>SmartInfoHub is built and maintained by SmartInfoHub Editorial, a small independent publisher with a background in accounting, product analytics and web engineering. We are not a bank, a brokerage, a licensed tax preparer or a law firm. We write the tools, we test them against independent hand calculations, and we keep the tax parameters current when a new year's figures are published.</p>
+        <p>We do not publish invented author biographies, professional credentials, testimonials or “expert panels”. The value of the site rests on things you can check: each formula is printed on the page, each official figure has a primary source and a tax year attached, and each worked example can be reproduced in a spreadsheet. Where a benchmark is a convention rather than a rule, the page says so.</p>
 
         <h2>How the calculators are built and checked</h2>
         <p>Every tool is plain HTML, CSS and JavaScript with no framework, no build step and no server. That has three consequences worth stating plainly. First, all arithmetic happens on your device: inputs never leave the browser and nothing is stored after you close the tab. Second, the pages are small and fast, so a calculator works on a slow connection and on an old phone. Third, anyone can read the source and confirm what the page does.</p>
-        <p>Before a calculator is published, we check it three ways: the formula is reproduced by hand for the default example, the default example is repeated in the guide so the published number is auditable, and the output is compared with an independent spreadsheet implementation for a handful of edge cases such as zero churn, a loss-making price, or a tax bracket boundary. Tax parameters are taken from the primary source — for the US calculator, IRS Revenue Procedure 2025-32 and the Social Security Administration's 2026 COLA fact sheet — not from secondary summaries.</p>
+        <p>Before a calculator is published, it is checked three ways:</p>
+        <ol>
+          <li><strong>Formula against a primary source.</strong> Tax parameters come from IRS Revenue Procedure 2025-32, the Social Security Administration's 2026 COLA fact sheet, IRS Form 1040-ES and Publication 505 — not from secondary summaries. Standard formulas (amortization, break-even, compound interest, LTV, CAC, ROAS, runway) are taken from standard accounting and analysis definitions and printed in full on the page.</li>
+          <li><strong>Worked example by hand and in the page.</strong> The default example is reproduced step by step in the guide beneath the calculator so the published number is auditable.</li>
+          <li><strong>Independent cross-check on edge cases.</strong> Each calculator's output is compared with an independent implementation for the default case and a set of boundary cases — zero values, a loss-making price, an extra payment larger than the loan balance, zero interest, an already-funded savings goal, a profitable business in the runway model. Labels, units, rounding, internal links and schema data are checked in a site-wide audit as well.</li>
+        </ol>
+        <p>The full process, sources and update cadence are described in our <a href="editorial-policy.html">editorial policy and methodology</a>.</p>
+
+        <h2>Editorial standards</h2>
+        <p>Guides are written to explain a decision, not to fill a word count. Each one states its assumptions, shows a worked example with numbers from the companion calculator, includes a comparison table where a range matters, and flags the mistakes that cost people money. When a figure depends on a tax year or a jurisdiction, it is labelled as such. When a claim is a widely shared convention — a 3:1 LTV:CAC ratio, a 4% withdrawal rate, six months of emergency expenses — the text says it is a convention and explains when it stops applying.</p>
+        <p>We update the US tax calculator and tax guides every year after the IRS publishes the next year's inflation adjustments (usually October or November) and the Social Security Administration publishes its COLA fact sheet. Other calculators and guides are reviewed at least quarterly. Every page carries a “Last reviewed” date.</p>
 
         <h2>What we do not do</h2>
         <ul>
           <li>We do not give personal financial, tax, investment or legal advice. Every result is an estimate built from the assumptions on the page.</li>
-          <li>We do not collect the numbers you type. There is no analytics script on the calculators and no advertising cookie set by us directly.</li>
+          <li>We do not collect the numbers you type. There is no analytics script on the calculators and no advertising cookie set by us today.</li>
           <li>We do not claim that a projection is a forecast. A compound-interest chart shows what follows from a constant return, not what markets will do.</li>
           <li>We do not ask you to create an account, install anything, or submit an email address to see a result.</li>
+          <li>We do not sell sponsored rankings, paid reviews or paid links inside guides.</li>
         </ul>
 
         <h2>How the site is funded</h2>
-        <p>SmartInfoHub is free to use. Hosting and maintenance are paid for by advertising served through Google AdSense on content pages. Ads are selected by Google, not by us, and we do not pass your calculator inputs to any advertiser — they are never transmitted in the first place. If you use an ad blocker, the calculators work exactly the same way. The <a href="privacy.html">privacy policy</a> explains what Google's advertising cookies do and how to turn off personalised advertising.</p>
+        <p>SmartInfoHub is free to use. Hosting and maintenance are currently paid for by the publisher. To cover costs as the site grows, we may introduce clearly labelled advertising served by Google AdSense or another ad network on content pages. If we do, ads will be selected by Google, not by us, and we will never pass your calculator inputs to any advertiser — they are never transmitted in the first place. Advertising would not influence which tools we build, the formulas we use, or what our guides say. If you use an ad blocker, the calculators work exactly the same way. The <a href="privacy.html">privacy policy</a> explains what Google's advertising cookies would do if advertising is introduced and how to turn off personalised advertising.</p>
 
         <h2>Corrections</h2>
-        <p>Financial rules change, and a stale tax threshold is worse than no calculator at all. If you find a figure that does not match an official source, or a result you cannot reproduce, write to <a href="mailto:reviewming9@gmail.com">reviewming9@gmail.com</a> with the page, the inputs you used and the result you expected. Corrections to calculations are treated as urgent; wording and clarity notes are collected and batched into the next revision. Every substantive change is noted on the page itself with an updated date.</p>
+        <p>Financial rules change, and a stale tax threshold is worse than no calculator at all. If you find a figure that does not match an official source, or a result you cannot reproduce, write to <a href="mailto:reviewming9@gmail.com">reviewming9@gmail.com</a> with the page, the inputs you used, the result you expected and the source for any official figure. Corrections to calculations are treated as urgent; wording and clarity notes are collected and batched into the next revision. Every substantive change updates the date on the page itself.</p>
 
         <h2>Language and scope</h2>
-        <p>All content is written in English for an international audience. Amounts are shown in US dollars because that is the most common default for the audience these tools serve, but every formula is currency-neutral: enter your own currency and the results follow. Tax parameters are US-specific and labelled as such; the freelance, pricing, growth and SaaS calculators work anywhere.</p>
+        <p>All content is written in English for an international audience. Amounts are shown in US dollars because that is the most common default for the audience these tools serve, but every formula is currency-neutral: enter your own currency and the results follow. Tax parameters are US-specific and labelled as such; the freelance, salary, pricing, marketing, growth, loan and savings calculators work anywhere.</p>
+
+        <h2>Where to start</h2>
+        <ul>
+          <li><a href="index.html#tools">All 10 calculators</a> — freelance rates, self-employment tax, salary to hourly, markup and margin, ROAS, compound interest, loans, SaaS metrics, runway and emergency funds.</li>
+          <li><a href="guides/index.html">All 10 guides</a> — in-depth, formula-first explainers grouped by topic.</li>
+          <li><a href="glossary.html">Finance glossary</a> — plain-English definitions for the terms used across the site.</li>
+          <li><a href="editorial-policy.html">Editorial policy</a> — sources, verification, update cadence and corrections.</li>
+        </ul>
 
         <p class="field__hint">Last reviewed: December 2026.</p>
       </article>
@@ -101,8 +150,13 @@
         <a href="freelance-rate-calculator.html">Freelance hourly rate <span>→</span></a>
         <a href="self-employment-tax-calculator.html">Self-employment tax <span>→</span></a>
         <a href="markup-margin-calculator.html">Markup &amp; margin <span>→</span></a>
+        <a href="roi-roas-calculator.html">ROI, ROAS &amp; CPA <span>→</span></a>
         <a href="compound-interest-calculator.html">Compound interest <span>→</span></a>
+        <a href="loan-amortization-calculator.html">Loan amortization <span>→</span></a>
         <a href="saas-mrr-ltv-calculator.html">SaaS MRR &amp; LTV <span>→</span></a>
+        <a href="burn-rate-runway-calculator.html">Burn rate &amp; runway <span>→</span></a>
+        <a href="emergency-fund-calculator.html">Emergency fund <span>→</span></a>
+        <a href="salary-to-hourly-calculator.html">Salary to hourly <span>→</span></a>
       </div>
     </section>
   </div>
@@ -122,14 +176,22 @@
         <h4>Calculators</h4>
         <a href="freelance-rate-calculator.html">Freelance hourly rate</a>
         <a href="self-employment-tax-calculator.html">Self-employment tax</a>
+        <a href="salary-to-hourly-calculator.html">Salary to hourly</a>
         <a href="markup-margin-calculator.html">Markup &amp; margin</a>
+        <a href="roi-roas-calculator.html">ROI, ROAS &amp; CPA</a>
         <a href="compound-interest-calculator.html">Compound interest</a>
+        <a href="loan-amortization-calculator.html">Loan amortization</a>
         <a href="saas-mrr-ltv-calculator.html">SaaS MRR &amp; LTV</a>
+        <a href="burn-rate-runway-calculator.html">Burn rate &amp; runway</a>
+        <a href="emergency-fund-calculator.html">Emergency fund</a>
       </div>
       <div class="footer-col">
         <h4>Site</h4>
+        <a href="guides/index.html">Guides hub</a>
+        <a href="glossary.html">Finance glossary</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
+        <a href="editorial-policy.html">Editorial Policy</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Use</a>
         <a href="sitemap.xml">Sitemap</a>
@@ -141,6 +203,8 @@
     </div>
   </div>
 </footer>
+
 <script src="assets/site.js"></script>
+
 </body>
 </html>

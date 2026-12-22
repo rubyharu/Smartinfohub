@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salary to Hourly &amp; Effective Hourly Rate Calculator | SmartInfoHub</title>
+<meta name="description" content="Convert annual salary to monthly, biweekly, weekly, daily and hourly pay, adjusted for paid vacation, holidays, unpaid time off and extra hours worked.">
+<link rel="canonical" href="https://smartinfohub.com/salary-to-hourly-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartInfoHub">
+<meta property="og:title" content="Salary to Hourly &amp; Effective Rate Converter">
+<meta property="og:description" content="Annual salary to monthly, biweekly, weekly, daily and hourly pay — plus the effective hourly rate after paid leave and extra hours worked.">
+<meta property="og:url" content="https://smartinfohub.com/salary-to-hourly-calculator.html">
+<meta property="og:image" content="https://smartinfohub.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Salary to Hourly & Effective Rate Converter",
+  "url": "https://smartinfohub.com/salary-to-hourly-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "description": "Converts an annual salary into monthly, biweekly, weekly, daily and hourly pay, and calculates the effective hourly rate after paid vacation, paid holidays, unpaid time off and extra hours worked.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SmartInfoHub",
+    "url": "https://smartinfohub.com/"
+  },
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://smartinfohub.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Salary to Hourly Calculator",
+      "item": "https://smartinfohub.com/salary-to-hourly-calculator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I convert an annual salary to an hourly rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the annual salary by the number of hours you are paid for in a year. The standard full-time year is 2,080 hours — 40 hours a week for 52 weeks — so a $78,000 salary is $37.50 an hour. This calculator also shows the effective rate: pay divided by the hours you actually work after paid vacation and holidays, which is higher because you are paid for days you do not work."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my effective hourly rate higher than salary divided by 2,080?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because paid time off is paid but not worked. On a $78,000 salary with 15 vacation days and 10 paid holidays, 25 working days (200 hours) are paid without being worked, so you work 1,880 hours rather than 2,080. The same $78,000 spread across fewer hours is $41.49 an hour — about 10.6% more than the nominal $37.50."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do unpaid days off affect the calculation?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Unpaid days reduce both the pay you receive and the hours you work. The calculator reduces annual pay in proportion to the unpaid days — 5 days out of 260 working days is a 1.9% pay cut — and subtracts the same days from the hours you work. For a $78,000 salary, 5 unpaid days means $76,500 of pay across 1,840 hours, an effective rate of $41.58. The hourly figure rises slightly, but the paycheck is smaller."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is biweekly the same as semi-monthly pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Biweekly pay means 26 paychecks a year — every two weeks — so a $78,000 salary is $3,000 before tax per paycheck. Semi-monthly pay means 24 paychecks a year, on set dates like the 15th and the last day of the month, which is $3,250 per paycheck. Over a year the total is the same; the paychecks and cash-flow timing are different."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is overtime calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under the federal Fair Labor Standards Act, non-exempt employees must be paid at least 1.5 times their regular rate for hours worked beyond 40 in a workweek. The calculator shows the value of one overtime hour at 1.5 times the nominal hourly rate. Salaried employees classified as exempt are generally not entitled to overtime pay, and some states set rules that are stricter than the federal ones — check your classification and local law."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many working hours are in a year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The standard figure is 2,080 hours: 40 hours a week times 52 weeks. That counts paid vacation, holidays and sick leave as hours. After subtracting 15 vacation days and 10 paid holidays at 8 hours each, the number of hours actually worked falls to 1,880. With extra hours worked, add them to the hours actually worked to see the true cost of your time."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="SmartInfoHub home">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19v-5M9 19V9M14 19v-8M19 19V5"/></svg></span>
+      <span>Smart<em>Info</em>Hub</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools" aria-current="page">All tools</a>
+      <a href="guides/index.html">Guides</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero hero--compact">
+    <div class="container">
+      <p class="crumbs"><a href="index.html">Home</a><span>/</span>Salary to hourly calculator</p>
+      <h1>Salary to Hourly &amp; Effective Rate Converter</h1>
+      <p class="lede">Turn an annual salary into monthly, biweekly, weekly, daily and hourly pay — then adjust for paid vacation, holidays, unpaid days off and extra hours worked to find what each hour is really worth.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section--tight">
+      <div class="calc">
+        <form class="panel panel--inputs" id="salaryForm" novalidate>
+          <div class="panel__head">
+            <h2>Your pay and schedule</h2>
+            <p>Change any field and every conversion updates immediately.</p>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="salary">Annual salary</label>
+              <div class="input-wrap"><span class="prefix">$</span><input id="salary" type="number" inputmode="decimal" min="0" step="1000" value="78000" class="has-prefix"></div>
+              <span class="field__hint">Gross pay before taxes and deductions</span>
+            </div>
+            <div class="field-grid field-grid--2">
+              <div class="field">
+                <label for="hours">Hours per week</label>
+                <div class="input-wrap"><input id="hours" type="number" inputmode="decimal" min="1" max="80" step="1" value="40" class="has-suffix"><span class="suffix">hr</span></div>
+                <span class="field__hint">Scheduled, excluding extra hours below</span>
+              </div>
+              <div class="field">
+                <label for="vacation">Paid vacation days</label>
+                <div class="input-wrap"><input id="vacation" type="number" inputmode="decimal" min="0" max="60" step="1" value="15" class="has-suffix"><span class="suffix">d</span></div>
+                <span class="field__hint">Per year</span>
+              </div>
+            </div>
+            <div class="field-grid field-grid--2">
+              <div class="field">
+                <label for="holidays">Paid holidays</label>
+                <div class="input-wrap"><input id="holidays" type="number" inputmode="decimal" min="0" max="30" step="1" value="10" class="has-suffix"><span class="suffix">d</span></div>
+                <span class="field__hint">Per year</span>
+              </div>
+              <div class="field">
+                <label for="unpaid">Unpaid days off</label>
+                <div class="input-wrap"><input id="unpaid" type="number" inputmode="decimal" min="0" max="100" step="1" value="0" class="has-suffix"><span class="suffix">d</span></div>
+                <span class="field__hint">Pay is reduced proportionally</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="extraHours">Extra hours worked per week</label>
+              <div class="input-wrap"><input id="extraHours" type="number" inputmode="decimal" min="0" max="40" step="1" value="0" class="has-suffix"><span class="suffix">hr</span></div>
+              <span class="field__hint">Unpaid overtime or hours beyond your scheduled week</span>
+            </div>
+          </div>
+          <p class="form-error" id="formError" role="alert">Please enter numbers only. Use digits without letters or symbols.</p>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="submit">Convert my salary</button>
+            <button class="btn btn--ghost" type="reset" id="resetBtn">Reset to example</button>
+          </div>
+        </form>
+
+        <div aria-live="polite">
+          <div class="output-hero">
+            <p class="output-hero__label">Effective hourly rate (per hour actually worked)</p>
+            <p class="output-hero__value" id="outEffective">$41.49</p>
+            <p class="output-hero__note" id="outNote">Nominal rate is $37.50 on 2,080 scheduled hours. 25 paid days off mean you work 1,880 hours, lifting the effective rate to $41.49.</p>
+          </div>
+          <div class="output-grid">
+            <div class="out-card">
+              <p class="out-card__label">Nominal hourly rate</p>
+              <p class="out-card__value" id="outNominal">$37.50</p>
+              <p class="out-card__sub">Salary ÷ 2,080 scheduled hours</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Monthly pay</p>
+              <p class="out-card__value" id="outMonthly">$6,500</p>
+              <p class="out-card__sub">Annual pay ÷ 12</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Biweekly pay</p>
+              <p class="out-card__value" id="outBiweekly">$3,000</p>
+              <p class="out-card__sub">Every two weeks · 26 paychecks</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Weekly pay</p>
+              <p class="out-card__value" id="outWeekly">$1,500</p>
+              <p class="out-card__sub">Annual pay ÷ 52</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Daily rate (8-hour day)</p>
+              <p class="out-card__value" id="outDaily">$300</p>
+              <p class="out-card__sub">Nominal hourly × hours per day</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Hours actually worked per year</p>
+              <p class="out-card__value" id="outHours">1,880</p>
+              <p class="out-card__sub" id="outHoursSub">After 200 paid leave hours</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Annual pay received</p>
+              <p class="out-card__value" id="outPaidSalary">$78,000</p>
+              <p class="out-card__sub" id="outPaidSalarySub">No unpaid days entered</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">One overtime hour at 1.5×</p>
+              <p class="out-card__value" id="outOt">$56.25</p>
+              <p class="out-card__sub">Nominal hourly × 1.5</p>
+            </div>
+            <div class="out-card out-card--accent">
+              <p class="out-card__label">Effective hourly incl. extra hours</p>
+              <p class="out-card__value" id="outExtraEffective">$41.49</p>
+              <p class="out-card__sub" id="outExtraEffectiveSub">No extra hours entered</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <h2>What extra unpaid hours do to your hourly rate</h2>
+      <p class="prose" style="margin-bottom:0">Same salary, leave and schedule; only the extra hours worked per week change. Your current entry is highlighted.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Extra hours / week</th><th scope="col">Hours worked / year</th><th scope="col">Effective hourly rate</th><th scope="col">vs nominal rate</th></tr>
+          </thead>
+          <tbody id="extraRows">
+            <tr class="is-current"><td>0 hr ← you</td><td>1,880</td><td>$41.49</td><td>+$3.99</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Same schedule, different salaries</h2>
+      <p class="prose" style="margin-bottom:0">How the nominal and effective hourly rate move with salary, holding your hours, leave and extra hours constant.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Annual salary</th><th scope="col">Nominal hourly</th><th scope="col">Effective hourly</th></tr>
+          </thead>
+          <tbody id="ladderRows">
+            <tr><td>$78,000</td><td>$37.50</td><td>$41.49</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <article class="prose">
+        <h2>What this calculator does</h2>
+        <p>“$78,000 a year” is not a number you can compare with anything. A salaried offer, an hourly contract and a freelancer’s day rate are quoted in different units, and the unit that decides whether a job is worth taking is the one nobody prints on the offer letter: pay per hour actually worked.</p>
+        <p>This converter translates one annual salary into every common pay period — monthly, biweekly, weekly, daily and hourly — and then adjusts the hourly figure for the time you are paid for but do not work. Paid vacation and paid holidays reduce the hours you actually work, so each hour worked is worth more than salary ÷ 2,080. Unpaid days off reduce the pay itself. Extra hours worked — staying late, coming in early, checking email on Sunday — do not add a cent to a salary, so they pull the effective hourly rate down. The tool shows all three effects separately and together.</p>
+
+        <h2>How to use it</h2>
+        <ol>
+          <li><strong>Enter gross annual salary.</strong> Use the figure before tax and before retirement or health deductions — the calculator has no tax model, it converts gross pay.</li>
+          <li><strong>Set your scheduled hours per week.</strong> Forty is standard full-time. If your contract says 37.5 (common in some countries and public-sector jobs), use that; the calculator multiplies whatever you enter by 52.</li>
+          <li><strong>Count the paid days off you actually get.</strong> Vacation days plus public holidays. If you are unsure, check your contract or last payslip; a typical US employer offers 10 to 15 vacation days plus about 10 public holidays.</li>
+          <li><strong>Add unpaid days off if you take them.</strong> Unpaid leave — a sabbatical, a furlough day, an extended trip — cuts pay proportionally, which is how most salaried payrolls handle it. Enter 0 if you take none.</li>
+          <li><strong>Add extra hours if you regularly work them.</strong> A salaried job often means 45 or 50 hours a week rather than 40. Enter the real number for a week, not the best one, to see what your time actually earns.</li>
+        </ol>
+
+        <h2>The formulas</h2>
+        <div class="formula"><span class="cm">// scheduled time and paid leave</span>
+scheduled_hours    = hours_per_week × 52
+hours_per_day      = hours_per_week ÷ 5
+paid_leave_hours   = (vacation_days + holiday_days) × hours_per_day
+unpaid_leave_hours = unpaid_days × hours_per_day
+
+<span class="cm">// pay after unpaid days (260 working days in a year)</span>
+paid_salary = salary × (260 − unpaid_days) ÷ 260
+
+<span class="cm">// hours actually worked</span>
+hours_worked = scheduled_hours − paid_leave_hours − unpaid_leave_hours
+weeks_worked = (260 − total_leave_days) ÷ 5
+hours_with_extra = hours_worked + extra_hours_per_week × weeks_worked
+
+<span class="cm">// rates</span>
+nominal_hourly    = salary ÷ scheduled_hours
+effective_hourly  = paid_salary ÷ hours_worked
+effective_with_extra_hours = paid_salary ÷ hours_with_extra
+overtime_hour     = nominal_hourly × 1.5
+
+<span class="cm">// pay periods</span>
+monthly = paid_salary ÷ 12   ·   biweekly = paid_salary ÷ 26   ·   weekly = paid_salary ÷ 52
+daily   = nominal_hourly × hours_per_day</div>
+        <p>Two conventions are worth stating. First, a year is treated as 52 weeks and 260 working days (5 days × 52 weeks); real calendars have 261 weekdays in some years, which changes the result by less than 0.4%. Second, paid leave is subtracted from hours worked, not from pay, because you are still paid for those days — that is exactly why the effective rate rises.</p>
+
+        <h2>Worked example: $78,000 a year</h2>
+        <p>Take the default inputs: a $78,000 salary, a 40-hour week, 15 paid vacation days, 10 paid holidays, no unpaid days and no extra hours.</p>
+        <ul>
+          <li><strong>Scheduled hours:</strong> 40 × 52 = <strong>2,080</strong>.</li>
+          <li><strong>Nominal hourly rate:</strong> $78,000 ÷ 2,080 = <strong>$37.50</strong>.</li>
+          <li><strong>Paid leave:</strong> (15 + 10) × 8 hours = <strong>200 hours</strong> of paid time not worked.</li>
+          <li><strong>Hours actually worked:</strong> 2,080 − 200 = <strong>1,880 hours</strong> across 47 working weeks.</li>
+          <li><strong>Effective hourly rate:</strong> $78,000 ÷ 1,880 = <strong>$41.49</strong> — 10.6% more than the nominal rate.</li>
+          <li><strong>Pay periods:</strong> $6,500 a month, $3,000 biweekly, $1,500 a week, $300 a day, $56.25 per overtime hour.</li>
+        </ul>
+        <p>Now keep the salary and add five extra unpaid hours a week — a 45-hour week, which is ordinary in many salaried jobs. Hours worked rise to 1,880 + 5 × 47 = <strong>2,115</strong>, and the effective rate falls to <strong>$36.88</strong>, below the nominal $37.50. The salary has not changed, but you are working about 235 more hours a year for nothing — roughly six extra working weeks.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Extra hours / week</th><th scope="col">Hours worked / year</th><th scope="col">Effective hourly</th><th scope="col">Annual hours added</th></tr>
+            </thead>
+            <tbody>
+              <tr class="is-current"><td>0 hr</td><td>1,880</td><td>$41.49</td><td>—</td></tr>
+              <tr><td>2 hr</td><td>1,974</td><td>$39.51</td><td>94 hr</td></tr>
+              <tr><td>5 hr</td><td>2,115</td><td>$36.88</td><td>235 hr</td></tr>
+              <tr><td>10 hr</td><td>2,350</td><td>$33.19</td><td>470 hr</td></tr>
+              <tr><td>15 hr</td><td>2,585</td><td>$30.17</td><td>705 hr</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="field__hint">At five extra hours a week, the effective rate drops below the nominal rate. At fifteen, you are earning 19% less per hour than the salary suggests.</p>
+
+        <h2>Paid leave, unpaid leave and overtime</h2>
+        <h3>Paid leave raises the effective rate</h3>
+        <p>Every paid day you do not work concentrates the same salary into fewer hours. Five weeks of paid leave (25 days) raises a 40-hour salary’s effective hourly rate by about 10.6%; eight weeks (40 days) raises it by about 18%. This is why a salaried offer with generous leave can be worth more per hour than a higher offer with none — and why comparing base salary alone misses part of the deal.</p>
+        <h3>Unpaid leave lowers pay but can nudge the hourly rate up</h3>
+        <p>Take five unpaid days off on the $78,000 salary: paid salary falls to $78,000 × 255 ÷ 260 = $76,500, and hours worked fall to 1,840. The effective rate becomes $41.58 — slightly higher than $41.49 — because the pay cut is spread across fewer hours. Do not read that as a raise: you take home $1,500 less. The calculator shows both the rate and the annual pay received so the two effects do not get confused.</p>
+        <h3>Salaried, exempt and overtime</h3>
+        <p>In the US, salaried employees classified as <em>exempt</em> under the Fair Labor Standards Act are generally not entitled to overtime pay; <em>non-exempt</em> employees must receive at least 1.5 times their regular rate for hours over 40 in a workweek. Classification depends on duties and salary level, and the salary threshold has been revised several times in recent years — check the current Department of Labor rules or ask HR if you are unsure. Some states have stricter rules than the federal standard. The 1.5× figure in the calculator is the federal baseline value of an overtime hour, not a prediction of what your employer will pay.</p>
+
+        <h2>Comparing a salaried offer with contract work</h2>
+        <p>When you compare a $78,000 salary with a $45-an-hour contract, remember what the salary includes: paid leave, an employer share of payroll taxes, health insurance and retirement matching, and the right to a predictable paycheck. The contract rate has to fund all of those itself. Our <a href="freelance-rate-calculator.html">freelance rate calculator</a> works from the take-home income you need to the rate you must charge to cover overheads, tax and unpaid time off; this calculator gives you the salaried side of the comparison in the same units.</p>
+
+        <h2>Common mistakes when converting pay</h2>
+        <h3>Confusing biweekly with semi-monthly</h3>
+        <p>Biweekly is 26 paychecks a year; semi-monthly is 24. The annual total is the same, but each biweekly check is smaller ($3,000 vs $3,250 on $78,000) and two months a year have three biweekly paydays. Budget from the semimonthly equivalent rather than the biweekly figure.</p>
+        <h3>Forgetting the total compensation package</h3>
+        <p>Employer health insurance contributions, a 401(k) match and profit sharing can add 10% to 30% to a salary’s value. To compare total hourly value, add the employer-paid benefits to the salary and divide by hours actually worked.</p>
+        <h3>Counting only the hours you were paid for</h3>
+        <p>A salaried job with a 45-minute commute each way and weekend email is not a 40-hour week. Track a normal week honestly before you compare offers — the “extra hours” field is the place to put the result.</p>
+        <h3>Ignoring tax when planning a budget</h3>
+        <p>All figures here are gross. Use a take-home calculator or your last pay stub to see what lands in the bank after federal, state and payroll taxes and deductions.</p>
+
+        <h2>Checklist: converting an offer into an hourly value</h2>
+        <ul class="checklist">
+          <li>Write down the salary, the scheduled weekly hours and the number of paid vacation and holiday days.</li>
+          <li>Enter them here to get the nominal and effective hourly rates side by side.</li>
+          <li>Add the hours you really work in a typical week, not the contract hours.</li>
+          <li>Add employer-paid insurance and retirement contributions, then divide by hours actually worked.</li>
+          <li>Check whether the role is exempt or non-exempt, and whether your state has stricter overtime rules.</li>
+          <li>Compare the total hourly value with a contract rate, remembering the contractor pays for leave, benefits and both halves of payroll tax.</li>
+        </ul>
+      </article>
+
+      <h2 style="margin-top:2.2em">Frequently asked questions</h2>
+      <details class="faq">
+        <summary>How do I convert an annual salary to an hourly rate?</summary>
+        <p>Divide the annual salary by the number of hours you are paid for in a year. The standard full-time year is 2,080 hours — 40 hours a week for 52 weeks — so a $78,000 salary is $37.50 an hour. This calculator also shows the effective rate: pay divided by the hours you actually work after paid vacation and holidays, which is higher because you are paid for days you do not work.</p>
+      </details>
+      <details class="faq">
+        <summary>Why is my effective hourly rate higher than salary divided by 2,080?</summary>
+        <p>Because paid time off is paid but not worked. On a $78,000 salary with 15 vacation days and 10 paid holidays, 25 working days (200 hours) are paid without being worked, so you work 1,880 hours rather than 2,080. The same $78,000 spread across fewer hours is $41.49 an hour — about 10.6% more than the nominal $37.50.</p>
+      </details>
+      <details class="faq">
+        <summary>How do unpaid days off affect the calculation?</summary>
+        <p>Unpaid days reduce both the pay you receive and the hours you work. The calculator reduces annual pay in proportion to the unpaid days — 5 days out of 260 working days is a 1.9% pay cut — and subtracts the same days from the hours you work. For a $78,000 salary, 5 unpaid days means $76,500 of pay across 1,840 hours, an effective rate of $41.58. The hourly figure rises slightly, but the paycheck is smaller.</p>
+      </details>
+      <details class="faq">
+        <summary>Is biweekly the same as semi-monthly pay?</summary>
+        <p>No. Biweekly pay means 26 paychecks a year — every two weeks — so a $78,000 salary is $3,000 before tax per paycheck. Semi-monthly pay means 24 paychecks a year, on set dates like the 15th and the last day of the month, which is $3,250 per paycheck. Over a year the total is the same; the paychecks and cash-flow timing are different.</p>
+      </details>
+      <details class="faq">
+        <summary>How is overtime calculated?</summary>
+        <p>Under the federal Fair Labor Standards Act, non-exempt employees must be paid at least 1.5 times their regular rate for hours worked beyond 40 in a workweek. The calculator shows the value of one overtime hour at 1.5 times the nominal hourly rate. Salaried employees classified as exempt are generally not entitled to overtime pay, and some states set rules that are stricter than the federal ones — check your classification and local law.</p>
+      </details>
+      <details class="faq">
+        <summary>How many working hours are in a year?</summary>
+        <p>The standard figure is 2,080 hours: 40 hours a week times 52 weeks. That counts paid vacation, holidays and sick leave as hours. After subtracting 15 vacation days and 10 paid holidays at 8 hours each, the number of hours actually worked falls to 1,880. With extra hours worked, add them to the hours actually worked to see the true cost of your time.</p>
+      </details>
+
+      <div class="disclaimer-note">
+        <p><strong>Conversion tool, not payroll or tax advice.</strong> Results are gross-pay estimates based on a 52-week, 260-working-day year and exclude taxes, deductions, bonuses, equity and employer benefits. Overtime exemptions and leave rules vary by jurisdiction and employer. Nothing you type leaves your browser.</p>
+      </div>
+
+      <h2 style="margin-top:2.2em">Related calculators</h2>
+      <div class="related">
+        <a href="freelance-rate-calculator.html">Freelance hourly rate &amp; profit <span>→</span></a>
+        <a href="self-employment-tax-calculator.html">Self-employment tax calculator <span>→</span></a>
+        <a href="emergency-fund-calculator.html">Emergency fund calculator <span>→</span></a>
+      </div>
+
+      <h2 style="margin-top:1.8em">Guides that go deeper</h2>
+      <div class="related">
+        <a href="guides/how-to-set-freelance-rates.html">How to set freelance rates <span>→</span></a>
+        <a href="guides/freelancer-emergency-fund-plan.html">Freelancer emergency fund plan <span>→</span></a>
+        <a href="guides/quarterly-estimated-taxes-guide.html">Quarterly estimated taxes guide <span>→</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19v-5M9 19V9M14 19v-8M19 19V5"/></svg></span>
+          <span>Smart<em>Info</em>Hub</span>
+        </a>
+        <p>Free browser-based calculators for freelancers, founders and small-business owners — with the formula and a worked example under every tool.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="freelance-rate-calculator.html">Freelance hourly rate</a>
+        <a href="self-employment-tax-calculator.html">Self-employment tax</a>
+        <a href="salary-to-hourly-calculator.html">Salary to hourly</a>
+        <a href="markup-margin-calculator.html">Markup &amp; margin</a>
+        <a href="roi-roas-calculator.html">ROI, ROAS &amp; CPA</a>
+        <a href="compound-interest-calculator.html">Compound interest</a>
+        <a href="loan-amortization-calculator.html">Loan amortization</a>
+        <a href="saas-mrr-ltv-calculator.html">SaaS MRR &amp; LTV</a>
+        <a href="burn-rate-runway-calculator.html">Burn rate &amp; runway</a>
+        <a href="emergency-fund-calculator.html">Emergency fund</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="guides/index.html">Guides hub</a>
+        <a href="glossary.html">Finance glossary</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="editorial-policy.html">Editorial Policy</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span data-year>2026</span> SmartInfoHub. All rights reserved.</p>
+      <p>Estimates for planning only — not financial, tax or legal advice.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+
+<script src="assets/calc.js"></script>
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('salaryForm');
+  var EXTRA_STEPS = [0, 2, 5, 10, 15];
+  var LADDER = [0.8, 0.9, 1, 1.1, 1.25];
+
+  function compute(salary, hours, vacation, holidays, unpaid, extra) {
+    var hoursDay = hours / 5;
+    var scheduled = hours * 52;
+    var paidLeave = vacation + holidays;
+    var totalLeave = Math.min(250, paidLeave + unpaid);
+    var paidSalary = salary * (260 - unpaid) / 260;
+    var hoursWorked = Math.max(1, scheduled - totalLeave * hoursDay);
+    var weeksWorked = Math.max(0, (260 - totalLeave) / 5);
+    var hoursWithExtra = hoursWorked + extra * weeksWorked;
+    var nominal = salary / scheduled;
+    return {
+      hoursDay: hoursDay,
+      scheduled: scheduled,
+      paidLeaveHours: paidLeave * hoursDay,
+      unpaidLeaveHours: unpaid * hoursDay,
+      paidSalary: paidSalary,
+      hoursWorked: hoursWorked,
+      weeksWorked: weeksWorked,
+      hoursWithExtra: hoursWithExtra,
+      nominal: nominal,
+      effective: paidSalary / hoursWorked,
+      effectiveExtra: paidSalary / hoursWithExtra,
+      monthly: paidSalary / 12,
+      biweekly: paidSalary / 26,
+      weekly: paidSalary / 52,
+      daily: nominal * hoursDay,
+      overtime: nominal * 1.5
+    };
+  }
+
+  function signedMoney(v) {
+    if (Math.abs(v) < 0.005) return '$0.00';
+    return (v > 0 ? '+$' : '−$') + Math.abs(v).toFixed(2);
+  }
+
+  function recalc() {
+    var salary = Math.max(0, SIH.read(document.getElementById('salary'), 0));
+    var hours = SIH.clamp(SIH.read(document.getElementById('hours'), 40), 1, 80);
+    var vacation = SIH.clamp(SIH.read(document.getElementById('vacation'), 0), 0, 60);
+    var holidays = SIH.clamp(SIH.read(document.getElementById('holidays'), 0), 0, 30);
+    var unpaid = SIH.clamp(SIH.read(document.getElementById('unpaid'), 0), 0, 100);
+    var extra = SIH.clamp(SIH.read(document.getElementById('extraHours'), 0), 0, 40);
+
+    var c = compute(salary, hours, vacation, holidays, unpaid, extra);
+
+    SIH.setText('outEffective', SIH.money(c.effective, 2));
+    var leaveDays = vacation + holidays;
+    var note = 'Nominal rate is ' + SIH.money(c.nominal, 2) + ' on ' + SIH.num(c.scheduled, 0) +
+      ' scheduled hours. ' + SIH.num(leaveDays, 0) + ' paid days off mean you work ' +
+      SIH.num(c.hoursWorked, 0) + ' hours, lifting the effective rate to ' + SIH.money(c.effective, 2) + '.';
+    if (extra > 0) {
+      note += ' Working ' + SIH.num(hours + extra, 0) + ' hours a week pushes it to ' +
+        SIH.money(c.effectiveExtra, 2) + '.';
+    }
+    if (unpaid > 0) {
+      note += ' ' + SIH.num(unpaid, 0) + ' unpaid days cut annual pay to ' + SIH.money(c.paidSalary, 0) + '.';
+    }
+    SIH.setText('outNote', note);
+    SIH.setText('outNominal', SIH.money(c.nominal, 2));
+    SIH.setText('outMonthly', SIH.money(c.monthly, 0));
+    SIH.setText('outBiweekly', SIH.money(c.biweekly, 0));
+    SIH.setText('outWeekly', SIH.money(c.weekly, 0));
+    SIH.setText('outDaily', SIH.money(c.daily, c.daily < 10 ? 2 : 0));
+    SIH.setText('outHours', SIH.num(c.hoursWorked, 0));
+    SIH.setText('outHoursSub', 'After ' + SIH.num(c.paidLeaveHours + c.unpaidLeaveHours, 0) + ' leave hours');
+    SIH.setText('outPaidSalary', SIH.money(c.paidSalary, 0));
+    SIH.setText('outPaidSalarySub', unpaid > 0
+      ? SIH.num(unpaid, 0) + ' unpaid days · ' + SIH.money(salary - c.paidSalary, 0) + ' less'
+      : 'No unpaid days entered');
+    SIH.setText('outOt', SIH.money(c.overtime, 2));
+    SIH.setText('outExtraEffective', SIH.money(c.effectiveExtra, 2));
+    SIH.setText('outExtraEffectiveSub', extra > 0
+      ? 'At ' + SIH.num(hours + extra, 0) + ' hrs/week · ' + SIH.num(c.hoursWithExtra, 0) + ' hours/year'
+      : 'No extra hours entered');
+
+    /* sensitivity table */
+    var rows = '';
+    EXTRA_STEPS.forEach(function (x) {
+      var s = compute(salary, hours, vacation, holidays, unpaid, x);
+      var isCur = Math.abs(x - extra) < 0.05;
+      rows += '<tr' + (isCur ? ' class="is-current"' : '') + '>' +
+        '<td>' + x + ' hr' + (isCur ? ' ← you' : '') + '</td>' +
+        '<td>' + SIH.num(s.hoursWithExtra, 0) + '</td>' +
+        '<td>' + SIH.money(s.effectiveExtra, 2) + '</td>' +
+        '<td>' + signedMoney(s.effectiveExtra - s.nominal) + '</td></tr>';
+    });
+    document.getElementById('extraRows').innerHTML = rows;
+
+    /* salary ladder */
+    var lrows = '';
+    LADDER.forEach(function (mult) {
+      var sal = salary * mult;
+      var s = compute(sal, hours, vacation, holidays, unpaid, extra);
+      var isCur = mult === 1;
+      lrows += '<tr' + (isCur ? ' class="is-current"' : '') + '>' +
+        '<td>' + SIH.money(sal, 0) + (isCur ? ' ← you' : '') + '</td>' +
+        '<td>' + SIH.money(s.nominal, 2) + '</td>' +
+        '<td>' + SIH.money(s.effectiveExtra, 2) + '</td></tr>';
+    });
+    document.getElementById('ladderRows').innerHTML = lrows;
+  }
+
+  form.addEventListener('reset', function () { setTimeout(recalc, 0); });
+  SIH.bind(form, recalc, document.getElementById('formError'));
+})();
+</script>
+</body>
+</html>

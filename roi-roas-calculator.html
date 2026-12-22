@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketing ROI, ROAS &amp; Break-Even CPA Calculator | SmartInfoHub</title>
+<meta name="description" content="Calculate marketing ROAS, ROI, net profit, break-even ROAS and break-even CPA from ad spend, attributed revenue, gross margin and conversions.">
+<link rel="canonical" href="https://smartinfohub.com/roi-roas-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartInfoHub">
+<meta property="og:title" content="Marketing ROI, ROAS &amp; Break-Even CPA Calculator">
+<meta property="og:description" content="See ROAS, ROI and net profit after COGS and ad spend — plus the break-even ROAS and CPA you need to bid against.">
+<meta property="og:url" content="https://smartinfohub.com/roi-roas-calculator.html">
+<meta property="og:image" content="https://smartinfohub.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Marketing ROI, ROAS & Break-Even CPA Calculator",
+  "url": "https://smartinfohub.com/roi-roas-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "description": "Calculates marketing ROAS, ROI percentage, gross profit, net profit after ad spend, break-even ROAS, actual CPA and break-even CPA from ad spend, attributed revenue, gross margin and conversions.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SmartInfoHub",
+    "url": "https://smartinfohub.com/"
+  },
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://smartinfohub.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ROI, ROAS & Break-Even CPA Calculator",
+      "item": "https://smartinfohub.com/roi-roas-calculator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between ROAS and ROI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ROAS (return on ad spend) is revenue divided by ad spend — a $48,000 revenue month from $12,000 of ads is 4.0× ROAS. It ignores what the product cost to make. ROI (return on investment) is profit divided by spend: the same campaign at a 60% gross margin makes $28,800 of gross profit, so net profit after ad spend is $16,800, or a 140% ROI. ROAS tells you whether ads generate sales; ROI tells you whether those sales make money."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate break-even ROAS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Break-even ROAS is 1 divided by your gross margin. At a 60% gross margin it is 1 ÷ 0.60 = 1.67×: below that, the gross profit from the revenue does not cover the ad spend. At a 40% margin it is 2.5×, and at a 30% margin it is 3.33×. The lower your margin, the higher the ROAS you need just to break even."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good ROAS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any ROAS above your break-even ROAS covers the cost of goods and the ad spend; whether it is “good” depends on the overhead you still have to pay from that contribution and on your growth goals. A common rule of thumb is to aim for 2.5× to 4× the break-even ROAS once operating costs and a profit target are included — but the right target differs by industry, margin and channel. Compare your ROAS with your own break-even figure in the calculator rather than with a generic benchmark."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is break-even CPA and how do I use it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Break-even CPA is the most you can pay to acquire one conversion and still break even on the first sale: average order value × gross margin. With a $160 average order and a 60% margin, the break-even CPA is $96. If your actual CPA is $40, you make $56 of profit per conversion before overheads. Compare your platform's CPA with this ceiling when you set bids and budgets — and lower the ceiling if you want profit on the first order rather than over a customer's lifetime."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should ROAS include repeat purchases or subscription revenue?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This calculator uses the revenue and conversions you enter, which is normally the revenue attributed to the campaign in the period — typically the first purchase. If customers come back or subscribe, the first-order ROAS understates the value of acquisition. For recurring revenue, estimate customer lifetime value and compare it with acquisition cost using the SaaS LTV to CAC calculator instead, so front-end ROAS does not make a profitable channel look unprofitable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator include agency fees, tools or fixed costs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It subtracts ad spend and cost of goods sold (from the gross margin you enter) and stops there. Agency fees, creative production, software subscriptions and salaries are operating costs that sit underneath; subtract them from the net profit figure to see the campaign's contribution after overheads, or fold the fees into ad spend if you manage them as part of media cost. Fixed costs are covered by the business, not by a single campaign."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="SmartInfoHub home">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19v-5M9 19V9M14 19v-8M19 19V5"/></svg></span>
+      <span>Smart<em>Info</em>Hub</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools" aria-current="page">All tools</a>
+      <a href="guides/index.html">Guides</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero hero--compact">
+    <div class="container">
+      <p class="crumbs"><a href="index.html">Home</a><span>/</span>ROI &amp; ROAS calculator</p>
+      <h1>Marketing ROI, ROAS &amp; Break-Even CPA Calculator</h1>
+      <p class="lede">Enter ad spend, attributed revenue, gross margin and conversions to see ROAS, ROI, net profit, the break-even ROAS and the break-even CPA — the ceiling you can pay per sale.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section--tight">
+      <div class="calc">
+        <form class="panel panel--inputs" id="roiForm" novalidate>
+          <div class="panel__head">
+            <h2>Campaign numbers</h2>
+            <p>Change any field and every metric updates immediately.</p>
+          </div>
+          <div class="field-grid">
+            <div class="field-grid field-grid--2">
+              <div class="field">
+                <label for="adSpend">Ad spend</label>
+                <div class="input-wrap"><span class="prefix">$</span><input id="adSpend" type="number" inputmode="decimal" min="0" step="500" value="12000" class="has-prefix"></div>
+                <span class="field__hint">Media cost for the period</span>
+              </div>
+              <div class="field">
+                <label for="revenue">Revenue attributed</label>
+                <div class="input-wrap"><span class="prefix">$</span><input id="revenue" type="number" inputmode="decimal" min="0" step="1000" value="48000" class="has-prefix"></div>
+                <span class="field__hint">Sales the campaign produced</span>
+              </div>
+            </div>
+            <div class="field-grid field-grid--2">
+              <div class="field">
+                <label for="margin">Gross margin</label>
+                <div class="input-wrap"><input id="margin" type="number" inputmode="decimal" min="0" max="100" step="1" value="60" class="has-suffix"><span class="suffix">%</span></div>
+                <span class="field__hint">Revenue left after cost of goods</span>
+              </div>
+              <div class="field">
+                <label for="conversions">Conversions / customers</label>
+                <div class="input-wrap"><input id="conversions" type="number" inputmode="decimal" min="0" step="10" value="300" class="has-suffix"><span class="suffix">#</span></div>
+                <span class="field__hint">Orders or new customers acquired</span>
+              </div>
+            </div>
+          </div>
+          <p class="form-error" id="formError" role="alert">Please enter numbers only. Use digits without letters or symbols.</p>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="submit">Calculate ROAS &amp; ROI</button>
+            <button class="btn btn--ghost" type="reset" id="resetBtn">Reset to example</button>
+          </div>
+        </form>
+
+        <div aria-live="polite">
+          <div class="output-hero">
+            <p class="output-hero__label">Return on ad spend (ROAS)</p>
+            <p class="output-hero__value" id="outRoas">4.00×</p>
+            <p class="output-hero__note" id="outNote">ROI of 140% — $28,800 of gross profit on $48,000 of revenue leaves $16,800 of net profit after $12,000 of ad spend.</p>
+          </div>
+          <div class="output-grid">
+            <div class="out-card out-card--accent" id="cardNetProfit">
+              <p class="out-card__label">Net profit after ad spend</p>
+              <p class="out-card__value" id="outNetProfit">$16,800</p>
+              <p class="out-card__sub" id="outNetProfitSub">Gross profit minus ad spend</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Marketing ROI</p>
+              <p class="out-card__value" id="outRoi">140.0%</p>
+              <p class="out-card__sub">Net profit ÷ ad spend</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Gross profit</p>
+              <p class="out-card__value" id="outGrossProfit">$28,800</p>
+              <p class="out-card__sub">Revenue × 60% gross margin</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Break-even ROAS</p>
+              <p class="out-card__value" id="outBeRoas">1.67×</p>
+              <p class="out-card__sub" id="outBeRoasSub">1 ÷ 60% gross margin</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Actual CPA</p>
+              <p class="out-card__value" id="outCpa">$40.00</p>
+              <p class="out-card__sub" id="outCpaSub">$12,000 ÷ 300 conversions</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Break-even CPA</p>
+              <p class="out-card__value" id="outBeCpa">$96.00</p>
+              <p class="out-card__sub" id="outBeCpaSub">Average order $160.00 × 60% margin</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Profit per conversion</p>
+              <p class="out-card__value" id="outProfitPerConv">$56.00</p>
+              <p class="out-card__sub">Before overheads and fixed costs</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Total campaign cost</p>
+              <p class="out-card__value" id="outTotalCost">$31,200</p>
+              <p class="out-card__sub" id="outTotalCostSub">Ad spend $12,000 + COGS $19,200</p>
+            </div>
+            <div class="out-card out-card--wide">
+              <p class="out-card__label">Campaign verdict</p>
+              <p class="out-card__value" id="outStatus">Profitable — ROAS is 2.40× above break-even</p>
+              <p class="out-card__sub" id="outStatusSub">Every $1 of ad spend returns $4.00 of revenue and $1.40 of net profit.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <h2>Break-even ROAS and CPA by gross margin</h2>
+      <p class="prose" style="margin-bottom:0">Your average order value stays at $160.00. Each row shows what a different gross margin would require — your current margin is highlighted.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Gross margin</th><th scope="col">Break-even ROAS</th><th scope="col">Break-even CPA</th><th scope="col">Net profit at your current ROAS</th></tr>
+          </thead>
+          <tbody id="marginRows">
+            <tr class="is-current"><td>60% ← you</td><td>1.67×</td><td>$96.00</td><td>$16,800</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>What different ROAS levels would produce</h2>
+      <p class="prose" style="margin-bottom:0">Same ad spend and gross margin; only the revenue per dollar of ad spend changes. Your current ROAS is highlighted when it matches a row.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">ROAS</th><th scope="col">Revenue</th><th scope="col">Gross profit</th><th scope="col">Net profit</th><th scope="col">ROI</th></tr>
+          </thead>
+          <tbody id="roasRows">
+            <tr class="is-current"><td>4.0× ← you</td><td>$48,000</td><td>$28,800</td><td>$16,800</td><td>140%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <article class="prose">
+        <h2>What this calculator does</h2>
+        <p>ROAS and ROI are two of the most quoted numbers in marketing and two of the most misunderstood. ROAS — return on ad spend — is revenue divided by ad spend. It is easy to measure and dangerously incomplete: a 4× ROAS looks excellent until you remember the product cost 40% of the revenue to make. ROI measures the profit that is actually left after both the ad spend and the cost of goods.</p>
+        <p>This calculator converts four inputs — ad spend, attributed revenue, gross margin and conversions — into the full picture: ROAS, ROI, gross profit, net profit, break-even ROAS, actual CPA, break-even CPA and profit per conversion. The break-even numbers are the most useful part. Break-even ROAS tells you the minimum return your ads must deliver simply to cover the cost of goods sold. Break-even CPA tells you the most you can pay for one conversion before the first sale loses money. Both come from your gross margin, not from an industry average.</p>
+
+        <h2>How to use it</h2>
+        <ol>
+          <li><strong>Enter the media spend for the period.</strong> Use the amount that went to the ad platforms. If you pay an agency a percentage of spend or a flat retainer, leave it out for now and subtract it separately — or add it to ad spend if you treat it as media cost.</li>
+          <li><strong>Enter the revenue the campaign is credited with.</strong> Use the attribution window your platform reports on, and be consistent: if the platform gives 7-day click and 1-day view, use that figure every time, not the best of several windows.</li>
+          <li><strong>Enter your gross margin as a percentage.</strong> Revenue minus cost of goods sold — product cost, packaging, inbound freight, payment processing, and a realistic allowance for returns. Services with no product cost might have a 85% or 90% margin; physical goods often sit between 40% and 65%.</li>
+          <li><strong>Enter conversions or new customers.</strong> The number of orders, leads or first-time buyers attributed to the campaign. CPA divides ad spend by this number, and break-even CPA multiplies your average order value by the margin.</li>
+          <li><strong>Read the verdict card first, then the break-even numbers.</strong> Above break-even means the campaign covers its own costs; how far above tells you whether there is room to scale spend or to absorb overheads and profit.</li>
+        </ol>
+
+        <h2>The formulas</h2>
+        <div class="formula"><span class="cm">// profit and return</span>
+gross_profit = revenue × gross_margin
+net_profit   = gross_profit − ad_spend
+ROAS         = revenue ÷ ad_spend
+ROI (%)      = (gross_profit − ad_spend) ÷ ad_spend × 100
+
+<span class="cm">// the break-even line</span>
+break_even_ROAS = 1 ÷ gross_margin
+average_order   = revenue ÷ conversions
+CPA             = ad_spend ÷ conversions
+break_even_CPA  = average_order × gross_margin
+profit_per_conversion = net_profit ÷ conversions</div>
+        <p>Notice that ROAS and ROI use different denominators and different numerators: ROAS compares revenue with ad spend, while ROI compares profit (after the cost of goods) with the same ad spend. Two campaigns can have the same 4× ROAS and very different ROI if one sells software at a 90% margin and the other sells furniture at a 35% margin. That is why the calculator always asks for margin.</p>
+
+        <h2>Worked example: $12,000 of ad spend</h2>
+        <p>Take the default inputs: $12,000 of ad spend, $48,000 of attributed revenue, a 60% gross margin and 300 conversions.</p>
+        <ul>
+          <li><strong>ROAS:</strong> $48,000 ÷ $12,000 = <strong>4.00×</strong>.</li>
+          <li><strong>Gross profit:</strong> $48,000 × 60% = <strong>$28,800</strong>.</li>
+          <li><strong>Net profit after ad spend:</strong> $28,800 − $12,000 = <strong>$16,800</strong>.</li>
+          <li><strong>ROI:</strong> $16,800 ÷ $12,000 = <strong>140%</strong>.</li>
+          <li><strong>Break-even ROAS:</strong> 1 ÷ 0.60 = <strong>1.67×</strong> — the campaign is 2.4× above its break-even line.</li>
+          <li><strong>Average order value:</strong> $48,000 ÷ 300 = <strong>$160</strong>. <strong>Actual CPA:</strong> $12,000 ÷ 300 = <strong>$40</strong>.</li>
+          <li><strong>Break-even CPA:</strong> $160 × 60% = <strong>$96</strong>; profit per conversion: $16,800 ÷ 300 = <strong>$56</strong>.</li>
+        </ul>
+        <p>Now change only the margin to 40%, the profile of a physical-product store. Break-even ROAS rises to 2.5×. At the same 4.00× ROAS, gross profit is $19,200 and net profit is $7,200 — an ROI of 60% instead of 140%, and profit per conversion of $24. Nothing about the ads changed; the product economics did. This is why the same “4× ROAS” can be excellent for one business and thin for another.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Margin sensitivity on the example</th><th scope="col">Break-even ROAS</th><th scope="col">Break-even CPA</th><th scope="col">Net profit at 4.00× ROAS</th><th scope="col">ROI</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>30% margin</td><td>3.33×</td><td>$48</td><td>$2,400</td><td>20%</td></tr>
+              <tr><td>40% margin</td><td>2.50×</td><td>$64</td><td>$7,200</td><td>60%</td></tr>
+              <tr><td>50% margin</td><td>2.00×</td><td>$80</td><td>$12,000</td><td>100%</td></tr>
+              <tr class="is-current"><td>60% margin</td><td>1.67×</td><td>$96</td><td>$16,800</td><td>140%</td></tr>
+              <tr><td>70% margin</td><td>1.43×</td><td>$112</td><td>$21,600</td><td>180%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>ROAS vs ROI: which number to manage to</h2>
+        <p>Use ROAS inside the ad platform, where it is reported daily and moves quickly. Use ROI — or contribution after ad spend — when you decide how much to spend, because it is the number that reaches the bank account. A useful mental model: break-even ROAS is the floor, and your target ROAS is the floor multiplied by the profit you need. If you run a 60% margin and want to cover another 15% of revenue in overhead and still earn 15% operating profit, you need roughly 1 ÷ (0.60 − 0.30) = 3.33× ROAS, not 1.67×.</p>
+        <p>Watch out for ROAS figures reported by platforms: they count revenue the platform attributes to itself, which can overlap with other channels and with organic sales. Compare platform ROAS with blended ROAS — total revenue divided by total ad spend across all channels — and with your bank statement. A platform can show 5× while the business grows more slowly than the ad spend did.</p>
+
+        <h2>Break-even CPA: the number to bid against</h2>
+        <p>Break-even CPA converts the margin into a per-order ceiling that is easier to use than a ratio. If you sell a $160 product at a 60% margin, $96 is the most you can pay to acquire one sale and still break even. If your target is to make $30 on the first order to cover overhead, bid to a $66 CPA. This is why high-margin products can afford to bid far more aggressively than low-margin ones, and why cutting the CPA on a low-margin product often means fixing the product economics (price, cost, bundles) before touching the ad account.</p>
+
+        <h2>When a good ROAS still loses money</h2>
+        <p>Look at the scenario table: at a 1.5× ROAS, revenue is $18,000 on $12,000 of ad spend. ROAS is above 1 — a lay reader might call that profitable — but gross profit is only $10,800, so the campaign loses $1,200 (negative 10% ROI). The same happens whenever ROAS sits between 1.0× and the break-even ROAS. That band is exactly where the break-even calculation earns its keep: without the margin input, you would never see it.</p>
+
+        <h2>Common mistakes</h2>
+        <h3>Using revenue as though it were profit</h3>
+        <p>The most common error is treating ROAS as ROI. A 4× ROAS is not a 400% return; it is 4 dollars of revenue, some of which is the cost of the product you sold. Always subtract the cost of goods before calling a campaign profitable.</p>
+        <h3>Using the wrong margin</h3>
+        <p>Use the contribution margin on the products the campaign actually sells, including returns, discounts and payment fees. A blended company margin can hide the fact that ads are pushing the lowest-margin item.</p>
+        <h3>Leaving out repeat purchases or lifetime value</h3>
+        <p>For subscription or high-repeat businesses, first-order ROAS can make an acquisition channel look unprofitable even when the customer is worth several times the first sale. Model lifetime value with the <a href="saas-mrr-ltv-calculator.html">SaaS LTV calculator</a> before cutting a channel that pays back over months.</p>
+        <h3>Scaling on a single good week</h3>
+        <p>ROAS gets noisier as spend rises because the best-looking audiences are saturated first. When you double the budget, expect the next chunk of spend to earn a lower ROAS; judge the blended figure over a month, not the first day.</p>
+        <h3>Forgetting fixed costs</h3>
+        <p>Net profit here is contribution after ad spend and cost of goods. Rent, salaries, software and agency fees come out of that. A 140% ROI can still be a business that loses money overall if fixed costs are higher than the contribution — our <a href="guides/small-business-break-even-analysis.html">break-even guide</a> shows how to layer them in.</p>
+
+        <h2>Checklist before you scale a campaign</h2>
+        <ul class="checklist">
+          <li>ROAS is comfortably above break-even ROAS, and net profit is positive after COGS.</li>
+          <li>Gross margin includes returns, discounts, payment fees and shipping subsidies.</li>
+          <li>Actual CPA is below break-even CPA, with a buffer for the profit you need.</li>
+          <li>Revenue is attributed consistently, and blended ROAS supports the platform number.</li>
+          <li>Repeat purchases or lifetime value are modelled if the business is subscription or high-repeat.</li>
+          <li>Contribution covers fixed costs and the growth target, not just the ads.</li>
+        </ul>
+      </article>
+
+      <h2 style="margin-top:2.2em">Frequently asked questions</h2>
+      <details class="faq">
+        <summary>What is the difference between ROAS and ROI?</summary>
+        <p>ROAS (return on ad spend) is revenue divided by ad spend — a $48,000 revenue month from $12,000 of ads is 4.0× ROAS. It ignores what the product cost to make. ROI (return on investment) is profit divided by spend: the same campaign at a 60% gross margin makes $28,800 of gross profit, so net profit after ad spend is $16,800, or a 140% ROI. ROAS tells you whether ads generate sales; ROI tells you whether those sales make money.</p>
+      </details>
+      <details class="faq">
+        <summary>How do I calculate break-even ROAS?</summary>
+        <p>Break-even ROAS is 1 divided by your gross margin. At a 60% gross margin it is 1 ÷ 0.60 = 1.67×: below that, the gross profit from the revenue does not cover the ad spend. At a 40% margin it is 2.5×, and at a 30% margin it is 3.33×. The lower your margin, the higher the ROAS you need just to break even.</p>
+      </details>
+      <details class="faq">
+        <summary>What is a good ROAS?</summary>
+        <p>Any ROAS above your break-even ROAS covers the cost of goods and the ad spend; whether it is “good” depends on the overhead you still have to pay from that contribution and on your growth goals. A common rule of thumb is to aim for 2.5× to 4× the break-even ROAS once operating costs and a profit target are included — but the right target differs by industry, margin and channel. Compare your ROAS with your own break-even figure in the calculator rather than with a generic benchmark.</p>
+      </details>
+      <details class="faq">
+        <summary>What is break-even CPA and how do I use it?</summary>
+        <p>Break-even CPA is the most you can pay to acquire one conversion and still break even on the first sale: average order value × gross margin. With a $160 average order and a 60% margin, the break-even CPA is $96. If your actual CPA is $40, you make $56 of profit per conversion before overheads. Compare your platform's CPA with this ceiling when you set bids and budgets — and lower the ceiling if you want profit on the first order rather than over a customer's lifetime.</p>
+      </details>
+      <details class="faq">
+        <summary>Should ROAS include repeat purchases or subscription revenue?</summary>
+        <p>This calculator uses the revenue and conversions you enter, which is normally the revenue attributed to the campaign in the period — typically the first purchase. If customers come back or subscribe, the first-order ROAS understates the value of acquisition. For recurring revenue, estimate customer lifetime value and compare it with acquisition cost using the SaaS LTV to CAC calculator instead, so front-end ROAS does not make a profitable channel look unprofitable.</p>
+      </details>
+      <details class="faq">
+        <summary>Does the calculator include agency fees, tools or fixed costs?</summary>
+        <p>No. It subtracts ad spend and cost of goods sold (from the gross margin you enter) and stops there. Agency fees, creative production, software subscriptions and salaries are operating costs that sit underneath; subtract them from the net profit figure to see the campaign's contribution after overheads, or fold the fees into ad spend if you manage them as part of media cost. Fixed costs are covered by the business, not by a single campaign.</p>
+      </details>
+
+      <div class="disclaimer-note">
+        <p><strong>Estimate only.</strong> Results depend on the margin, attribution window and conversion counts you enter, and exclude agency fees, tools, fixed costs, taxes and refunds beyond what you build into the margin. Attribution methods differ by platform; use consistent definitions. Nothing you type leaves your browser.</p>
+      </div>
+
+      <h2 style="margin-top:2.2em">Related calculators</h2>
+      <div class="related">
+        <a href="markup-margin-calculator.html">Markup, margin &amp; break-even price <span>→</span></a>
+        <a href="saas-mrr-ltv-calculator.html">SaaS MRR, churn &amp; LTV <span>→</span></a>
+        <a href="burn-rate-runway-calculator.html">Burn rate &amp; runway <span>→</span></a>
+      </div>
+
+      <h2 style="margin-top:1.8em">Guides that go deeper</h2>
+      <div class="related">
+        <a href="guides/marketing-roas-vs-roi-guide.html">Marketing ROAS vs ROI guide <span>→</span></a>
+        <a href="guides/gross-margin-vs-markup-guide.html">Gross margin vs markup <span>→</span></a>
+        <a href="guides/saas-unit-economics-ltv-cac.html">SaaS unit economics: LTV to CAC <span>→</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19v-5M9 19V9M14 19v-8M19 19V5"/></svg></span>
+          <span>Smart<em>Info</em>Hub</span>
+        </a>
+        <p>Free browser-based calculators for freelancers, founders and small-business owners — with the formula and a worked example under every tool.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="freelance-rate-calculator.html">Freelance hourly rate</a>
+        <a href="self-employment-tax-calculator.html">Self-employment tax</a>
+        <a href="salary-to-hourly-calculator.html">Salary to hourly</a>
+        <a href="markup-margin-calculator.html">Markup &amp; margin</a>
+        <a href="roi-roas-calculator.html">ROI, ROAS &amp; CPA</a>
+        <a href="compound-interest-calculator.html">Compound interest</a>
+        <a href="loan-amortization-calculator.html">Loan amortization</a>
+        <a href="saas-mrr-ltv-calculator.html">SaaS MRR &amp; LTV</a>
+        <a href="burn-rate-runway-calculator.html">Burn rate &amp; runway</a>
+        <a href="emergency-fund-calculator.html">Emergency fund</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="guides/index.html">Guides hub</a>
+        <a href="glossary.html">Finance glossary</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="editorial-policy.html">Editorial Policy</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span data-year>2026</span> SmartInfoHub. All rights reserved.</p>
+      <p>Estimates for planning only — not financial, tax or legal advice.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+
+<script src="assets/calc.js"></script>
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('roiForm');
+  var MARGINS = [30, 40, 50, 60, 70, 80];
+  var ROAS_STEPS = [1.5, 2, 2.5, 3, 4, 5];
+
+  function roasText(v) {
+    if (!isFinite(v) || v <= 0) return '—';
+    return v.toFixed(2) + '×';
+  }
+
+  function recalc() {
+    var spend = Math.max(0, SIH.read(document.getElementById('adSpend'), 0));
+    var revenue = Math.max(0, SIH.read(document.getElementById('revenue'), 0));
+    var marginPct = SIH.clamp(SIH.read(document.getElementById('margin'), 0), 0, 100);
+    var conversions = Math.max(0, SIH.read(document.getElementById('conversions'), 0));
+    var m = marginPct / 100;
+
+    var grossProfit = revenue * m;
+    var netProfit = grossProfit - spend;
+    var roas = spend > 0 ? revenue / spend : Infinity;
+    var roi = spend > 0 ? (netProfit / spend) * 100 : 0;
+    var beRoas = m > 0 ? 1 / m : Infinity;
+    var cpa = conversions > 0 ? spend / conversions : Infinity;
+    var aov = conversions > 0 ? revenue / conversions : 0;
+    var beCpa = aov * m;
+    var ppc = conversions > 0 ? netProfit / conversions : 0;
+    var cogs = revenue - grossProfit;
+
+    SIH.setText('outRoas', roasText(roas));
+    if (spend <= 0) {
+      SIH.setText('outNote', 'Enter ad spend to calculate ROAS and ROI.');
+    } else {
+      SIH.setText('outNote', 'ROI of ' + SIH.pct(roi, 1) + ' — ' + SIH.money(grossProfit, 0) +
+        ' of gross profit on ' + SIH.money(revenue, 0) + ' of revenue leaves ' + SIH.money(netProfit, 0) +
+        ' of net profit after ' + SIH.money(spend, 0) + ' of ad spend.');
+    }
+    SIH.setText('outNetProfit', SIH.money(netProfit, 0));
+    SIH.setText('outNetProfitSub', netProfit >= 0 ? 'Gross profit minus ad spend' : 'Campaign is losing money after COGS');
+    SIH.setText('outRoi', spend > 0 ? SIH.pct(roi, 1) : '—');
+    SIH.setText('outGrossProfit', SIH.money(grossProfit, 0));
+    SIH.setText('outBeRoas', roasText(beRoas));
+    SIH.setText('outBeRoasSub', marginPct > 0 ? '1 ÷ ' + SIH.pct(marginPct, 0) + ' gross margin' : 'Enter a gross margin above 0%');
+    SIH.setText('outCpa', conversions > 0 ? SIH.money(cpa, 2) : '—');
+    SIH.setText('outCpaSub', conversions > 0 ? SIH.money(spend, 0) + ' ÷ ' + SIH.num(conversions, 0) + ' conversions' : 'Add conversions to see CPA');
+    SIH.setText('outBeCpa', conversions > 0 ? SIH.money(beCpa, 2) : '—');
+    SIH.setText('outBeCpaSub', conversions > 0
+      ? 'Average order ' + SIH.money(aov, 2) + ' × ' + SIH.pct(marginPct, 0) + ' margin'
+      : 'Add conversions to see break-even CPA');
+    SIH.setText('outProfitPerConv', conversions > 0 ? SIH.money(ppc, 2) : '—');
+    SIH.setText('outTotalCost', SIH.money(spend + cogs, 0));
+    SIH.setText('outTotalCostSub', 'Ad spend ' + SIH.money(spend, 0) + ' + COGS ' + SIH.money(cogs, 0));
+
+    /* verdict */
+    var verdict, verdictSub;
+    if (spend <= 0) {
+      verdict = 'Enter ad spend to see a verdict';
+      verdictSub = 'ROAS and ROI need a spend figure above zero.';
+    } else if (marginPct <= 0) {
+      verdict = 'Gross margin is zero — no ROAS can break even';
+      verdictSub = 'With a 0% margin, every dollar of revenue costs a dollar to deliver.';
+    } else if (roas >= beRoas) {
+      var mult = roas / beRoas;
+      verdict = 'Profitable — ROAS is ' + mult.toFixed(2) + '× above break-even';
+      verdictSub = 'Every $1 of ad spend returns ' + SIH.money(roas, 2) + ' of revenue and ' +
+        SIH.money(roi / 100, 2) + ' of net profit.';
+    } else {
+      verdict = 'Below break-even — this campaign loses money on each sale';
+      verdictSub = 'ROAS is ' + roasText(roas) + ' but break-even needs ' + roasText(beRoas) +
+        '. Net loss: ' + SIH.money(Math.abs(netProfit), 0) + '.';
+    }
+    SIH.setText('outStatus', verdict);
+    SIH.setText('outStatusSub', verdictSub);
+
+    var card = document.getElementById('cardNetProfit');
+    card.classList.toggle('out-card--accent', netProfit >= 0);
+    card.classList.toggle('out-card--warn', netProfit < 0);
+
+    /* margin sensitivity */
+    var mrows = '';
+    MARGINS.forEach(function (mg) {
+      var mm = mg / 100;
+      var gp = revenue * mm;
+      var np = gp - spend;
+      var isCur = Math.abs(mg - marginPct) < 0.05;
+      mrows += '<tr' + (isCur ? ' class="is-current"' : '') + '>' +
+        '<td>' + mg + '%' + (isCur ? ' ← you' : '') + '</td>' +
+        '<td>' + roasText(1 / mm) + '</td>' +
+        '<td>' + (conversions > 0 ? SIH.money(aov * mm, 2) : '—') + '</td>' +
+        '<td>' + SIH.money(np, 0) + '</td></tr>';
+    });
+    document.getElementById('marginRows').innerHTML = mrows;
+
+    /* ROAS scenarios */
+    var rrows = '';
+    ROAS_STEPS.forEach(function (r) {
+      var rev = spend * r;
+      var gp = rev * m;
+      var np = gp - spend;
+      var roi2 = spend > 0 ? (np / spend) * 100 : 0;
+      var isCur = isFinite(roas) && Math.abs(r - roas) < 0.05;
+      rrows += '<tr' + (isCur ? ' class="is-current"' : '') + '>' +
+        '<td>' + r.toFixed(1) + '×' + (isCur ? ' ← you' : '') + '</td>' +
+        '<td>' + SIH.money(rev, 0) + '</td>' +
+        '<td>' + SIH.money(gp, 0) + '</td>' +
+        '<td>' + SIH.money(np, 0) + '</td>' +
+        '<td>' + SIH.pct(roi2, 0) + '</td></tr>';
+    });
+    document.getElementById('roasRows').innerHTML = rrows;
+  }
+
+  form.addEventListener('reset', function () { setTimeout(recalc, 0); });
+  SIH.bind(form, recalc, document.getElementById('formError'));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency Fund Calculator — How Much to Save | SmartInfoHub</title>
+<meta name="description" content="Calculate how big your emergency fund should be from essential monthly expenses and income stability (employee, variable or freelancer) — plus coverage, gap, timeline and progress.">
+<link rel="canonical" href="https://smartinfohub.com/emergency-fund-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartInfoHub">
+<meta property="og:title" content="Emergency Fund Calculator">
+<meta property="og:description" content="Size your emergency fund by essential expenses and income stability, then see current coverage, the gap, and how long it will take to reach the goal.">
+<meta property="og:url" content="https://smartinfohub.com/emergency-fund-calculator.html">
+<meta property="og:image" content="https://smartinfohub.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Emergency Fund Calculator",
+  "url": "https://smartinfohub.com/emergency-fund-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "description": "Calculates the size of an emergency fund from essential monthly expenses and income stability profile, plus current coverage, amount still needed, monthly contribution, time to goal and progress.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SmartInfoHub",
+    "url": "https://smartinfohub.com/"
+  },
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://smartinfohub.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Emergency Fund Calculator",
+      "item": "https://smartinfohub.com/emergency-fund-calculator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many months of expenses should an emergency fund cover?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The common guidance is three to six months of essential expenses for a stable salaried job, six to nine months for variable or commission income, and six to twelve months for freelancers and self-employed people. A two-income household with stable jobs can plan at the lower end; a single earner, a business owner with staff or someone in a volatile industry should plan at the higher end. Treat the ranges as conventions and choose the figure that lets you sleep at night."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which expenses count as essential in the calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Anything you must pay to keep a roof over your head and the household running: rent or mortgage, property tax, utilities, groceries, insurance premiums, minimum debt payments, transport to work, childcare, phone and internet, and essential medical costs. Leave out dining out, travel, subscriptions, hobbies and savings contributions — those are the first things you would pause in an emergency, so they should not inflate the target."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where should I keep an emergency fund?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In a safe, liquid account you can reach within one to three days: a high-yield savings account, a money market account, or a short-term Treasury bill or CD ladder. The priorities are that the balance does not fall when you need it and that transfers are quick. Stocks, long-term bonds and retirement accounts can lose value exactly when an emergency happens, so they are not a substitute for the cash fund."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I build an emergency fund or pay off debt first?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most plans do both: build a small starter buffer of about $1,000 first so a flat tyre does not become a credit card balance, then clear high-interest debt while keeping the buffer, and then fill the full fund. A 20%+ credit card rate costs more than a savings account earns, but having no cash buffer is what turns small emergencies into new debt. This is general guidance, not personalised financial advice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long will it take to build the fund?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the amount still needed by your monthly contribution. On the default example — a $19,200 target, $6,000 saved and $500 a month — the gap is $13,200 and the time is 26.4 months, about two years and two months. Doubling the contribution halves the time; lowering the target from six months to three months cuts the gap to $3,600 and the time to 7.2 months. The calculator also shows the monthly amount needed to finish in 12 months."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator include interest earned on savings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It treats your monthly contribution as the only growth, which is a deliberately conservative simplification for a fund that is usually held in cash. At typical savings rates the interest is small relative to the contributions over a one- to three-year build, and a safety buffer is not meant to be an investment. Leaving interest out makes the timeline slightly pessimistic — the right direction for a planning tool."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="SmartInfoHub home">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19v-5M9 19V9M14 19v-8M19 19V5"/></svg></span>
+      <span>Smart<em>Info</em>Hub</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools" aria-current="page">All tools</a>
+      <a href="guides/index.html">Guides</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero hero--compact">
+    <div class="container">
+      <p class="crumbs"><a href="index.html">Home</a><span>/</span>Emergency fund calculator</p>
+      <h1>Emergency Fund Calculator</h1>
+      <p class="lede">Work out how large your emergency fund should be from your essential monthly expenses and how stable your income is — then see how many months of cover you have, how much is still missing, and how long it will take to close the gap.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section--tight">
+      <div class="calc">
+        <form class="panel panel--inputs" id="efForm" novalidate>
+          <div class="panel__head">
+            <h2>Your household numbers</h2>
+            <p>Change any field and the target, gap and timeline update immediately.</p>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="expenses">Essential monthly expenses</label>
+              <div class="input-wrap"><span class="prefix">$</span><input id="expenses" type="number" inputmode="decimal" min="0" step="100" value="3200" class="has-prefix"></div>
+              <span class="field__hint">Housing, food, utilities, insurance, transport, minimum debt payments</span>
+            </div>
+            <div class="field">
+              <label for="profile">Income stability</label>
+              <select id="profile">
+                <option value="employee" selected>Stable salaried job</option>
+                <option value="variable">Variable or commission income</option>
+                <option value="freelancer">Freelancer / self-employed</option>
+              </select>
+              <span class="field__hint">Changing this suggests a new target — you can still override it</span>
+            </div>
+            <div class="field-grid field-grid--2">
+              <div class="field">
+                <label for="months">Target months of cover</label>
+                <div class="input-wrap"><input id="months" type="number" inputmode="decimal" min="1" max="24" step="1" value="6" class="has-suffix"><span class="suffix">mo</span></div>
+              </div>
+              <div class="field">
+                <label for="current">Current emergency savings</label>
+                <div class="input-wrap"><span class="prefix">$</span><input id="current" type="number" inputmode="decimal" min="0" step="500" value="6000" class="has-prefix"></div>
+                <span class="field__hint">Cash set aside for emergencies only</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="contribution">Monthly contribution</label>
+              <div class="input-wrap"><span class="prefix">$</span><input id="contribution" type="number" inputmode="decimal" min="0" step="50" value="500" class="has-prefix"></div>
+              <span class="field__hint">What you can add to the fund each month</span>
+            </div>
+          </div>
+          <p class="form-error" id="formError" role="alert">Please enter numbers only. Use digits without letters or symbols.</p>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="submit">Calculate my fund</button>
+            <button class="btn btn--ghost" type="reset" id="resetBtn">Reset to example</button>
+          </div>
+        </form>
+
+        <div aria-live="polite">
+          <div class="output-hero">
+            <p class="output-hero__label">Recommended emergency fund</p>
+            <p class="output-hero__value" id="outTarget">$19,200</p>
+            <p class="output-hero__note" id="outNote">6 months of $3,200 essential expenses — sized for a stable salaried job. You have $6,000 (1.9 months of cover), leaving $13,200 to save.</p>
+          </div>
+          <div class="output-grid">
+            <div class="out-card">
+              <p class="out-card__label">Current coverage</p>
+              <p class="out-card__value" id="outCoverage">1.9 months</p>
+              <p class="out-card__sub" id="outCoverageSub">$6,000 ÷ $3,200 a month</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Still needed</p>
+              <p class="out-card__value" id="outGap">$13,200</p>
+              <p class="out-card__sub" id="outGapSub">Target minus current savings</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Monthly contribution</p>
+              <p class="out-card__value" id="outContribution">$500</p>
+              <p class="out-card__sub">As entered above</p>
+            </div>
+            <div class="out-card out-card--accent">
+              <p class="out-card__label">Time to goal</p>
+              <p class="out-card__value" id="outTime">26.4 months</p>
+              <p class="out-card__sub" id="outTimeSub">Around Mar 2029</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Needed to finish in 12 months</p>
+              <p class="out-card__value" id="outNeed12">$1,100</p>
+              <p class="out-card__sub">Extra per month</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Suggested range for your profile</p>
+              <p class="out-card__value" id="outRange">$9,600 – $19,200</p>
+              <p class="out-card__sub" id="outRangeSub">3–6 months · stable salaried job</p>
+            </div>
+            <div class="out-card out-card--wide">
+              <p class="out-card__label">Progress toward your target</p>
+              <p class="out-card__value" id="outProgress">31% funded</p>
+              <div class="bar" aria-hidden="true">
+                <span class="bar__seg bar__seg--growth" id="barFunded" style="width:31.3%"></span>
+              </div>
+              <p class="out-card__sub" id="outProgressSub">$6,000 of $19,200 saved</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <h2>What each coverage level would take</h2>
+      <p class="prose" style="margin-bottom:0">Same essential expenses and current savings. Compare the target, the remaining gap and how long it takes at your current contribution.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Months of cover</th><th scope="col">Target fund</th><th scope="col">Gap</th><th scope="col">Months at current contribution</th><th scope="col">Monthly needed for 12 months</th><th scope="col">Monthly needed for 24 months</th></tr>
+          </thead>
+          <tbody id="coverageRows">
+            <tr class="is-current"><td>6 months ← you</td><td>$19,200</td><td>$13,200</td><td>26.4</td><td>$1,100</td><td>$550</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>How much cover fits your income</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Income situation</th><th scope="col">Conventional target</th><th scope="col">Why</th></tr>
+          </thead>
+          <tbody>
+            <tr class="is-current"><td>Stable salaried job</td><td>3–6 months</td><td>Predictable pay and short job-search time</td></tr>
+            <tr><td>Variable or commission income</td><td>6–9 months</td><td>Income swings by month; average pay overstates a bad month</td></tr>
+            <tr><td>Freelancer / self-employed</td><td>6–12 months</td><td>No unemployment insurance; income arrives in lumps</td></tr>
+            <tr><td>Single earner or business owner with staff</td><td>9–12 months</td><td>One income supports the household, and obligations continue</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="field__hint">Ranges are widely used planning conventions, not rules. Aim higher if your industry is cyclical or your income is concentrated in one client.</p>
+    </section>
+
+    <section class="section">
+      <article class="prose">
+        <h2>What this calculator does</h2>
+        <p>An emergency fund is not a vague savings goal. It is a specific number — the amount of cash you need to pay for the essentials of life if income stops, without borrowing, selling investments at a bad time or taking the first job that comes along. Getting the number right turns “I should save more” into a target with a monthly amount and a finish date.</p>
+        <p>This calculator sizes the fund from two things: your essential monthly expenses and how stable your income is. It multiplies the expenses by a target number of months — three to six for a stable salaried job, six to twelve for freelancers and self-employed people — then compares that target with what you have saved. It reports your current coverage in months, the amount still missing, the monthly contribution needed to finish within 12 months, and how long your current contribution will take. The coverage table shows what three, six, nine and twelve months of expenses would each cost, so you can build in stages.</p>
+
+        <h2>How to use it</h2>
+        <ol>
+          <li><strong>Add up only essential monthly expenses.</strong> Housing, utilities, groceries, insurance premiums, minimum debt payments, transport to work, childcare, phone and internet, essential medical costs. Leave out the discretionary spending you would cut first — it should not raise the target.</li>
+          <li><strong>Choose the income stability that fits.</strong> A stable salaried job suggests six months; variable or commission income suggests nine; freelancing or self-employment suggests twelve. You can override the target months to any figure you like.</li>
+          <li><strong>Enter savings you can reach quickly.</strong> Only cash held for emergencies — the savings account, money market fund or short-term Treasury holding you would actually use. Retirement accounts, home equity and brokerage accounts are not emergency cash.</li>
+          <li><strong>Set a realistic monthly contribution.</strong> Use the amount that will still be there in a bad month. The calculator shows what it would take to finish in 12 months if you want a stretch target.</li>
+          <li><strong>Check the coverage table.</strong> If the full target is years away, pick a starter milestone — one month of cover, then three — and celebrate reaching each one. A partial fund is never useless.</li>
+        </ol>
+
+        <h2>The formulas</h2>
+        <div class="formula"><span class="cm">// target and current position</span>
+target_fund       = essential_monthly_expenses × target_months
+coverage_months   = current_savings ÷ essential_monthly_expenses
+amount_needed     = max(0, target_fund − current_savings)
+progress          = min(100%, current_savings ÷ target_fund × 100)
+
+<span class="cm">// timeline and milestones</span>
+months_to_goal    = amount_needed ÷ monthly_contribution   <span class="cm">// 0 if already funded</span>
+contribution_for(12 months) = amount_needed ÷ 12
+contribution_for(24 months) = amount_needed ÷ 24</div>
+        <p>The model deliberately ignores interest on the savings: the fund is held in cash, the horizon is short, and leaving growth out makes the timeline slightly conservative. It also ignores tax on the account — savings account interest is taxable, but on a few thousand dollars in a high-yield account the effect on the timeline is negligible.</p>
+
+        <h2>Worked example: $3,200 a month of essentials</h2>
+        <p>Take the default inputs: $3,200 of essential monthly expenses, a stable salaried job, a six-month target, $6,000 already saved and $500 a month going into the fund.</p>
+        <ul>
+          <li><strong>Target fund:</strong> $3,200 × 6 = <strong>$19,200</strong>.</li>
+          <li><strong>Current coverage:</strong> $6,000 ÷ $3,200 = <strong>1.9 months</strong>.</li>
+          <li><strong>Amount still needed:</strong> $19,200 − $6,000 = <strong>$13,200</strong>.</li>
+          <li><strong>Progress:</strong> $6,000 ÷ $19,200 = <strong>31%</strong> funded.</li>
+          <li><strong>Time to goal at $500 a month:</strong> $13,200 ÷ $500 = <strong>26.4 months</strong> — around March 2029.</li>
+          <li><strong>To finish in 12 months:</strong> $13,200 ÷ 12 = <strong>$1,100 a month</strong>; in 24 months, $550 a month.</li>
+        </ul>
+        <p>Now switch the profile to freelancer or self-employed. The suggested target doubles to twelve months, or $38,400. The gap becomes $32,400 and the same $500 a month takes 64.8 months — more than five years. That is the calculation freelancers need to see: the fund is bigger and the road is longer, so the contribution or the expense base has to change. Cutting essential expenses by $400 a month lowers the twelve-month target to $33,600 and shortens the timeline by almost a year.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Coverage</th><th scope="col">Target on $3,200 a month</th><th scope="col">Gap from $6,000</th><th scope="col">Months at $500 a month</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>3 months</td><td>$9,600</td><td>$3,600</td><td>7.2</td></tr>
+              <tr class="is-current"><td>6 months</td><td>$19,200</td><td>$13,200</td><td>26.4</td></tr>
+              <tr><td>9 months</td><td>$28,800</td><td>$22,800</td><td>45.6</td></tr>
+              <tr><td>12 months</td><td>$38,400</td><td>$32,400</td><td>64.8</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>What counts as an essential expense</h2>
+        <p>An essential expense is one you would keep paying if your income dropped to zero tomorrow. In most households that means:</p>
+        <ul>
+          <li><strong>Housing:</strong> rent or mortgage principal and interest, property tax, home insurance, HOA dues.</li>
+          <li><strong>Utilities and communications:</strong> electricity, gas, water, internet, mobile phone.</li>
+          <li><strong>Food:</strong> groceries and basic household supplies — not restaurants and takeaway.</li>
+          <li><strong>Insurance and health:</strong> health, auto, life and disability premiums; prescriptions and essential medical care.</li>
+          <li><strong>Debt:</strong> minimum payments on loans and credit cards — not extra repayments.</li>
+          <li><strong>Work and family:</strong> transport to work, childcare, essential professional dues.</li>
+        </ul>
+        <p>What does not belong: streaming subscriptions, gym memberships, dining out, travel, gifts, and savings or investing contributions — those are the first things you would pause. Counting them makes the target bigger than the emergency it is meant to cover.</p>
+
+        <h2>Where to keep the fund</h2>
+        <p>The right account is boring and reachable. A high-yield savings account or money market account at a bank or credit union is the usual choice: balances are stable, transfers take a day or two, and some accounts offer a debit card or automatic bill pay for true emergencies. Short-term Treasury bills or a CD ladder can earn a little more if you are comfortable waiting days or weeks for a maturity. What matters is that the money does not lose value when you need it and that you can get it within one to three days.</p>
+        <p>Keep the fund separate from your checking account and label it, so it does not quietly become the holiday fund. Stocks, long-term bonds, crypto and retirement accounts are not emergency funds: they can fall 20% or more in the same recession that costs you your job, and withdrawing from a retirement account usually means taxes and penalties. When you cannot avoid using a credit card in a crisis, the emergency fund is what lets you pay the balance off before interest piles up.</p>
+
+        <h2>Building the fund in stages</h2>
+        <ol>
+          <li><strong>Stage 1 — starter buffer ($1,000 to $2,000).</strong> Enough to cover a car repair, a medical bill or a last-minute flight. Stop using credit cards for small surprises.</li>
+          <li><strong>Stage 2 — one month of essentials.</strong> The first real threshold: a missed paycheck no longer forces borrowing.</li>
+          <li><strong>Stage 3 — three months.</strong> The lower bound of the conventional target for a stable job.</li>
+          <li><strong>Stage 4 — full target.</strong> Six months for stable income, nine to twelve for variable or freelance income.</li>
+        </ol>
+        <p>Each stage is a real milestone and a legitimate place to pause if another goal — clearing a high-interest card, capturing an employer retirement match — is more urgent. The coverage table above gives you the target, gap and time for every stage.</p>
+
+        <h2>What to do after you use it</h2>
+        <p>An emergency fund has done its job when it is spent. The important part is the refill plan: redirect the amount you were saving for other goals back into the fund until coverage returns to target, and pause discretionary goals meanwhile. If the emergency was a one-off, the same contribution rebuilds it. If it revealed that your expenses are higher than you thought — a sudden repair, a premium increase — update the essential-expense figure and resize the target. Review the fund once a year, and after any job change, income change, new baby or move.</p>
+
+        <h2>Common mistakes</h2>
+        <h3>Counting investments or credit limits as the fund</h3>
+        <p>Available credit is not an emergency fund — it is a loan at 20%+ interest. A brokerage account can drop 20% right before you sell. Insurance deductibles and unemployment benefits help, but they do not replace cash on hand.</p>
+        <h3>Including discretionary spending</h3>
+        <p>A target built on last month’s full spending is bigger than the emergency requires. Use the essential expenses you would actually keep paying after cutting everything optional.</p>
+        <h3>Setting a target that means stopping at zero</h3>
+        <p>A $40,000 goal with no stages feels impossible and gets abandoned. Take it one month of cover at a time; a $6,400 fund already covers two months of essentials.</p>
+        <h3>Investing the fund for yield</h3>
+        <p>Chasing an extra half a percent in a bond fund or dividend stock puts the principal at risk at exactly the moment you need it. Safety and access come first; yield is a bonus.</p>
+
+        <h2>Checklist: a fund that actually works</h2>
+        <ul class="checklist">
+          <li>Essential monthly expenses calculated, with discretionary spending excluded.</li>
+          <li>Target months chosen for your income stability, and written down.</li>
+          <li>Fund held in a separate, liquid account reachable within one to three days.</li>
+          <li>Monthly contribution automated on payday.</li>
+          <li>A starter milestone picked so progress is visible within a few months.</li>
+          <li>A refill plan in place for when the fund is used.</li>
+          <li>Target reviewed yearly and after any job or income change.</li>
+        </ul>
+      </article>
+
+      <h2 style="margin-top:2.2em">Frequently asked questions</h2>
+      <details class="faq">
+        <summary>How many months of expenses should an emergency fund cover?</summary>
+        <p>The common guidance is three to six months of essential expenses for a stable salaried job, six to nine months for variable or commission income, and six to twelve months for freelancers and self-employed people. A two-income household with stable jobs can plan at the lower end; a single earner, a business owner with staff or someone in a volatile industry should plan at the higher end. Treat the ranges as conventions and choose the figure that lets you sleep at night.</p>
+      </details>
+      <details class="faq">
+        <summary>Which expenses count as essential in the calculator?</summary>
+        <p>Anything you must pay to keep a roof over your head and the household running: rent or mortgage, property tax, utilities, groceries, insurance premiums, minimum debt payments, transport to work, childcare, phone and internet, and essential medical costs. Leave out dining out, travel, subscriptions, hobbies and savings contributions — those are the first things you would pause in an emergency, so they should not inflate the target.</p>
+      </details>
+      <details class="faq">
+        <summary>Where should I keep an emergency fund?</summary>
+        <p>In a safe, liquid account you can reach within one to three days: a high-yield savings account, a money market account, or a short-term Treasury bill or CD ladder. The priorities are that the balance does not fall when you need it and that transfers are quick. Stocks, long-term bonds and retirement accounts can lose value exactly when an emergency happens, so they are not a substitute for the cash fund.</p>
+      </details>
+      <details class="faq">
+        <summary>Should I build an emergency fund or pay off debt first?</summary>
+        <p>Most plans do both: build a small starter buffer of about $1,000 first so a flat tyre does not become a credit card balance, then clear high-interest debt while keeping the buffer, and then fill the full fund. A 20%+ credit card rate costs more than a savings account earns, but having no cash buffer is what turns small emergencies into new debt. This is general guidance, not personalised financial advice.</p>
+      </details>
+      <details class="faq">
+        <summary>How long will it take to build the fund?</summary>
+        <p>Divide the amount still needed by your monthly contribution. On the default example — a $19,200 target, $6,000 saved and $500 a month — the gap is $13,200 and the time is 26.4 months, about two years and two months. Doubling the contribution halves the time; lowering the target from six months to three months cuts the gap to $3,600 and the time to 7.2 months. The calculator also shows the monthly amount needed to finish in 12 months.</p>
+      </details>
+      <details class="faq">
+        <summary>Does the calculator include interest earned on savings?</summary>
+        <p>No. It treats your monthly contribution as the only growth, which is a deliberately conservative simplification for a fund that is usually held in cash. At typical savings rates the interest is small relative to the contributions over a one- to three-year build, and a safety buffer is not meant to be an investment. Leaving interest out makes the timeline slightly pessimistic — the right direction for a planning tool.</p>
+      </details>
+
+      <div class="disclaimer-note">
+        <p><strong>Planning tool, not financial advice.</strong> Suggested ranges are general conventions based on income stability and do not account for your full financial situation, job security, insurance or dependants. Interest and taxes are ignored. Nothing you type leaves your browser.</p>
+      </div>
+
+      <h2 style="margin-top:2.2em">Related calculators</h2>
+      <div class="related">
+        <a href="compound-interest-calculator.html">Compound interest &amp; inflation <span>→</span></a>
+        <a href="loan-amortization-calculator.html">Loan amortization calculator <span>→</span></a>
+        <a href="freelance-rate-calculator.html">Freelance hourly rate &amp; profit <span>→</span></a>
+      </div>
+
+      <h2 style="margin-top:1.8em">Guides that go deeper</h2>
+      <div class="related">
+        <a href="guides/freelancer-emergency-fund-plan.html">Freelancer emergency fund plan <span>→</span></a>
+        <a href="guides/compound-interest-vs-inflation.html">Compound interest vs inflation <span>→</span></a>
+        <a href="guides/loan-extra-payment-strategies.html">Loan extra payment strategies <span>→</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19v-5M9 19V9M14 19v-8M19 19V5"/></svg></span>
+          <span>Smart<em>Info</em>Hub</span>
+        </a>
+        <p>Free browser-based calculators for freelancers, founders and small-business owners — with the formula and a worked example under every tool.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="freelance-rate-calculator.html">Freelance hourly rate</a>
+        <a href="self-employment-tax-calculator.html">Self-employment tax</a>
+        <a href="salary-to-hourly-calculator.html">Salary to hourly</a>
+        <a href="markup-margin-calculator.html">Markup &amp; margin</a>
+        <a href="roi-roas-calculator.html">ROI, ROAS &amp; CPA</a>
+        <a href="compound-interest-calculator.html">Compound interest</a>
+        <a href="loan-amortization-calculator.html">Loan amortization</a>
+        <a href="saas-mrr-ltv-calculator.html">SaaS MRR &amp; LTV</a>
+        <a href="burn-rate-runway-calculator.html">Burn rate &amp; runway</a>
+        <a href="emergency-fund-calculator.html">Emergency fund</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="guides/index.html">Guides hub</a>
+        <a href="glossary.html">Finance glossary</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="editorial-policy.html">Editorial Policy</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span data-year>2026</span> SmartInfoHub. All rights reserved.</p>
+      <p>Estimates for planning only — not financial, tax or legal advice.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+
+<script src="assets/calc.js"></script>
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('efForm');
+  var profileEl = document.getElementById('profile');
+  var monthsEl = document.getElementById('months');
+  var COVERAGE = [3, 6, 9, 12];
+  var PROFILES = {
+    employee:   { label: 'stable salaried job',        min: 3, max: 6,  suggest: 6 },
+    variable:   { label: 'variable or commission income', min: 6, max: 9,  suggest: 9 },
+    freelancer: { label: 'freelancer / self-employed', min: 6, max: 12, suggest: 12 }
+  };
+
+  profileEl.addEventListener('change', function () {
+    var p = PROFILES[profileEl.value] || PROFILES.employee;
+    monthsEl.value = p.suggest;
+    recalc();
+  });
+
+  function monthLabel(offset) {
+    var now = new Date();
+    var d = new Date(Date.UTC(now.getFullYear(), now.getMonth() + Math.floor(offset), 15));
+    return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+  }
+
+  function recalc() {
+    var expenses = Math.max(0, SIH.read(document.getElementById('expenses'), 0));
+    var months = SIH.clamp(SIH.read(monthsEl, 6), 1, 24);
+    var current = Math.max(0, SIH.read(document.getElementById('current'), 0));
+    var contribution = Math.max(0, SIH.read(document.getElementById('contribution'), 0));
+    var profileKey = profileEl.value;
+    var p = PROFILES[profileKey] || PROFILES.employee;
+
+    var target = expenses * months;
+    var coverage = expenses > 0 ? current / expenses : 0;
+    var gap = Math.max(0, target - current);
+    var progress = target > 0 ? Math.min(100, Math.max(0, (current / target) * 100)) : 0;
+    var monthsToGoal = gap <= 0 ? 0 : (contribution > 0 ? gap / contribution : Infinity);
+
+    SIH.setText('outTarget', SIH.money(target, 0));
+    if (expenses <= 0) {
+      SIH.setText('outNote', 'Enter your essential monthly expenses to size an emergency fund.');
+    } else if (gap <= 0) {
+      SIH.setText('outNote', 'Your ' + SIH.num(months, 0) + '-month target is fully funded. Current savings cover ' +
+        SIH.num(coverage, 1) + ' months of essential expenses.');
+    } else {
+      SIH.setText('outNote', SIH.num(months, 0) + ' months of ' + SIH.money(expenses, 0) +
+        ' essential expenses — sized for a ' + p.label + '. You have ' + SIH.money(current, 0) +
+        ' (' + SIH.num(coverage, 1) + ' months of cover), leaving ' + SIH.money(gap, 0) + ' to save.');
+    }
+
+    SIH.setText('outCoverage', expenses > 0 ? SIH.num(coverage, 1) + ' months' : '—');
+    SIH.setText('outCoverageSub', expenses > 0
+      ? SIH.money(current, 0) + ' ÷ ' + SIH.money(expenses, 0) + ' a month'
+      : 'Enter expenses to see coverage');
+    SIH.setText('outGap', SIH.money(gap, 0));
+    SIH.setText('outGapSub', gap > 0 ? 'Target minus current savings' : 'Goal reached');
+    SIH.setText('outContribution', SIH.money(contribution, 0));
+
+    if (gap <= 0) {
+      SIH.setText('outTime', '0 months');
+      SIH.setText('outTimeSub', 'Goal reached');
+    } else if (!isFinite(monthsToGoal)) {
+      SIH.setText('outTime', '—');
+      SIH.setText('outTimeSub', 'Add a monthly contribution to see a timeline');
+    } else {
+      SIH.setText('outTime', SIH.num(monthsToGoal, 1) + ' months');
+      SIH.setText('outTimeSub', 'Around ' + monthLabel(Math.ceil(monthsToGoal)));
+    }
+    SIH.setText('outNeed12', gap > 0 ? SIH.money(gap / 12, 0) : '$0');
+    SIH.setText('outRange', expenses > 0
+      ? SIH.money(expenses * p.min, 0) + ' – ' + SIH.money(expenses * p.max, 0)
+      : '—');
+    SIH.setText('outRangeSub', p.min + '–' + p.max + ' months · ' + p.label);
+    SIH.setText('outProgress', Math.round(progress) + '% funded');
+    document.getElementById('barFunded').style.width = progress.toFixed(1) + '%';
+    SIH.setText('outProgressSub', SIH.money(current, 0) + ' of ' + SIH.money(target, 0) + ' saved');
+
+    var rows = '';
+    COVERAGE.forEach(function (mo) {
+      var t = expenses * mo;
+      var g = Math.max(0, t - current);
+      var time = g <= 0 ? 0 : (contribution > 0 ? g / contribution : Infinity);
+      var isCur = Math.abs(mo - months) < 0.05;
+      rows += '<tr' + (isCur ? ' class="is-current"' : '') + '>' +
+        '<td>' + mo + ' months' + (isCur ? ' ← you' : '') + '</td>' +
+        '<td>' + SIH.money(t, 0) + '</td>' +
+        '<td>' + SIH.money(g, 0) + '</td>' +
+        '<td>' + (g <= 0 ? '0' : (isFinite(time) ? SIH.num(time, 1) : '—')) + '</td>' +
+        '<td>' + SIH.money(g / 12, 0) + '</td>' +
+        '<td>' + SIH.money(g / 24, 0) + '</td></tr>';
+    });
+    document.getElementById('coverageRows').innerHTML = rows;
+
+    /* highlight the matching profile row in the static guidance table */
+  }
+
+  form.addEventListener('reset', function () {
+    setTimeout(function () {
+      profileEl.value = 'employee';
+      monthsEl.value = 6;
+      recalc();
+    }, 0);
+  });
+  SIH.bind(form, recalc, document.getElementById('formError'));
+})();
+</script>
+</body>
+</html>

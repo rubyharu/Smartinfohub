@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan Amortization &amp; Extra Payment Calculator | SmartInfoHub</title>
+<meta name="description" content="Calculate a fixed-rate loan's monthly payment, total interest, payoff date and annual amortization schedule — and see how much an extra monthly payment saves in interest and time.">
+<link rel="canonical" href="https://smartinfohub.com/loan-amortization-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartInfoHub">
+<meta property="og:title" content="Loan Payment &amp; Amortization Calculator">
+<meta property="og:description" content="Monthly payment, annual amortization schedule, total interest and payoff date, plus the interest and time saved by an extra monthly payment.">
+<meta property="og:url" content="https://smartinfohub.com/loan-amortization-calculator.html">
+<meta property="og:image" content="https://smartinfohub.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Loan Payment & Amortization Calculator",
+  "url": "https://smartinfohub.com/loan-amortization-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "description": "Calculates the monthly payment, total interest, payoff date and annual amortization schedule for a fixed-rate loan, and shows the interest and time saved by an extra monthly payment.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SmartInfoHub",
+    "url": "https://smartinfohub.com/"
+  },
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://smartinfohub.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Loan Amortization Calculator",
+      "item": "https://smartinfohub.com/loan-amortization-calculator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is a fixed-rate loan payment calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The monthly payment comes from the standard amortization formula: payment = principal × r ÷ (1 − (1 + r)^(−n)), where r is the annual interest rate divided by 12 and n is the number of monthly payments. For a $320,000 loan at 6.5% over 30 years, r is 0.0054167 and n is 360, giving a payment of $2,022.62. When the interest rate is zero, the payment is simply principal divided by the number of months."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does an extra $200 a month save?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On a $320,000 loan at 6.5% for 30 years, adding $200 a month pays the loan off in 281 months instead of 360 — 79 months, or about 6 years 7 months, earlier — and cuts total interest from $408,142 to $302,714, a saving of $105,429. The exact saving depends on the rate and the remaining term: the higher the rate and the earlier the extra payments start, the larger the effect."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do extra payments save so much when the amount is small?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because every extra dollar goes straight to principal, and interest is charged on whatever balance remains. A lower balance means less interest next month, which means more of the regular payment goes to principal, which lowers the balance further. That compounding works in the opposite direction from savings interest, and it is why an extra payment in year 1 is worth far more than the same payment in year 20."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator include property taxes, insurance or PMI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The monthly payment shown is principal and interest only. Property tax, homeowners insurance, mortgage insurance (PMI) and HOA dues are usually collected in an escrow account and depend on where you live and your loan-to-value ratio. Add those amounts separately to compare the result with the payment on your statement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I make one large extra payment or pay a little extra every month?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both reduce the balance and save interest, but a recurring extra payment compounds its effect every month and usually produces a bigger saving over a long loan. A single lump sum has one advantage: it lowers the balance immediately, so it starts saving interest at once. Use the calculator with the same total amount both ways if you want to compare the two for your loan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I pay off a loan early or invest the money instead?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That depends on your after-tax return versus your interest rate, and on your risk tolerance — it is a personal decision, not a calculation this page can make for you. A common approach is to keep an emergency fund and capture any employer retirement match first, then compare repaying a loan at 6.5% with the after-tax return you reasonably expect from investing. Repaying is a guaranteed return of your interest rate; investing is not."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="SmartInfoHub home">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19v-5M9 19V9M14 19v-8M19 19V5"/></svg></span>
+      <span>Smart<em>Info</em>Hub</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools" aria-current="page">All tools</a>
+      <a href="guides/index.html">Guides</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero hero--compact">
+    <div class="container">
+      <p class="crumbs"><a href="index.html">Home</a><span>/</span>Loan amortization calculator</p>
+      <h1>Loan Payment &amp; Amortization Calculator</h1>
+      <p class="lede">Find the monthly payment on any fixed-rate loan, see the full annual schedule, and measure exactly what an extra payment each month does to total interest and your payoff date.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section--tight">
+      <div class="calc">
+        <form class="panel panel--inputs" id="loanForm" novalidate>
+          <div class="panel__head">
+            <h2>Your loan</h2>
+            <p>Change any field and the payment, saving and schedule update immediately.</p>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="principal">Loan amount</label>
+              <div class="input-wrap"><span class="prefix">$</span><input id="principal" type="number" inputmode="decimal" min="0" step="1000" value="320000" class="has-prefix"></div>
+            </div>
+            <div class="field-grid field-grid--2">
+              <div class="field">
+                <label for="rate">Annual interest rate</label>
+                <div class="input-wrap"><input id="rate" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="6.5" class="has-suffix"><span class="suffix">%</span></div>
+                <span class="field__hint">Fixed rate, before fees</span>
+              </div>
+              <div class="field">
+                <label for="years">Loan term</label>
+                <div class="input-wrap"><input id="years" type="number" inputmode="decimal" min="1" max="40" step="1" value="30" class="has-suffix"><span class="suffix">yr</span></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="extra">Extra monthly payment</label>
+              <div class="input-wrap"><span class="prefix">$</span><input id="extra" type="number" inputmode="decimal" min="0" step="25" value="200" class="has-prefix"></div>
+              <span class="field__hint">Applied to principal every month, on top of the regular payment</span>
+            </div>
+          </div>
+          <p class="form-error" id="formError" role="alert">Please enter numbers only. Use digits without letters or symbols.</p>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="submit">Calculate payment</button>
+            <button class="btn btn--ghost" type="reset" id="resetBtn">Reset to example</button>
+          </div>
+        </form>
+
+        <div aria-live="polite">
+          <div class="output-hero">
+            <p class="output-hero__label">Monthly payment (principal &amp; interest)</p>
+            <p class="output-hero__value" id="outPayment">$2,022.62</p>
+            <p class="output-hero__note" id="outNote">A 30-year loan at 6.5% costs $408,142 in interest. Adding $200 a month pays it off 6 yr 7 mo earlier and saves $105,429.</p>
+          </div>
+          <div class="output-grid">
+            <div class="out-card">
+              <p class="out-card__label">Total monthly outlay</p>
+              <p class="out-card__value" id="outMonthlyTotal">$2,222.62</p>
+              <p class="out-card__sub" id="outMonthlySub">Regular payment + $200 extra</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Total interest with extra</p>
+              <p class="out-card__value" id="outInterest">$302,714</p>
+              <p class="out-card__sub" id="outInterestSub">Without extra: $408,142</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Total paid over the loan</p>
+              <p class="out-card__value" id="outTotal">$622,714</p>
+              <p class="out-card__sub">Principal + interest</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Payoff time</p>
+              <p class="out-card__value" id="outPayoff">23 yr 5 mo</p>
+              <p class="out-card__sub" id="outPayoffSub">Payoff date: May 2050</p>
+            </div>
+            <div class="out-card out-card--accent">
+              <p class="out-card__label">Interest saved by extra payments</p>
+              <p class="out-card__value" id="outInterestSaved">$105,429</p>
+              <p class="out-card__sub">Compared with the regular schedule</p>
+            </div>
+            <div class="out-card out-card--accent">
+              <p class="out-card__label">Time saved</p>
+              <p class="out-card__value" id="outTimeSaved">6 yr 7 mo</p>
+              <p class="out-card__sub" id="outTimeSavedSub">Payoff without extra: Dec 2056</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <h2>Annual amortization schedule</h2>
+      <p class="prose" style="margin-bottom:0">How each year's payments split between principal and interest. The final year is highlighted in blue.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Year</th><th scope="col">Principal paid</th><th scope="col">Interest paid</th><th scope="col">Total paid</th><th scope="col">Remaining balance</th></tr>
+          </thead>
+          <tbody id="yearRows">
+            <tr><td>1</td><td>$6,050</td><td>$20,622</td><td>$26,671</td><td>$313,950</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="field__hint">Excludes property tax, insurance, PMI, HOA dues and fees. Amounts are rounded to the nearest dollar.</p>
+    </section>
+
+    <section class="section--tight">
+      <h2>What a different extra payment would do</h2>
+      <p class="prose" style="margin-bottom:0">Same loan amount, rate and term; only the extra monthly payment changes. Your current extra payment is highlighted.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Extra per month</th><th scope="col">Monthly outlay</th><th scope="col">Payoff time</th><th scope="col">Total interest</th><th scope="col">Interest saved</th><th scope="col">Time saved</th></tr>
+          </thead>
+          <tbody id="extraRows">
+            <tr class="is-current"><td>$200 / month ← you</td><td>$2,222.62</td><td>23 yr 5 mo</td><td>$302,714</td><td>$105,429</td><td>6 yr 7 mo</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <article class="prose">
+        <h2>What this calculator does</h2>
+        <p>A loan payment has two jobs: it pays the interest you owe for that month, and whatever is left reduces the balance. Because interest is charged on the remaining balance, the split changes every month — early payments are mostly interest, late payments are mostly principal. Amortization is simply the month-by-month arithmetic of that split.</p>
+        <p>This calculator computes the fixed monthly payment for any fixed-rate loan, runs the full schedule, and reports the total interest and the payoff date. It then adds an extra monthly payment to the same schedule so you can see, to the dollar and the month, what paying a little more does: how much interest disappears and how much sooner the loan ends.</p>
+        <p>It handles the edge cases that trip up quick estimates. A zero-interest loan uses simple division instead of the formula. An extra payment larger than the remaining balance is capped so the loan ends that month rather than going negative. The schedule stops the month the balance reaches zero, so the last row is a partial year.</p>
+
+        <h2>How to use it</h2>
+        <ol>
+          <li><strong>Enter the amount you borrowed.</strong> The original loan principal, not the current balance — unless you are modelling the rest of an existing loan, in which case enter today's balance and the remaining term.</li>
+          <li><strong>Use the fixed interest rate from your agreement.</strong> That is the annual nominal rate before fees, not the APR if the APR includes closing costs or fees. If your rate is adjustable, re-run the calculation at each reset date.</li>
+          <li><strong>Set the term in years.</strong> A 30-year mortgage is 360 monthly payments; a 5-year car loan is 60. The calculator accepts 1 to 40 years.</li>
+          <li><strong>Add any extra monthly payment you plan to make.</strong> Start with the amount you are sure you can sustain, not the best case. Because the extra payment is the input you control, the comparison table below shows several scenarios at once.</li>
+          <li><strong>Read the schedule and the savings cards together.</strong> The payment is the obligation; the interest total is the cost; the interest saved is the value of paying more. All three matter when you decide.</li>
+        </ol>
+
+        <h2>The formulas</h2>
+        <div class="formula"><span class="cm">// fixed monthly payment (principal + interest)</span>
+r = annual_rate ÷ 12
+n = years × 12
+payment = principal × r ÷ (1 − (1 + r)^(−n))
+<span class="cm">// if the rate is 0%</span>
+payment = principal ÷ n
+
+<span class="cm">// each month, for m = 1 … n</span>
+interest       = balance × r
+principal_paid = min(balance, payment + extra − interest)
+balance        = balance − principal_paid
+
+<span class="cm">// totals</span>
+total_interest = Σ interest
+months_paid    = first month where balance = 0</div>
+        <p>When the extra payment is larger than the balance, the principal paid is capped at the balance and the remaining interest is the last small amount — which is why the final month's “paid” figure can look smaller than a regular payment. The schedule uses nominal monthly rates; compounding frequency beyond monthly is already baked into the annual rate divided by 12 for standard fixed-rate loans.</p>
+
+        <h2>Worked example: $320,000 at 6.5% for 30 years</h2>
+        <ul>
+          <li><strong>Monthly rate:</strong> 6.5% ÷ 12 = 0.54167% per month; <strong>360 payments</strong>.</li>
+          <li><strong>Regular payment:</strong> <strong>$2,022.62</strong> a month for principal and interest.</li>
+          <li><strong>Total interest with no extra payment:</strong> <strong>$408,142</strong>; total paid $728,142.</li>
+          <li><strong>With $200 extra a month:</strong> total outlay <strong>$2,222.62</strong>; the loan is repaid in <strong>281 months</strong> (23 years 5 months) — about May 2050 instead of December 2056.</li>
+          <li><strong>Interest with the extra payment:</strong> <strong>$302,714</strong> — a saving of <strong>$105,429</strong> and <strong>79 months</strong> (6 years 7 months).</li>
+        </ul>
+        <p>Notice the asymmetry between the extra money and the saving. Over the 281 months you pay about $54,000 in extra payments (the last one is partial), yet total interest falls by more than twice that. The reason is timing: every extra dollar lowers the balance in the next month, so it avoids interest for every one of the roughly 300 months that follow.</p>
+
+        <h2>Where the interest goes: year 1 versus year 30</h2>
+        <p>Look at the annual schedule for the example. In the first year without extra payments, $3,577 of the $24,271 paid goes to principal and $20,695 goes to interest — 85 cents of every dollar goes to the lender's interest. By year 30 the split has reversed: $23,438 of the year's payments goes to principal and only $833 to interest. The early years are the expensive ones, which is why an extra payment made now beats the same payment made in a decade.</p>
+        <p>Adding $200 a month changes the first year too: principal paid rises from $3,577 to $6,050, an increase of $2,473 — slightly more than the $2,400 of extra payments — because the lower balance trims a little interest even in year one. Small effects at the start become large effects by the end.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Comparison on $320,000 at 6.5%</th><th scope="col">Monthly payment</th><th scope="col">Months</th><th scope="col">Total interest</th><th scope="col">Interest saved</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>30-year, no extra</td><td>$2,022.62</td><td>360</td><td>$408,142</td><td>—</td></tr>
+              <tr class="is-current"><td>30-year + $200 a month</td><td>$2,222.62</td><td>281</td><td>$302,714</td><td>$105,429</td></tr>
+              <tr><td>30-year + $500 a month</td><td>$2,522.62</td><td>216</td><td>$222,590</td><td>$185,552</td></tr>
+              <tr><td>15-year loan instead</td><td>$2,787.54</td><td>180</td><td>$181,758</td><td>$226,385</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="field__hint">The 15-year loan saves the most interest but requires a payment $764.92 higher from day one. An extra payment is optional flexibility: the 30-year payment stays low if money gets tight.</p>
+
+        <h2>Extra payments: options and trade-offs</h2>
+        <p>There are three common ways to pay ahead, and the calculator handles all of them through the extra-payment field. A <strong>recurring extra payment</strong> is the one modelled here — steady, predictable and the easiest to sustain. A <strong>one-time lump sum</strong> can be entered as a larger extra payment in the month you pay it, though you would need to change the input for a single month to see the exact effect. A <strong>shorter term</strong> (a 15-year loan instead of 30) forces the extra principal from day one but locks in a higher required payment.</p>
+        <p>Before paying extra, check the loan terms for a prepayment penalty and confirm how the lender applies extra funds. On most mortgages the extra goes to principal by default, but on some auto and personal loans you must say so explicitly, or the lender may treat it as an early payment of next month's installment and not reduce interest at all. One phone call or a line in your online banking settings is enough to check.</p>
+
+        <h2>Pay off early or invest?</h2>
+        <p>This is the question the savings number cannot answer on its own. Repaying a loan at 6.5% is a guaranteed, tax-free return of 6.5% on every extra dollar — hard to beat with certainty. Investing the same money might earn more over a long horizon, but it can also lose money, and the comparison depends on your tax situation, risk tolerance and time horizon. A sensible order for many households is: keep an <a href="emergency-fund-calculator.html">emergency fund</a> first, take any employer retirement match, clear high-interest debt, and then decide between extra loan payments and investing. This is general information, not financial advice — a licensed adviser can look at your full picture.</p>
+
+        <h2>Common mistakes</h2>
+        <h3>Comparing an APR with a nominal rate</h3>
+        <p>An APR includes fees and points, so it is higher than the nominal rate on your agreement. Use the nominal rate in the payment formula; use the APR when comparing offers from different lenders.</p>
+        <h3>Forgetting taxes, insurance and PMI</h3>
+        <p>The calculator shows principal and interest. A mortgage payment often includes escrow for property tax and insurance, and PMI if the down payment was below 20%. Those amounts do not reduce the balance and do not affect amortization.</p>
+        <h3>Assuming the extra payment always works</h3>
+        <p>Some loans apply extra payments to future installments unless you instruct otherwise. Check the first statement after you start paying extra and confirm the balance fell.</p>
+        <h3>Paying extra before you have a buffer</h3>
+        <p>Money paid into a loan is hard to get back. Keep three to six months of expenses in cash before sending extra to a long-term loan, so an emergency does not push you into a high-interest credit card.</p>
+        <h3>Refinancing without doing the break-even maths</h3>
+        <p>Refinancing to a lower rate helps only if the monthly saving covers the closing costs before you sell or refinance again. Divide the closing costs by the monthly saving to get the break-even month — and remember a refinance can also reset your term and stretch the loan back out.</p>
+
+        <h2>Checklist before you pay extra</h2>
+        <ul class="checklist">
+          <li>Confirm the loan has no prepayment penalty and that extra payments go to principal.</li>
+          <li>Hold an emergency fund of three to six months of essential expenses first.</li>
+          <li>Capture any employer retirement match before accelerating a low-rate loan.</li>
+          <li>Compare the loan's interest rate with the after-tax return you expect from investing.</li>
+          <li>Choose an extra amount you can keep paying in a bad month, not only a good one.</li>
+          <li>Recheck the annual schedule once a year to confirm the balance is falling as planned.</li>
+        </ul>
+      </article>
+
+      <h2 style="margin-top:2.2em">Frequently asked questions</h2>
+      <details class="faq">
+        <summary>How is a fixed-rate loan payment calculated?</summary>
+        <p>The monthly payment comes from the standard amortization formula: payment = principal × r ÷ (1 − (1 + r)^(−n)), where r is the annual interest rate divided by 12 and n is the number of monthly payments. For a $320,000 loan at 6.5% over 30 years, r is 0.0054167 and n is 360, giving a payment of $2,022.62. When the interest rate is zero, the payment is simply principal divided by the number of months.</p>
+      </details>
+      <details class="faq">
+        <summary>How much does an extra $200 a month save?</summary>
+        <p>On a $320,000 loan at 6.5% for 30 years, adding $200 a month pays the loan off in 281 months instead of 360 — 79 months, or about 6 years 7 months, earlier — and cuts total interest from $408,142 to $302,714, a saving of $105,429. The exact saving depends on the rate and the remaining term: the higher the rate and the earlier the extra payments start, the larger the effect.</p>
+      </details>
+      <details class="faq">
+        <summary>Why do extra payments save so much when the amount is small?</summary>
+        <p>Because every extra dollar goes straight to principal, and interest is charged on whatever balance remains. A lower balance means less interest next month, which means more of the regular payment goes to principal, which lowers the balance further. That compounding works in the opposite direction from savings interest, and it is why an extra payment in year 1 is worth far more than the same payment in year 20.</p>
+      </details>
+      <details class="faq">
+        <summary>Does the calculator include property taxes, insurance or PMI?</summary>
+        <p>No. The monthly payment shown is principal and interest only. Property tax, homeowners insurance, mortgage insurance (PMI) and HOA dues are usually collected in an escrow account and depend on where you live and your loan-to-value ratio. Add those amounts separately to compare the result with the payment on your statement.</p>
+      </details>
+      <details class="faq">
+        <summary>Should I make one large extra payment or pay a little extra every month?</summary>
+        <p>Both reduce the balance and save interest, but a recurring extra payment compounds its effect every month and usually produces a bigger saving over a long loan. A single lump sum has one advantage: it lowers the balance immediately, so it starts saving interest at once. Use the calculator with the same total amount both ways if you want to compare the two for your loan.</p>
+      </details>
+      <details class="faq">
+        <summary>Should I pay off a loan early or invest the money instead?</summary>
+        <p>That depends on your after-tax return versus your interest rate, and on your risk tolerance — it is a personal decision, not a calculation this page can make for you. A common approach is to keep an emergency fund and capture any employer retirement match first, then compare repaying a loan at 6.5% with the after-tax return you reasonably expect from investing. Repaying is a guaranteed return of your interest rate; investing is not.</p>
+      </details>
+
+      <div class="disclaimer-note">
+        <p><strong>Estimate only, not lending or investment advice.</strong> Results assume a fixed rate, monthly payments, no fees and no prepayment penalty, and exclude property tax, insurance, PMI and HOA dues. Confirm terms with your lender. Nothing you type leaves your browser.</p>
+      </div>
+
+      <h2 style="margin-top:2.2em">Related calculators</h2>
+      <div class="related">
+        <a href="compound-interest-calculator.html">Compound interest &amp; inflation <span>→</span></a>
+        <a href="emergency-fund-calculator.html">Emergency fund calculator <span>→</span></a>
+        <a href="roi-roas-calculator.html">ROI, ROAS &amp; break-even CPA <span>→</span></a>
+      </div>
+
+      <h2 style="margin-top:1.8em">Guides that go deeper</h2>
+      <div class="related">
+        <a href="guides/loan-extra-payment-strategies.html">Loan extra payment strategies <span>→</span></a>
+        <a href="guides/compound-interest-vs-inflation.html">Compound interest vs inflation <span>→</span></a>
+        <a href="guides/freelancer-emergency-fund-plan.html">Freelancer emergency fund plan <span>→</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19v-5M9 19V9M14 19v-8M19 19V5"/></svg></span>
+          <span>Smart<em>Info</em>Hub</span>
+        </a>
+        <p>Free browser-based calculators for freelancers, founders and small-business owners — with the formula and a worked example under every tool.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="freelance-rate-calculator.html">Freelance hourly rate</a>
+        <a href="self-employment-tax-calculator.html">Self-employment tax</a>
+        <a href="salary-to-hourly-calculator.html">Salary to hourly</a>
+        <a href="markup-margin-calculator.html">Markup &amp; margin</a>
+        <a href="roi-roas-calculator.html">ROI, ROAS &amp; CPA</a>
+        <a href="compound-interest-calculator.html">Compound interest</a>
+        <a href="loan-amortization-calculator.html">Loan amortization</a>
+        <a href="saas-mrr-ltv-calculator.html">SaaS MRR &amp; LTV</a>
+        <a href="burn-rate-runway-calculator.html">Burn rate &amp; runway</a>
+        <a href="emergency-fund-calculator.html">Emergency fund</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="guides/index.html">Guides hub</a>
+        <a href="glossary.html">Finance glossary</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="editorial-policy.html">Editorial Policy</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span data-year>2026</span> SmartInfoHub. All rights reserved.</p>
+      <p>Estimates for planning only — not financial, tax or legal advice.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+
+<script src="assets/calc.js"></script>
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('loanForm');
+
+  function schedule(P, ratePct, years, extra) {
+    var n = Math.round(years * 12);
+    var r = ratePct / 100 / 12;
+    if (P <= 0 || n <= 0) return { payment: 0, months: 0, totalInterest: 0, rows: [] };
+    var payment = r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n));
+    var bal = P, month = 0, totalInt = 0, rows = [];
+    var yp = 0, yi = 0, ypay = 0;
+    while (bal > 0.005 && month < n + 1) {
+      month++;
+      var interest = bal * r;
+      var pay = payment + extra;
+      var prin = pay - interest;
+      if (prin >= bal) { prin = bal; pay = prin + interest; }
+      bal -= prin;
+      totalInt += interest;
+      yp += prin; yi += interest; ypay += pay;
+      if (month % 12 === 0 || bal <= 0.005) {
+        rows.push({
+          year: Math.ceil(month / 12),
+          principal: yp, interest: yi, paid: ypay,
+          balance: Math.max(0, bal)
+        });
+        yp = 0; yi = 0; ypay = 0;
+      }
+    }
+    return { payment: payment, months: month, totalInterest: totalInt, rows: rows };
+  }
+
+  function duration(months) {
+    if (!isFinite(months) || months <= 0) return '—';
+    var y = Math.floor(months / 12), m = months % 12;
+    if (y <= 0) return m + ' mo';
+    if (m === 0) return y + ' yr';
+    return y + ' yr ' + m + ' mo';
+  }
+
+  function monthLabel(offset) {
+    var now = new Date();
+    var d = new Date(Date.UTC(now.getFullYear(), now.getMonth() + Math.floor(Math.max(0, offset)), 15));
+    return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+  }
+
+  function recalc() {
+    var P = Math.max(0, SIH.read(document.getElementById('principal'), 0));
+    var rate = SIH.clamp(SIH.read(document.getElementById('rate'), 0), 0, 30);
+    var years = SIH.clamp(SIH.read(document.getElementById('years'), 1), 1, 40);
+    var extra = Math.max(0, SIH.read(document.getElementById('extra'), 0));
+    var n = Math.round(years * 12);
+
+    var base = schedule(P, rate, years, 0);
+    var cur = schedule(P, rate, years, extra);
+
+    if (P <= 0) {
+      SIH.setText('outPayment', '$0.00');
+      SIH.setText('outNote', 'Enter a loan amount to see the monthly payment and schedule.');
+      SIH.setText('outMonthlyTotal', '$0.00');
+      SIH.setText('outMonthlySub', '—');
+      SIH.setText('outInterest', '$0');
+      SIH.setText('outInterestSub', '—');
+      SIH.setText('outTotal', '$0');
+      SIH.setText('outPayoff', '—');
+      SIH.setText('outPayoffSub', '—');
+      SIH.setText('outInterestSaved', '$0');
+      SIH.setText('outTimeSaved', '—');
+      SIH.setText('outTimeSavedSub', '—');
+      document.getElementById('yearRows').innerHTML = '<tr><td colspan="5">Enter a loan amount above to see the annual schedule.</td></tr>';
+      document.getElementById('extraRows').innerHTML = '<tr><td colspan="6">Enter a loan amount above to compare extra payments.</td></tr>';
+      return;
+    }
+
+    var saved = Math.max(0, base.totalInterest - cur.totalInterest);
+    var monthsSaved = base.months - cur.months;
+    var monthlyTotal = cur.payment + extra;
+
+    SIH.setText('outPayment', SIH.money(cur.payment, 2));
+    var note = 'A ' + SIH.num(years, 0) + '-year loan at ' + SIH.pct(rate, rate % 1 === 0 ? 0 : 1) +
+      ' costs ' + SIH.money(base.totalInterest, 0) + ' in interest.';
+    if (extra > 0) {
+      note += ' Adding ' + SIH.money(extra, 0) + ' a month pays it off ' + duration(monthsSaved) +
+        ' earlier and saves ' + SIH.money(saved, 0) + '.';
+    } else {
+      note += ' Add an extra monthly payment to see how much time and interest you could save.';
+    }
+    SIH.setText('outNote', note);
+    SIH.setText('outMonthlyTotal', SIH.money(monthlyTotal, 2));
+    SIH.setText('outMonthlySub', extra > 0 ? 'Regular payment + ' + SIH.money(extra, 0) + ' extra' : 'No extra payment');
+    SIH.setText('outInterest', SIH.money(cur.totalInterest, 0));
+    SIH.setText('outInterestSub', extra > 0 ? 'Without extra: ' + SIH.money(base.totalInterest, 0) : 'No extra payment');
+    SIH.setText('outTotal', SIH.money(P + cur.totalInterest, 0));
+    SIH.setText('outPayoff', duration(cur.months));
+    SIH.setText('outPayoffSub', 'Payoff date: ' + monthLabel(cur.months));
+    SIH.setText('outInterestSaved', SIH.money(saved, 0));
+    SIH.setText('outTimeSaved', duration(monthsSaved));
+    SIH.setText('outTimeSavedSub', 'Payoff without extra: ' + monthLabel(base.months));
+
+    /* annual schedule */
+    var rows = '';
+    cur.rows.forEach(function (row, i) {
+      var isLast = i === cur.rows.length - 1;
+      rows += '<tr' + (isLast ? ' class="is-current"' : '') + '>' +
+        '<td>Year ' + row.year + (isLast ? ' ← payoff' : '') + '</td>' +
+        '<td>' + SIH.money(row.principal, 0) + '</td>' +
+        '<td>' + SIH.money(row.interest, 0) + '</td>' +
+        '<td>' + SIH.money(row.paid, 0) + '</td>' +
+        '<td>' + SIH.money(row.balance, 0) + '</td></tr>';
+    });
+    document.getElementById('yearRows').innerHTML = rows;
+
+    /* extra payment scenarios */
+    var options = [0, 100, 200, 500, 1000];
+    var erows = '';
+    options.forEach(function (x) {
+      var s = schedule(P, rate, years, x);
+      var isCur = Math.abs(x - extra) < 0.5;
+      var sSaved = Math.max(0, base.totalInterest - s.totalInterest);
+      var sMonths = base.months - s.months;
+      erows += '<tr' + (isCur ? ' class="is-current"' : '') + '>' +
+        '<td>' + (x === 0 ? 'None' : SIH.money(x, 0) + ' / month') + (isCur ? ' ← you' : '') + '</td>' +
+        '<td>' + SIH.money(s.payment + x, 2) + '</td>' +
+        '<td>' + duration(s.months) + '</td>' +
+        '<td>' + SIH.money(s.totalInterest, 0) + '</td>' +
+        '<td>' + SIH.money(sSaved, 0) + '</td>' +
+        '<td>' + (x === 0 ? '—' : duration(sMonths)) + '</td></tr>';
+    });
+    document.getElementById('extraRows').innerHTML = erows;
+  }
+
+  form.addEventListener('reset', function () { setTimeout(recalc, 0); });
+  SIH.bind(form, recalc, document.getElementById('formError'));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Startup Burn Rate &amp; Cash Runway Calculator | SmartInfoHub</title>
+<meta name="description" content="Calculate gross burn, net burn, cash runway, cash-out date and break-even month from cash, expenses, revenue and growth — plus the extra cash needed for a target runway.">
+<link rel="canonical" href="https://smartinfohub.com/burn-rate-runway-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SmartInfoHub">
+<meta property="og:title" content="Startup Burn Rate &amp; Cash Runway Calculator">
+<meta property="og:description" content="From cash on hand, monthly burn, revenue and growth: runway in months, cash-out date, break-even month and the extra cash needed to hit a target runway.">
+<meta property="og:url" content="https://smartinfohub.com/burn-rate-runway-calculator.html">
+<meta property="og:image" content="https://smartinfohub.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Startup Burn Rate & Cash Runway Calculator",
+  "url": "https://smartinfohub.com/burn-rate-runway-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "description": "Calculates gross burn, net burn, cash runway in months, projected cash-out date, the break-even month and the extra cash needed to reach a target runway, using monthly revenue and expense growth rates.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SmartInfoHub",
+    "url": "https://smartinfohub.com/"
+  },
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://smartinfohub.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Burn Rate & Runway Calculator",
+      "item": "https://smartinfohub.com/burn-rate-runway-calculator.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between gross burn and net burn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gross burn is everything the company spends in a month — payroll, rent, software, cloud, marketing — before any revenue. Net burn is gross burn minus the revenue collected in the same month. A company with $85,000 of monthly expenses and $18,000 of monthly revenue has a $85,000 gross burn and a $67,000 net burn. Runway is driven by net burn, but gross burn is what you control when revenue is still small."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is cash runway calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The simple version is cash on hand divided by monthly net burn. This calculator goes one step further and simulates every month: revenue grows (or shrinks) at your revenue growth rate, expenses grow at your expense growth rate, and the monthly difference is subtracted from cash until the balance reaches zero. If the balance reaches zero part-way through a month, the fractional part is included, so 11.2 months means cash runs out about six days into month 12."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is 12 months of runway enough?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Twelve months is a warning line, not a target. Most investors and operators treat less than 12 months as a reason to act now, 18 to 24 months as the normal comfort zone after a raise, and less than six months as an emergency. What matters is how the runway compares with the time you need to reach a milestone — launching a product, hitting a revenue level or closing the next financing round — and fundraising itself typically takes three to six months."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What revenue growth rate should I put in?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the average of the last three months, not your best month, and then run a pessimistic case at zero growth. If you have no revenue history yet, model two or three scenarios — for example 0%, 8% and 16% a month — and look at the spread. The scenario table below the calculator does exactly this, so you can see how sensitive the runway is to the growth assumption."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator count unpaid invoices or a credit line as cash?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Only cash on hand counts. Money owed to you but not yet collected is not available to pay next month's payroll, and a credit line you have not drawn is not cash either. If a funding round or a signed contract payment is committed, add it to cash on hand in the month it actually lands — or run the model without it first, so you know how much you are relying on it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I model a hiring plan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Express the hires as a monthly expense growth rate. Four fully loaded hires at $10,000 a month each add $40,000 to monthly expenses — from $85,000 to $125,000, which is a one-off jump rather than a percentage. To see that plan, change monthly expenses to $125,000 and keep expense growth low; the calculator shows the existing example drops runway from 11.2 months to 6.8 months. For a phased plan, use 3% to 5% monthly expense growth to approximate hires spread over the year."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="SmartInfoHub home">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19v-5M9 19V9M14 19v-8M19 19V5"/></svg></span>
+      <span>Smart<em>Info</em>Hub</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="index.html#tools" aria-current="page">All tools</a>
+      <a href="guides/index.html">Guides</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero hero--compact">
+    <div class="container">
+      <p class="crumbs"><a href="index.html">Home</a><span>/</span>Burn rate &amp; runway calculator</p>
+      <h1>Startup Burn Rate &amp; Cash Runway Calculator</h1>
+      <p class="lede">Enter your cash, monthly expenses and revenue, and see how many months you have left, when the money runs out, when revenue catches expenses, and how much extra cash you would need to reach a target runway.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="section--tight">
+      <div class="calc">
+        <form class="panel panel--inputs" id="burnForm" novalidate>
+          <div class="panel__head">
+            <h2>Your company's numbers</h2>
+            <p>Change any field and every output updates immediately.</p>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="cash">Cash on hand</label>
+              <div class="input-wrap"><span class="prefix">$</span><input id="cash" type="number" inputmode="decimal" min="0" step="10000" value="750000" class="has-prefix"></div>
+              <span class="field__hint">Bank balance available to fund operations</span>
+            </div>
+            <div class="field-grid field-grid--2">
+              <div class="field">
+                <label for="expenses">Monthly operating expenses</label>
+                <div class="input-wrap"><span class="prefix">$</span><input id="expenses" type="number" inputmode="decimal" min="0" step="1000" value="85000" class="has-prefix"></div>
+                <span class="field__hint">Gross burn: all cash out per month</span>
+              </div>
+              <div class="field">
+                <label for="revenue">Monthly revenue</label>
+                <div class="input-wrap"><span class="prefix">$</span><input id="revenue" type="number" inputmode="decimal" min="0" step="1000" value="18000" class="has-prefix"></div>
+                <span class="field__hint">Cash collected this month</span>
+              </div>
+            </div>
+            <div class="field-grid field-grid--2">
+              <div class="field">
+                <label for="revGrowth">Revenue growth per month</label>
+                <div class="input-wrap"><input id="revGrowth" type="number" inputmode="decimal" min="-50" max="100" step="0.5" value="8" class="has-suffix"><span class="suffix">%</span></div>
+              </div>
+              <div class="field">
+                <label for="expGrowth">Expense growth per month</label>
+                <div class="input-wrap"><input id="expGrowth" type="number" inputmode="decimal" min="-50" max="50" step="0.5" value="2" class="has-suffix"><span class="suffix">%</span></div>
+                <span class="field__hint">Hiring, raises and planned spend</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="targetRunway">Target runway</label>
+              <div class="input-wrap"><input id="targetRunway" type="number" inputmode="decimal" min="1" max="60" step="1" value="18" class="has-suffix"><span class="suffix">mo</span></div>
+              <span class="field__hint">Used to check how much extra cash you would need</span>
+            </div>
+          </div>
+          <p class="form-error" id="formError" role="alert">Please enter numbers only. Use digits without letters or symbols.</p>
+          <div class="btn-row">
+            <button class="btn btn--primary" type="submit">Calculate runway</button>
+            <button class="btn btn--ghost" type="reset" id="resetBtn">Reset to example</button>
+          </div>
+        </form>
+
+        <div aria-live="polite">
+          <div class="output-hero">
+            <p class="output-hero__label">Cash runway</p>
+            <p class="output-hero__value" id="outRunway">11.2 months</p>
+            <p class="output-hero__note" id="outNote">Net burn of $67,000 this month; at this pace cash runs out around Nov 2027. Break-even (month 29) arrives after the cash does.</p>
+          </div>
+          <div class="output-grid">
+            <div class="out-card">
+              <p class="out-card__label">Gross burn (monthly)</p>
+              <p class="out-card__value" id="outGross">$85,000</p>
+              <p class="out-card__sub">Total cash out before revenue</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Net burn (this month)</p>
+              <p class="out-card__value" id="outNet">$67,000</p>
+              <p class="out-card__sub">Expenses minus revenue</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Cash-out date</p>
+              <p class="out-card__value" id="outCashOut">Nov 2027</p>
+              <p class="out-card__sub">At the current revenue and expense trend</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Break-even month</p>
+              <p class="out-card__value" id="outBreakeven">Month 29</p>
+              <p class="out-card__sub" id="outBreakevenSub">May 2029 · after cash runs out</p>
+            </div>
+            <div class="out-card">
+              <p class="out-card__label">Runway at constant burn</p>
+              <p class="out-card__value" id="outFlat">11.2 months</p>
+              <p class="out-card__sub">Cash ÷ net burn, ignoring growth</p>
+            </div>
+            <div class="out-card out-card--accent">
+              <p class="out-card__label">Extra cash for 18-month runway</p>
+              <p class="out-card__value" id="outExtra">$395,942</p>
+              <p class="out-card__sub" id="outExtraSub">On top of $750,000 on hand</p>
+            </div>
+            <div class="out-card out-card--wide">
+              <p class="out-card__label">Runway vs 18-month target</p>
+              <p class="out-card__value" id="outTargetGap">11.2 of 18 months — 6.8 months short</p>
+              <div class="bar" aria-hidden="true">
+                <span class="bar__seg bar__seg--growth" id="barRunway" style="width:62.4%"></span>
+              </div>
+              <p class="out-card__sub" id="outTargetSub">Required starting cash for 18 months: $1,145,942</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <div class="chart-card">
+        <div class="chart-card__head">
+          <h3>Projected cash balance</h3>
+          <div class="legend">
+            <span><i style="background:#2563eb"></i>Cash on hand</span>
+            <span><i style="background:#0d9488"></i>Target runway</span>
+          </div>
+        </div>
+        <svg id="runwayChart" class="chart-svg" viewBox="0 0 720 300" role="img" aria-label="Chart of projected cash balance over time"></svg>
+      </div>
+
+      <h2>What revenue growth does to your runway</h2>
+      <p class="prose" style="margin-bottom:0">Same cash, expenses, expense growth and target. Only the monthly revenue growth rate changes — the row matching your input is highlighted.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Revenue growth</th><th scope="col">Break-even month</th><th scope="col">Runway</th><th scope="col">Extra cash for 18 months</th></tr>
+          </thead>
+          <tbody id="scenarioRows">
+            <tr><td>8% / month</td><td>Month 29</td><td>11.2 months</td><td>$395,942</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="field__hint">A break-even month with no date is never reached at that growth rate. “Sustainable” means revenue overtakes expenses before cash runs out and keeps growing at least as fast as costs.</p>
+    </section>
+
+    <section class="section">
+      <article class="prose">
+        <h2>What this calculator does</h2>
+        <p>Runway is the single most important number in an early-stage company, because it answers a question that cannot be negotiated with: how many months until the bank account reaches zero? Most founders know roughly where they stand, yet the rough answer is usually wrong in two directions at once. It ignores that revenue is growing, which makes runway look shorter than it is, and it ignores that expenses are growing too, which makes it look longer.</p>
+        <p>This tool simulates the business one month at a time. You provide cash on hand, monthly operating expenses (gross burn), monthly revenue, the rate at which each is expected to grow, and a target runway. It then projects the cash balance month by month until it hits zero, reports the exact month and date, shows when revenue would overtake expenses, and calculates how much more cash you would need to reach a runway of your choosing.</p>
+        <p>It also lays out the two numbers people confuse. <strong>Gross burn</strong> is total monthly expenses. <strong>Net burn</strong> is expenses minus revenue. A company with $85,000 of gross burn and $18,000 of revenue has $67,000 of net burn and 11.2 months of runway on $750,000. Both numbers matter: net burn determines how long the money lasts, but gross burn is the part of the equation you can change this week.</p>
+
+        <h2>How to use it, step by step</h2>
+        <ol>
+          <li><strong>Enter cash you can actually spend.</strong> Use the operating bank balance, not money in transit, not unpaid invoices and not a credit line you have not drawn. If a signed payment is due next month, leave it out for the first pass and add it only after you have seen the pessimistic case.</li>
+          <li><strong>Add up every monthly expense.</strong> Payroll including taxes and benefits, rent, software, cloud and hosting, contractors, marketing, insurance, legal and accounting, travel, and the card processing fees nobody remembers. If your books are messy, take the last three months of total cash out and average them — gross burn is a cash-flow figure, not an accounting one.</li>
+          <li><strong>Put in the revenue that actually arrives.</strong> Use cash collected, not bookings, annual contract value divided by twelve, or the number in your CRM. For a subscription business that is MRR collected; for services, it is invoices paid in the month.</li>
+          <li><strong>Choose honest growth rates.</strong> Revenue growth should be the average of your last three months, not your best week. Expense growth should reflect what you have already committed — new hires, annual raises, a price increase from a vendor. If you have no data, model zero growth first; the scenario table will show you how much the growth assumption is doing.</li>
+          <li><strong>Set a target runway.</strong> Eighteen months is a common planning default after a funding round and it is the figure this page shows by default. The “extra cash” card tells you how much more you need to reach it, or how far short you are.</li>
+        </ol>
+
+        <h2>The formulas</h2>
+        <p>The model is a month-by-month loop rather than a single closed-form formula, which is what allows revenue and expenses to grow at different rates:</p>
+        <div class="formula"><span class="cm">// month m = 1, 2, 3 …</span>
+revenue[m]   = revenue × (1 + revenue_growth)^(m − 1)
+expenses[m]  = expenses × (1 + expense_growth)^(m − 1)
+net_burn[m]  = expenses[m] − revenue[m]
+cash[m]      = cash[m − 1] − net_burn[m]
+
+<span class="cm">// runway ends in the first month where cash would go below zero</span>
+runway_months = (m − 1) + cash[m − 1] ÷ net_burn[m]
+
+<span class="cm">// simple checks</span>
+flat_runway     = cash ÷ (expenses − revenue)
+break_even_month = first m where revenue[m] ≥ expenses[m]
+
+<span class="cm">// extra cash needed to reach a target runway</span>
+required_cash(target) = max over m ≤ target of Σ net_burn[1 … m]
+extra_cash_needed     = max(0, required_cash(target) − cash)</div>
+        <p>Two details explain numbers that otherwise surprise people. First, when cash runs out part-way through a month, the fractional month is included: a runway of 11.2 months means about six days into month 12. Second, “required cash” is the peak cumulative burn up to the target month, not the sum over the whole period, because cash only needs to stay above zero — it does not need to be positive on the final day.</p>
+
+        <h2>Worked example: $750,000 in the bank</h2>
+        <p>Take the calculator’s default inputs: $750,000 of cash, $85,000 of monthly expenses, $18,000 of monthly revenue, 8% monthly revenue growth, 2% monthly expense growth and an 18-month target.</p>
+        <ul>
+          <li><strong>Net burn this month:</strong> $85,000 − $18,000 = <strong>$67,000</strong>.</li>
+          <li><strong>Runway at constant burn:</strong> $750,000 ÷ $67,000 = <strong>11.19 months</strong>.</li>
+          <li><strong>Runway with growth:</strong> <strong>11.24 months</strong> — cash runs out around November 2027. Growth adds only a few days, because expenses are growing at 2% a month too, which adds about $18,600 to the monthly bill by month 11.</li>
+          <li><strong>Break-even month:</strong> <strong>month 29</strong> (about May 2029), when 8% monthly growth finally lifts revenue past expenses. That is 18 months after the cash has run out.</li>
+          <li><strong>Target check:</strong> an 18-month runway requires $1,145,942 of starting cash, so the company is about <strong>$395,942 short</strong>.</li>
+        </ul>
+        <p>That last line is the point of the tool. The headline says 11 months, but the real story is a 18-month gap between the cash-out date and the break-even month. Closing it means raising roughly $400,000, cutting about 15% of monthly spend, or lifting revenue growth to something closer to 16% a month — and the table below shows what each lever does.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Lever</th><th scope="col">Change</th><th scope="col">Runway</th><th scope="col">Break-even</th><th scope="col">Extra cash for 18 mo</th></tr>
+            </thead>
+            <tbody>
+              <tr class="is-current"><td>Today</td><td>—</td><td>11.2 months</td><td>Month 29</td><td>$395,942</td></tr>
+              <tr><td>Cut spend 15%</td><td>Expenses $72,250</td><td>14.7 months</td><td>Month 26</td><td>$122,935</td></tr>
+              <tr><td>Grow revenue 12%/mo</td><td>Revenue growth 12%</td><td>13.2 months</td><td>Month 18</td><td>$71,120</td></tr>
+              <tr><td>Grow revenue 16%/mo</td><td>Revenue growth 16%</td><td>Sustainable</td><td>Month 14</td><td>$0</td></tr>
+              <tr><td>Hire 4 people</td><td>Expenses $125,000</td><td>6.8 months</td><td>Month 35</td><td>$1,252,435</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="field__hint">All rows use the default example and change one input at a time. “Sustainable” means revenue overtakes expenses before cash reaches zero.</p>
+
+        <h2>Gross burn vs net burn: which number to watch</h2>
+        <p>Watch both, for different reasons. Net burn is the number that sets the runway, so it belongs on the dashboard you review every month. Gross burn is the number you can act on when revenue is not moving yet: every dollar of gross burn you remove improves net burn by a full dollar and extends runway immediately. A company that cuts $10,000 from gross burn adds $10,000 to monthly cash flow — on $750,000 of cash that is roughly two extra months of runway, or a year of breathing room if the cut holds.</p>
+        <p>The distinction also matters to investors. A company with high gross burn and fast revenue growth is investing; a company with high gross burn and flat revenue is just spending. When you present runway to a board or an investor, show both numbers and the growth rates behind them, because a runway figure without assumptions is just a guess with a decimal point.</p>
+
+        <h2>Runway benchmarks by stage</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Stage</th><th scope="col">Typical planning target</th><th scope="col">Time to raise</th><th scope="col">What it means for you</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Pre-seed / bootstrap</td><td>12–18 months</td><td>3–6 months</td><td>Keep burn small; start outreach with 9–12 months left</td></tr>
+              <tr class="is-current"><td>Seed to Series A</td><td>18–24 months</td><td>6 months</td><td>Align runway with the milestone the next round needs</td></tr>
+              <tr><td>Series A and later</td><td>18–24 months</td><td>6–9 months</td><td>Plan the raise before runway drops below 9 months</td></tr>
+              <tr><td>Profitable or near</td><td>6+ months of cash</td><td>—</td><td>Hold a buffer for seasonality and tax bills</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="field__hint">These are conventions that match how most venture and small-business investors plan, not rules. A capital-intensive business may need more; a profitable services business may need less.</p>
+
+        <h2>Five mistakes that make runway look longer than it is</h2>
+        <h3>1. Assuming revenue will grow faster than it has</h3>
+        <p>Putting 15% monthly growth into the model because that is the plan, rather than the last three months’ average, turns a 10-month runway into a “we’re fine” answer. The calculator’s scenario table exists to expose this: look at the 0% row first and ask whether you can survive it.</p>
+        <h3>2. Leaving committed hiring out of expenses</h3>
+        <p>A signed offer letter, an annual software renewal or a lease escalation is already spent. Add it to monthly expenses now, or raise expense growth to reflect it. A single $10,000-a-month hire is 1.5 months of runway on a $67,000 net burn.</p>
+        <h3>3. Treating unpaid invoices as cash</h3>
+        <p>Revenue is not cash until it lands. If customers pay in 45 or 60 days, the money arrives after the payroll that needs it. Run a 13-week cash-flow forecast alongside this monthly model when collections are slow.</p>
+        <h3>4. Planning one big cut instead of two smaller ones</h3>
+        <p>Companies often wait until runway is below six months, then cut deep enough to break their ability to deliver. Cutting earlier and smaller — freezing hiring, renegotiating annual contracts, pausing low-return marketing — usually preserves the team you need to reach break-even.</p>
+        <h3>5. Starting to raise when runway is under six months</h3>
+        <p>A round takes three to six months from first conversation to money in the bank, and can take longer. At $395,942 short on an 18-month plan, the right time to start the conversation is now — not after another quarter of “efficiency”.</p>
+
+        <h2>When to cut, raise, or grow</h2>
+        <ul>
+          <li><strong>Cut when</strong> runway is under 12 months and the break-even month is beyond the cash-out date by more than a quarter. Protect the core deliverable and cut everything that does not move revenue this quarter.</li>
+          <li><strong>Raise when</strong> runway is 12 to 18 months and you can show the milestone the money buys: a launch, a signed pipeline or a retention curve. Raising from strength costs less dilution than raising from six months of cash.</li>
+          <li><strong>Grow when</strong> revenue growth is already high and the extra burn produces revenue faster than the cash cost — the scenario table shows this as the growth row that turns the runway “Sustainable”.</li>
+          <li><strong>Do all three in order of speed:</strong> cuts change next month’s burn, revenue moves take a quarter, and financing takes the longest. Sequence them by how quickly they show up in the bank account.</li>
+        </ul>
+
+        <h2>How often to review</h2>
+        <p>Run this model monthly, on the day the bank statement closes, and keep a 13-week cash-flow sheet for the near term. Update revenue and expense growth with actuals, note what changed, and check the “extra cash for target runway” card against your plan. If the number moves more than 10% in a month, find out which input moved and whether it is a trend or a timing issue before you act.</p>
+      </article>
+
+      <h2 style="margin-top:2.2em">Frequently asked questions</h2>
+      <details class="faq">
+        <summary>What is the difference between gross burn and net burn?</summary>
+        <p>Gross burn is everything the company spends in a month — payroll, rent, software, cloud, marketing — before any revenue. Net burn is gross burn minus the revenue collected in the same month. A company with $85,000 of monthly expenses and $18,000 of monthly revenue has a $85,000 gross burn and a $67,000 net burn. Runway is driven by net burn, but gross burn is what you control when revenue is still small.</p>
+      </details>
+      <details class="faq">
+        <summary>How is cash runway calculated?</summary>
+        <p>The simple version is cash on hand divided by monthly net burn. This calculator goes one step further and simulates every month: revenue grows (or shrinks) at your revenue growth rate, expenses grow at your expense growth rate, and the monthly difference is subtracted from cash until the balance reaches zero. If the balance reaches zero part-way through a month, the fractional part is included, so 11.2 months means cash runs out about six days into month 12.</p>
+      </details>
+      <details class="faq">
+        <summary>Is 12 months of runway enough?</summary>
+        <p>Twelve months is a warning line, not a target. Most investors and operators treat less than 12 months as a reason to act now, 18 to 24 months as the normal comfort zone after a raise, and less than six months as an emergency. What matters is how the runway compares with the time you need to reach a milestone — launching a product, hitting a revenue level or closing the next financing round — and fundraising itself typically takes three to six months.</p>
+      </details>
+      <details class="faq">
+        <summary>What revenue growth rate should I put in?</summary>
+        <p>Use the average of the last three months, not your best month, and then run a pessimistic case at zero growth. If you have no revenue history yet, model two or three scenarios — for example 0%, 8% and 16% a month — and look at the spread. The scenario table below the calculator does exactly this, so you can see how sensitive the runway is to the growth assumption.</p>
+      </details>
+      <details class="faq">
+        <summary>Does the calculator count unpaid invoices or a credit line as cash?</summary>
+        <p>No. Only cash on hand counts. Money owed to you but not yet collected is not available to pay next month's payroll, and a credit line you have not drawn is not cash either. If a funding round or a signed contract payment is committed, add it to cash on hand in the month it actually lands — or run the model without it first, so you know how much you are relying on it.</p>
+      </details>
+      <details class="faq">
+        <summary>How do I model a hiring plan?</summary>
+        <p>Express the hires as a monthly expense growth rate. Four fully loaded hires at $10,000 a month each add $40,000 to monthly expenses — from $85,000 to $125,000, which is a one-off jump rather than a percentage. To see that plan, change monthly expenses to $125,000 and keep expense growth low; the calculator shows the existing example drops runway from 11.2 months to 6.8 months. For a phased plan, use 3% to 5% monthly expense growth to approximate hires spread over the year.</p>
+      </details>
+
+      <div class="disclaimer-note">
+        <p><strong>Planning model, not a forecast.</strong> Results depend entirely on the growth rates you assume and are not a guarantee of future cash flow. The model ignores taxes, interest, seasonality, receivables timing and one-off cash events. Nothing you type leaves your browser.</p>
+      </div>
+
+      <h2 style="margin-top:2.2em">Related calculators</h2>
+      <div class="related">
+        <a href="saas-mrr-ltv-calculator.html">SaaS MRR, churn &amp; LTV <span>→</span></a>
+        <a href="emergency-fund-calculator.html">Emergency fund calculator <span>→</span></a>
+        <a href="roi-roas-calculator.html">ROI, ROAS &amp; break-even CPA <span>→</span></a>
+      </div>
+
+      <h2 style="margin-top:1.8em">Guides that go deeper</h2>
+      <div class="related">
+        <a href="guides/startup-burn-rate-management.html">Managing burn rate and runway <span>→</span></a>
+        <a href="guides/saas-unit-economics-ltv-cac.html">SaaS unit economics: LTV to CAC <span>→</span></a>
+        <a href="guides/marketing-roas-vs-roi-guide.html">Marketing ROAS vs ROI <span>→</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 19v-5M9 19V9M14 19v-8M19 19V5"/></svg></span>
+          <span>Smart<em>Info</em>Hub</span>
+        </a>
+        <p>Free browser-based calculators for freelancers, founders and small-business owners — with the formula and a worked example under every tool.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Calculators</h4>
+        <a href="freelance-rate-calculator.html">Freelance hourly rate</a>
+        <a href="self-employment-tax-calculator.html">Self-employment tax</a>
+        <a href="salary-to-hourly-calculator.html">Salary to hourly</a>
+        <a href="markup-margin-calculator.html">Markup &amp; margin</a>
+        <a href="roi-roas-calculator.html">ROI, ROAS &amp; CPA</a>
+        <a href="compound-interest-calculator.html">Compound interest</a>
+        <a href="loan-amortization-calculator.html">Loan amortization</a>
+        <a href="saas-mrr-ltv-calculator.html">SaaS MRR &amp; LTV</a>
+        <a href="burn-rate-runway-calculator.html">Burn rate &amp; runway</a>
+        <a href="emergency-fund-calculator.html">Emergency fund</a>
+      </div>
+      <div class="footer-col">
+        <h4>Site</h4>
+        <a href="guides/index.html">Guides hub</a>
+        <a href="glossary.html">Finance glossary</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="editorial-policy.html">Editorial Policy</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span data-year>2026</span> SmartInfoHub. All rights reserved.</p>
+      <p>Estimates for planning only — not financial, tax or legal advice.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+
+<script src="assets/calc.js"></script>
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('burnForm');
+  var svg = document.getElementById('runwayChart');
+  var GROWTHS = [0, 4, 8, 12, 16];
+  var MAX_MONTHS = 600;
+
+  function simulate(cash, expenses, revenue, rg, eg, target) {
+    var breakeven = null;
+    for (var m = 1; m <= MAX_MONTHS; m++) {
+      var revM = revenue * Math.pow(1 + rg, m - 1);
+      var expM = expenses * Math.pow(1 + eg, m - 1);
+      if (revM >= expM) { breakeven = m; break; }
+    }
+    var cashLeft = Math.max(0, cash);
+    var runway = null;
+    var sustainable = false;
+    for (var m2 = 1; m2 <= MAX_MONTHS; m2++) {
+      var rev = revenue * Math.pow(1 + rg, m2 - 1);
+      var exp = expenses * Math.pow(1 + eg, m2 - 1);
+      var net = exp - rev;
+      if (net <= 0) {
+        if (rg >= eg) { sustainable = true; break; }
+        cashLeft += -net;
+      } else if (cashLeft >= net) {
+        cashLeft -= net;
+      } else {
+        runway = (m2 - 1) + cashLeft / net;
+        cashLeft = 0;
+        break;
+      }
+    }
+    if (breakeven !== null && !sustainable) {
+      var c = Math.max(0, cash);
+      var ok = true;
+      for (var k = 1; k < breakeven; k++) {
+        var rv = revenue * Math.pow(1 + rg, k - 1);
+        var ex = expenses * Math.pow(1 + eg, k - 1);
+        c -= (ex - rv);
+        if (c < 0) { ok = false; break; }
+      }
+      if (ok && rg >= eg) { sustainable = true; runway = Infinity; }
+    }
+    if (runway === null && !sustainable) runway = MAX_MONTHS;
+
+    var cum = 0, peak = 0;
+    var tMax = Math.max(1, Math.round(target));
+    for (var t = 1; t <= tMax; t++) {
+      var rt = revenue * Math.pow(1 + rg, t - 1);
+      var et = expenses * Math.pow(1 + eg, t - 1);
+      cum += et - rt;
+      if (cum > peak) peak = cum;
+    }
+    var required = Math.max(0, peak);
+    return {
+      runway: runway,
+      sustainable: sustainable,
+      breakeven: breakeven,
+      required: required,
+      extra: Math.max(0, required - Math.max(0, cash)),
+      flat: expenses > revenue ? cash / (expenses - revenue) : Infinity
+    };
+  }
+
+  function project(cash, expenses, revenue, rg, eg, horizon) {
+    var pts = [{ m: 0, cash: Math.max(0, cash) }];
+    var c = Math.max(0, cash);
+    for (var m = 1; m <= horizon; m++) {
+      var rev = revenue * Math.pow(1 + rg, m - 1);
+      var exp = expenses * Math.pow(1 + eg, m - 1);
+      c = c + rev - exp;
+      if (c <= 0) { pts.push({ m: m, cash: 0 }); break; }
+      pts.push({ m: m, cash: c });
+    }
+    return pts;
+  }
+
+  function monthLabel(offset) {
+    var now = new Date();
+    var d = new Date(Date.UTC(now.getFullYear(), now.getMonth() + Math.floor(Math.max(0, offset)), 15));
+    return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+  }
+
+  function compact(v) {
+    var abs = Math.abs(v);
+    if (abs >= 1e9) return '$' + (v / 1e9).toFixed(1).replace(/\.0$/, '') + 'B';
+    if (abs >= 1e6) return '$' + (v / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M';
+    if (abs >= 1e3) return '$' + (v / 1e3).toFixed(0) + 'k';
+    return '$' + Math.round(v);
+  }
+
+  function axisStep(peak) {
+    var target = peak > 0 ? peak / 5 : 1;
+    var exp = Math.pow(10, Math.floor(Math.log10(target)));
+    var candidates = [1, 2, 2.5, 5, 10];
+    var step = exp;
+    for (var i = 0; i < candidates.length; i++) {
+      step = candidates[i] * exp;
+      if (peak / step <= 5.5) return step;
+    }
+    return step;
+  }
+
+  function drawChart(pts, target, sustainable) {
+    var W = 720, H = 300, left = 64, right = 30, top = 18, bottom = 34;
+    var plotW = W - left - right, plotH = H - top - bottom;
+    var maxM = pts.length > 1 ? pts[pts.length - 1].m : 12;
+    var peak = 0;
+    pts.forEach(function (p) { if (p.cash > peak) peak = p.cash; });
+    if (peak <= 0) peak = 1;
+    var step = axisStep(peak);
+    var yMax = Math.ceil(peak / step) * step;
+    var ticks = Math.round(yMax / step);
+    var xs = function (m) { return left + (m / maxM) * plotW; };
+    var ys = function (v) { return top + plotH - (Math.max(0, v) / yMax) * plotH; };
+    var parts = [];
+    parts.push('<defs><linearGradient id="runFill" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#2563eb" stop-opacity="0.24"/>' +
+      '<stop offset="100%" stop-color="#2563eb" stop-opacity="0.02"/></linearGradient></defs>');
+    for (var t = 0; t <= ticks; t++) {
+      var val = step * t;
+      var y = ys(val);
+      parts.push('<line class="grid-line" x1="' + left + '" y1="' + y.toFixed(1) + '" x2="' + (W - right) + '" y2="' + y.toFixed(1) + '"/>');
+      parts.push('<text x="' + (left - 10) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end">' + compact(val) + '</text>');
+    }
+    var xStep = Math.max(1, Math.ceil(maxM / 6));
+    for (var mo = 0; mo <= maxM; mo += xStep) {
+      parts.push('<text x="' + xs(mo).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle">' + mo + 'mo</text>');
+    }
+    if (target > 0 && target <= maxM) {
+      parts.push('<line x1="' + xs(target).toFixed(1) + '" y1="' + top + '" x2="' + xs(target).toFixed(1) + '" y2="' + (top + plotH) + '" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="5 4"/>');
+      parts.push('<text x="' + (xs(target) + 5).toFixed(1) + '" y="' + (top + 12) + '">target ' + target + 'mo</text>');
+    }
+    var line = '', area = '';
+    pts.forEach(function (p, i) {
+      var cmd = i === 0 ? 'M' : 'L';
+      line += cmd + xs(p.m).toFixed(1) + ' ' + ys(p.cash).toFixed(1) + ' ';
+    });
+    var last = pts[pts.length - 1];
+    area = line + 'L' + xs(last.m).toFixed(1) + ' ' + ys(0).toFixed(1) + ' L' + xs(0).toFixed(1) + ' ' + ys(0).toFixed(1) + ' Z';
+    parts.push('<path d="' + area + '" fill="url(#runFill)"/>');
+    parts.push('<path d="' + line + '" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round"/>');
+    parts.push('<circle cx="' + xs(last.m).toFixed(1) + '" cy="' + ys(last.cash).toFixed(1) + '" r="4" fill="' + (last.cash <= 0 ? '#dc2626' : '#2563eb') + '"/>');
+    parts.push('<line x1="' + left + '" y1="' + ys(0).toFixed(1) + '" x2="' + (W - right) + '" y2="' + ys(0).toFixed(1) + '" stroke="#cfd8e4"/>');
+    svg.innerHTML = parts.join('');
+    var label = sustainable
+      ? 'Projected cash over ' + maxM + ' months, sustainable at the current growth rates.'
+      : 'Projected cash over ' + maxM + ' months, reaching zero at month ' + maxM.toFixed(1) + '.';
+    svg.setAttribute('aria-label', label);
+  }
+
+  function recalc() {
+    var cash = Math.max(0, SIH.read(document.getElementById('cash'), 0));
+    var expenses = Math.max(0, SIH.read(document.getElementById('expenses'), 0));
+    var revenue = Math.max(0, SIH.read(document.getElementById('revenue'), 0));
+    var revG = SIH.clamp(SIH.read(document.getElementById('revGrowth'), 0), -50, 100);
+    var expG = SIH.clamp(SIH.read(document.getElementById('expGrowth'), 0), -50, 50);
+    var target = SIH.clamp(SIH.read(document.getElementById('targetRunway'), 18), 1, 60);
+    var rg = revG / 100, eg = expG / 100;
+
+    var res = simulate(cash, expenses, revenue, rg, eg, target);
+    var runway = res.runway;
+
+    /* hero */
+    var runwayText;
+    if (res.sustainable) runwayText = 'Sustainable';
+    else if (runway >= MAX_MONTHS) runwayText = '50+ years';
+    else if (runway <= 0) runwayText = '0 months';
+    else runwayText = SIH.num(runway, 1) + ' months';
+    SIH.setText('outRunway', runwayText);
+
+    var netBurn = expenses - revenue;
+    var note = '';
+    if (res.sustainable && revenue >= expenses) {
+      note = 'Revenue covers expenses from month 1 — the business is cash-flow positive. Cash grows to ' +
+        (function () {
+          var p = project(cash, expenses, revenue, rg, eg, 24);
+          return SIH.money(p[p.length - 1].cash, 0);
+        })() + ' over 24 months at these growth rates.';
+    } else if (res.sustainable) {
+      note = 'Revenue overtakes expenses in month ' + res.breakeven + ' (' + monthLabel(res.breakeven) +
+        ') before cash runs out — runway does not end at the current growth rates.';
+    } else if (runway <= 0) {
+      note = 'No cash left to fund operations. Revenue covers ' + SIH.pct(expenses > 0 ? (revenue / expenses) * 100 : 0, 0) + ' of monthly expenses.';
+    } else {
+      note = 'Net burn of ' + SIH.money(Math.max(0, netBurn), 0) + ' this month; at this pace cash runs out around ' +
+        monthLabel(runway) + '.' +
+        (res.breakeven !== null
+          ? ' Break-even (month ' + res.breakeven + ') arrives ' +
+            (res.breakeven > runway ? 'after' : 'before') + ' the cash does.'
+          : ' Revenue never catches expenses at this growth rate.');
+    }
+    SIH.setText('outNote', note);
+    SIH.setText('outGross', SIH.money(expenses, 0));
+    SIH.setText('outNet', SIH.money(netBurn, 0));
+    SIH.setText('outCashOut', res.sustainable ? '—' : (runway <= 0 ? 'Now' : monthLabel(runway)));
+    SIH.setText('outBreakeven', res.breakeven === null ? 'Not reached' : 'Month ' + res.breakeven);
+    SIH.setText('outBreakevenSub', res.breakeven === null
+      ? 'Revenue stays below expenses at this growth rate'
+      : monthLabel(res.breakeven) + (res.sustainable ? ' · reached before cash runs out' : (res.breakeven > runway ? ' · after cash runs out' : ' · before cash runs out')));
+    SIH.setText('outFlat', isFinite(res.flat) ? SIH.num(res.flat, 1) + ' months' : 'Sustainable');
+    SIH.setText('outExtra', SIH.money(res.extra, 0));
+    SIH.setText('outExtraSub', res.extra > 0
+      ? 'Required starting cash for ' + SIH.num(target, 0) + ' months: ' + SIH.money(res.required, 0)
+      : 'Current cash already covers a ' + SIH.num(target, 0) + '-month runway');
+
+    var gapText, barPct;
+    if (res.sustainable) {
+      gapText = 'No cash-out at these growth rates — target cleared';
+      barPct = 100;
+    } else if (runway >= target) {
+      gapText = SIH.num(runway, 1) + ' of ' + SIH.num(target, 0) + ' months — target met';
+      barPct = 100;
+    } else {
+      gapText = SIH.num(runway, 1) + ' of ' + SIH.num(target, 0) + ' months — ' + SIH.num(target - runway, 1) + ' months short';
+      barPct = target > 0 ? Math.min(100, (runway / target) * 100) : 0;
+    }
+    SIH.setText('outTargetGap', gapText);
+    document.getElementById('barRunway').style.width = Math.max(0, barPct).toFixed(1) + '%';
+    SIH.setText('outTargetSub', res.sustainable
+      ? 'No extra cash required for a ' + SIH.num(target, 0) + '-month runway.'
+      : 'Required starting cash for ' + SIH.num(target, 0) + ' months: ' + SIH.money(res.required, 0) +
+        (res.extra > 0 ? ' · extra needed: ' + SIH.money(res.extra, 0) : ''));
+
+    /* chart */
+    var horizon = res.sustainable ? 36 : Math.min(36, Math.max(12, Math.floor(runway) + 2));
+    var pts = project(cash, expenses, revenue, rg, eg, horizon);
+    drawChart(pts, target, res.sustainable);
+
+    /* scenario table */
+    var rows = '';
+    GROWTHS.forEach(function (g) {
+      var s = simulate(cash, expenses, revenue, g / 100, eg, target);
+      var isCurrent = Math.abs(g - revG) < 0.05;
+      var run = s.sustainable ? 'Sustainable' : (s.runway <= 0 ? '0 months' : SIH.num(s.runway, 1) + ' months');
+      rows += '<tr' + (isCurrent ? ' class="is-current"' : '') + '>' +
+        '<td>' + g + '% / month' + (isCurrent ? ' ← you' : '') + '</td>' +
+        '<td>' + (s.breakeven === null ? '—' : 'Month ' + s.breakeven) + '</td>' +
+        '<td>' + run + '</td>' +
+        '<td>' + SIH.money(s.extra, 0) + '</td></tr>';
+    });
+    document.getElementById('scenarioRows').innerHTML = rows;
+  }
+
+  form.addEventListener('reset', function () { setTimeout(recalc, 0); });
+  SIH.bind(form, recalc, document.getElementById('formError'));
+})();
+</script>
+</body>
+</html>
